@@ -129,3 +129,21 @@ node scripts/soiree.js
 node scripts/traffic.js
 node scripts/chrono-v2.js
 ```
+
+## Durées du lancement au podium
+
+Les [neuf sessions](proofs/v2/chrono.jsonl) ont tourné en parallèle sur horloge réelle avec un pas nominal de 50 ms, sans robot et sans intervention humaine. Les joueurs laissent donc expirer les décisions. Le tirage des scènes varie selon la graine. Les temps ne prédisent pas la durée exacte d’une soirée. Le plateau regroupe les choix et les explorations. Les autres phases comprennent notamment les annonces, déplacements, démonstrations, décomptes et résultats. Elles ne correspondent pas toutes à de l’attente inactive. Les arrondis sont indépendants. Pour les volumes réseau, utiliser la mesure de trafic distincte qui intègre les optimisations de transmission ultérieures.
+
+| Joueurs | Tours | Défis | Plateau | Autres phases | Total (min:s) |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 10 | 7:36 | 2:36 | 5:59 | 16:11 |
+| 4 | 10 | 7:45 | 3:00 | 5:59 | 16:44 |
+| 8 | 10 | 7:53 | 2:24 | 5:59 | 16:16 |
+| 2 | 12 | 10:01 | 3:03 | 7:02 | 20:06 |
+| 4 | 12 | 9:59 | 2:48 | 7:02 | 19:50 |
+| 8 | 12 | 9:32 | 3:00 | 7:02 | 19:34 |
+| 2 | 14 | 12:32 | 3:15 | 8:05 | 23:52 |
+| 4 | 14 | 12:12 | 4:01 | 8:05 | 24:17 |
+| 8 | 14 | 11:52 | 3:48 | 8:05 | 23:46 |
+
+Les neuf essais sont sous les enveloppes théoriques de 17 min 20, 21 min 30 et 26 min. Une classique comprend treize fenêtres de choix en comptant la finale, soit environ 156 s. Les phases à délai fixe présentent quelques dizaines de millisecondes d’écart par transition, liées au pas de l’horloge. Les cumuls ne permettent pas d’isoler le maximum de chaque prise de parole ni l’attente individuelle des joueurs qui valident immédiatement.
