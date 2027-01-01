@@ -36,44 +36,49 @@ export class Phone {
     const code = host
       ? Array.from(random(6), (x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('')
       : info.code
-    const peer = (this.peer = host ? new Peer(prefix + code, options) : new Peer(options))
+    const relayEnabled =
+      typeof location !== 'undefined' && location.protocol === 'https:' && !!crypto.subtle
+    let peer,
+      relayStarted = false,
+      starting,
+      missing = false
     const fail = (msg) => {
-      if (this.readyState !== 0) return
+      if (this.readyState === 3) return
       this.onmessage?.({ data: JSON.stringify({ error: msg }) })
       this.close()
     }
-    this.timer = setTimeout(
-      () => fail('Connexion impossible. Vérifiez le Wi-Fi et le code.'),
-      16500,
-    )
-    peer.on('error', (e) => {
-      if (this.readyState === 0)
-        fail(
-          e.type === 'peer-unavailable'
-            ? 'Salon introuvable. Vérifie le code.'
-            : 'Connexion indisponible. Réessaie.',
-        )
-    })
-    peer.on('disconnected', () => {
-      if (!peer.destroyed && this.readyState === 1)
-        setTimeout(() => {
-          if (!peer.destroyed && peer.disconnected) peer.reconnect()
-        }, 1500)
-    })
-    const deliver = (data) => this.onmessage?.({ data })
+    const incoming = (raw) => {
+      if (typeof raw !== 'string' || this.readyState !== 1) return
+      const msg = JSON.parse(raw)
+      if (msg.closing) return this.end(msg.closing)
+      if (msg.phase) this.hasState = true
+      if (msg.phase || msg.error) clearTimeout(this.timer)
+      this.onmessage?.({ data: raw })
+    }
     const open = (send) => {
-      toast('')
-      clearTimeout(this.timer)
+      if (this.readyState !== 0) return false
+      clearTimeout(this.fallback)
       this.send = send
       this.readyState = 1
       this.onopen()
+      return true
     }
-    peer.on('open', async () => {
-      if (this.readyState !== 0) return
-      if (host) {
-        const clients = new Set(),
-          local = channel(deliver, () => {})
-        const hub = {
+    const clients = new Set()
+    const accept = (deliver, close) => {
+      if (!this.hub || clients.size >= 24 || this.readyState === 3) return
+      const socket = channel(deliver, (reason) => {
+        clients.delete(socket)
+        close(reason)
+      })
+      this.hub.accept(socket)
+      return socket
+    }
+    const startHost = () =>
+      (starting ??= (async () => {
+        const { serve } = await import('./session.js')
+        if (this.readyState === 3) return
+        const local = channel(incoming, () => {})
+        const hub = (this.hub = {
           local,
           clients,
           on(event, fn) {
@@ -82,30 +87,9 @@ export class Phone {
               fn(c)
             }
           },
-        }
-        const { serve } = await import('./session.js')
-        if (this.readyState === 3) return
+        })
         this.stop = serve(hub, { key, code: () => code })
         hub.accept(local)
-        peer.on('connection', (conn) => {
-          if (clients.size >= 24) return conn.close()
-          const socket = channel(
-            (data) => {
-              if (conn.open && (conn.bufferSize ?? 0) < 8) conn.send(data)
-            },
-            (reason) => {
-              clients.delete(socket)
-              if (conn.open) {
-                conn.send(JSON.stringify({ closing: reason || 1000 }))
-                setTimeout(() => conn.close(), 150)
-              }
-            },
-          )
-          hub.accept(socket)
-          conn.on('data', (v) => socket.receive(v))
-          conn.on('close', () => socket.close())
-          conn.on('error', () => socket.close())
-        })
         const wake = () =>
           navigator.wakeLock
             ?.request('screen')
@@ -117,22 +101,116 @@ export class Phone {
         document.addEventListener('visibilitychange', this.visible)
         wake()
         open((raw) => local.receive(raw))
-      } else {
-        const conn = peer.connect(prefix + code, { reliable: true, serialization: 'json' })
-        conn.on('open', () => open((data) => conn.send(data)))
-        conn.on('data', (raw) => {
-          if (typeof raw !== 'string') return
-          try {
-            const msg = JSON.parse(raw)
-            if (msg.closing) return this.end(msg.closing)
-            deliver(raw)
-          } catch {}
-        })
-        conn.on('close', () =>
-          this.readyState === 0 ? fail('Connexion interrompue. Réessaie.') : this.end(1006),
+      })().catch(() => fail('Impossible de créer le salon. Recharge le jeu.')))
+    const fallback = async () => {
+      if (
+        !relayEnabled ||
+        relayStarted ||
+        this.readyState === 3 ||
+        (!host && this.readyState === 1)
+      )
+        return
+      relayStarted = true
+      if (!host) toast('Essai par le relais Internet…')
+      try {
+        const { hostRelay, guestRelay } = await import('./relay.js')
+        if (this.readyState === 3) return
+        if (host) {
+          this.stopRelay = hostRelay(code, accept, startHost, () => {})
+          return
+        }
+        await guestRelay(
+          code,
+          (send) => {
+            if (this.readyState !== 0) return false
+            this.relay = true
+            peer?.destroy()
+            return open(send)
+          },
+          incoming,
+          () => this.readyState === 3 || (!this.relay && this.readyState === 1),
         )
-        conn.on('error', () => this.end(1006))
+      } catch (e) {
+        if (this.readyState === 3) return
+        if (this.relay && this.hasState) return this.end(1006)
+        if (this.relay || this.readyState === 0)
+          fail(
+            e.status === 404
+              ? 'Salon indisponible. Garde la page hôte ouverte et scanne le QR actuel dans Inviter.'
+              : 'Connexion au relais interrompue. Vérifie Internet puis réessaie.',
+          )
       }
+    }
+    this.timer = setTimeout(
+      () =>
+        fail(
+          missing
+            ? 'Salon introuvable. Scanne le QR actuel dans Inviter.'
+            : 'Pas de réponse de l’hôte. Vérifie Internet et garde la page du salon ouverte.',
+        ),
+      20000,
+    )
+    if (host) fallback()
+    else this.fallback = setTimeout(fallback, info.type === 'resume' ? 350 : 1500)
+    try {
+      peer = this.peer = host
+        ? new Peer(prefix + code, options)
+        : new Peer(prefix + 'invite-' + key(), options)
+    } catch {
+      if (!relayEnabled) throw Error('WebRTC indisponible')
+      fallback()
+      return
+    }
+    peer.on('error', (e) => {
+      if (this.readyState !== 0 || this.relay) return
+      missing = e.type === 'peer-unavailable'
+      if (relayEnabled) fallback()
+      else
+        fail(missing ? 'Salon introuvable. Vérifie le code.' : 'Connexion indisponible. Réessaie.')
+    })
+    peer.on('disconnected', () => {
+      if (!peer.destroyed && this.readyState === 1 && !this.relay)
+        setTimeout(() => {
+          if (!peer.destroyed && peer.disconnected) peer.reconnect()
+        }, 1500)
+    })
+    if (host)
+      peer.on('connection', (conn) => {
+        const socket = accept(
+          (data) => {
+            if (conn.open && (conn.bufferSize ?? 0) < 8) conn.send(data)
+          },
+          (reason) => {
+            if (conn.open) {
+              conn.send(JSON.stringify({ closing: reason || 1000 }))
+              setTimeout(() => conn.close(), 150)
+            }
+          },
+        )
+        if (!socket) return conn.close()
+        conn.on('data', (v) => socket.receive(v))
+        conn.on('close', () => socket.close())
+        conn.on('error', () => socket.close())
+      })
+    peer.on('open', () => {
+      if (this.readyState !== 0 || this.relay) return
+      if (host) return startHost()
+      toast('Connexion au téléphone hôte…')
+      const conn = peer.connect(prefix + code, { reliable: true, serialization: 'json' })
+      const lost = () => {
+        if (this.relay || this.readyState === 3) return
+        if (this.readyState === 1) this.end(1006)
+        else if (relayEnabled) fallback()
+        else fail('Connexion interrompue. Réessaie.')
+      }
+      conn.on('open', () => {
+        if (!this.relay) open((data) => conn.send(data))
+      })
+      conn.on('data', (raw) => {
+        if (!this.relay) incoming(raw)
+      })
+      conn.on('close', lost)
+      conn.on('error', lost)
     })
   }
   end(code) {
@@ -143,10 +221,12 @@ export class Phone {
   close() {
     this.readyState = 3
     clearTimeout(this.timer)
+    clearTimeout(this.fallback)
+    this.stopRelay?.()
     this.stop?.()
     this.lock?.release()
     if (this.visible) document.removeEventListener('visibilitychange', this.visible)
-    this.peer.destroy()
+    this.peer?.destroy()
   }
 }
 
@@ -164,7 +244,11 @@ export function screenBeacon(onTicket, join, fail) {
   function rotate() {
     peer?.destroy()
     const ticket = key()
-    peer = new Peer(prefix + 'ecran-' + ticket, options)
+    try {
+      peer = new Peer(prefix + 'ecran-' + ticket, options)
+    } catch {
+      return fail()
+    }
     const current = peer
     current.on('error', () => {
       if (!ended && peer === current) fail()

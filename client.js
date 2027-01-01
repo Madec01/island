@@ -50,6 +50,7 @@ const games = { ...solo, ...group, ...social },
   endpoint =
     import.meta.env.VITE_WS_URL ||
     (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host
+if (phoneHost) base.searchParams.set('v', '23')
 const store =
     'derive' +
     (tv ? 'tv' : 'player') +
@@ -79,6 +80,7 @@ let s,
   stamp = '',
   sync = 0,
   rtt = 0,
+  attempt = 0,
   failed = false,
   ready,
   lab = false,
@@ -147,11 +149,11 @@ function home(step = '') {
       : step
         ? `<div class="row"><button data-a="back" class="back">‹</button><h2>${step === 'new' ? 'Créer un salon' : step === 'tv' ? 'Afficher un salon' : 'Rejoindre'}</h2></div>
 ${step === 'tv' ? '<img id="createQr" alt="Association temporaire"><p>Scanne pour ajouter cet écran depuis ton téléphone.</p>' : ''}
-<form>${step === 'new' ? '' : '<input id="code" placeholder="Code à 6 caractères" maxlength=6 minlength=6 required autocomplete=off autocapitalize=characters>'}
+<form>${step === 'new' ? '' : '<input id="code" placeholder="Code à 6 caractères" maxlength=16 required autocomplete=off autocorrect=off spellcheck=false autocapitalize=characters>'}
 ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur le téléphone de l’hôte.</p>' : `<input id="name" placeholder="Ton pseudo" maxlength=11 required autocomplete=nickname><div id="pick"></div>`}
-<button class="go">${step === 'new' ? 'Créer' : step === 'tv' ? 'Associer' : 'Embarquer'}　→</button></form>`
+<div id="connectionStatus" role="status" aria-live="polite"></div><button class="go">${step === 'new' ? 'Créer' : step === 'tv' ? 'Associer' : 'Embarquer'}　→</button></form>`
         : phoneHost
-          ? `<div class="eyebrow">${arcadeStart ? games[arcadeStart].title + ' · 3D' : 'EXPLORATION · MÊME WI-FI'}</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<p>Garde cette page ouverte. WebRTC via PeerJS · Internet requis. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
+          ? `<div class="eyebrow">${arcadeStart ? games[arcadeStart].title + ' · 3D' : 'EXPLORATION · 2.3'}</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<p>Garde cette page ouverte. Internet requis. Relais automatique si la connexion directe échoue. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
           : practice
             ? `<div class="eyebrow">À LA DÉRIVE</div><a class="link go" href="./exploration/">Exploration · téléphone hôte</a><a class="link" href="./amis/">Entre amis · version classique</a>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
             : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
@@ -184,6 +186,18 @@ ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur 
   if ($('form'))
     $('form').onsubmit = (e) => {
       e.preventDefault()
+      if ($('form .go').disabled) return
+      const code = $('#code')?.value.replace(/[\s-]/g, '').toUpperCase()
+      if (step !== 'new' && !/^[A-Z0-9]{6}$/.test(code)) {
+        update(
+          '#connectionStatus',
+          'Le code contient 6 lettres ou chiffres. Vérifie le code du salon.',
+        )
+        $('#code')?.focus()
+        return
+      }
+      if ($('#code')) $('#code').value = code
+      document.activeElement?.blur()
       unlock(send)
       let name = $('#name')?.value
       if (name) localStorage.nick = name
@@ -198,8 +212,8 @@ ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur 
         name,
         animal,
         color: palette[color],
-        code: $('#code')?.value.trim().toUpperCase(),
-        ticket: $('#code')?.value.trim().toUpperCase(),
+        code,
+        ticket: code,
       })
     }
 }
@@ -230,9 +244,28 @@ function send(type, data = {}) {
     }, delay)
   else sock.send(m)
 }
+function connecting(message, pending = true) {
+  const button = $('form .go'),
+    status = $('#connectionStatus')
+  if (!button || !status) {
+    toast(message)
+    return
+  }
+  button.disabled = pending
+  button.dataset.label ||= button.textContent
+  button.textContent = pending ? 'Connexion…' : button.dataset.label
+  status.textContent = message
+  if (message) button.scrollIntoView({ block: 'nearest' })
+}
 async function connect(info, callback) {
+  const request = ++attempt
+  const report = (message) => {
+    if (request === attempt) connecting(message)
+  }
   stopBeacon?.()
-  ws?.close()
+  const previous = ws
+  ws = null
+  previous?.close()
   failed = false
   ready = callback
   if (location.protocol === 'https:' && !endpoint.startsWith('wss:'))
@@ -240,14 +273,22 @@ async function connect(info, callback) {
   let first = true
   let sock
   try {
-    if (phoneHost) toast('Connexion au salon…')
+    if (phoneHost) report(info.type === 'new' ? 'Création du salon…' : 'Recherche du salon…')
+    const module = phoneHost ? await import('./phone.js') : null
+    if (request !== attempt) return
     sock = ws = phoneHost
-      ? new (await import('./phone.js')).Phone(info, toast)
+      ? new module.Phone(info, report)
       : practice
         ? new (await import('./practice.js')).Practice()
         : new WebSocket(endpoint)
   } catch {
-    return toast('Adresse du serveur invalide. Vérifie VITE_WS_URL.')
+    if (request !== attempt) return
+    return connecting(
+      phoneHost
+        ? 'Connexion impossible. Ouvre le lien dans Safari ou Chrome et vérifie Internet.'
+        : 'Serveur inaccessible. Vérifie son adresse.',
+      false,
+    )
   }
   sock.onopen = () => sock.send(JSON.stringify({ ...info, v: 1 }))
   sock.onmessage = (e) => {
@@ -278,8 +319,10 @@ async function connect(info, callback) {
       auth = null
       s = null
       stamp = ''
-      home(receiver ? 'cast' : tv ? 'tv' : mode || 'join')
-      toast(m.error)
+      if (!$('#connectionStatus') || info.type === 'resume')
+        home(receiver ? 'cast' : tv ? 'tv' : mode || 'join')
+      if (info.code && $('#code')) $('#code').value = info.code
+      connecting(m.error, false)
       return
     }
     if (m.auth) {
@@ -757,6 +800,12 @@ document.addEventListener('click', async (e) => {
     return
   }
   if (a === 'back') {
+    attempt++
+    if (!s) {
+      const previous = ws
+      ws = null
+      previous?.close()
+    }
     if (tv) location.href = './'
     else home()
     return
@@ -839,7 +888,7 @@ window.addEventListener('message', (e) => {
   }
 })
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && auth && ws.readyState !== 1) connect(auth)
+  if (!document.hidden && auth && ws?.readyState !== 1) connect(auth)
 })
 document.addEventListener(
   'pointerdown',

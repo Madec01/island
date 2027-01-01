@@ -2,13 +2,13 @@
 
 **[Jouer depuis mon téléphone](https://madec01.github.io/island/exploration/)** · [Ajouter une TV](https://madec01.github.io/island/exploration/tv.html) · [Version classique](https://madec01.github.io/island/amis/) · [Solo classique](https://madec01.github.io/island/)
 
-Pour 2 à 8 joueurs. Un téléphone par personne, sans compte. L’hôte touche **Héberger sur mon téléphone**, choisit un pseudo et touche **Inviter**. Les autres ouvrent son lien ou scannent son QR. Utilisez le même Wi-Fi privé avec Internet et laissez l’onglet hôte ouvert. À trois ou plus, **Jeux de salon** lance directement *Le mot de trop* après la création du salon.
+Pour 2 à 8 joueurs. Un téléphone par personne, sans compte. L’hôte touche **Héberger sur mon téléphone**, choisit un pseudo et touche **Inviter**. Les autres ouvrent son lien ou scannent son QR. Gardez Internet et laissez le salon ouvert au premier plan sur le téléphone hôte. Les codes de la version classique sont distincts. À trois ou plus, **Jeux de salon** lance directement *Le mot de trop* après la création du salon.
 
 [Guide téléphone](MOBILE.md) · [Guide écran](ECRAN.md) · [Cast et HDMI](TELE.md) · [Recette V2](EXPLORATION.md) · [Équilibrage](proofs/v2/adventure/BILAN.md) · [Atelier Blender](art/README.md) · [Crédits](CREDITS.md)
 
 > Choisis en secret où chercher de l’or. Seul, tu prends tout. À plusieurs, vous partagez. À deux ou plus sur un sol fissuré, plouf ! Encaisse ou tente ta chance. Le plus riche gagne !
 
-Le site public utilise WebRTC avec moteur sur le téléphone hôte. Chacun doit faire confiance à l’hôte. Dans la variante serveur, le service Node arbitre les parties indépendamment de l’hôte et permet le transfert de ce rôle. Le déploiement permanent de cette variante et le test matériel Chromecast restent en attente. L’écran Web fonctionne dans les deux configurations.
+Exploration utilise WebRTC avec un relais HTTPS de secours et exécute le jeu sur le téléphone hôte. Chacun doit faire confiance à l’hôte. Dans la variante serveur, le service Node arbitre les parties indépendamment de l’hôte et permet le transfert de ce rôle. Le déploiement permanent de cette variante et le test matériel Chromecast restent en attente. L’écran Web fonctionne dans les deux configurations.
 
 ## Archipel Blender · version 2.2
 
@@ -132,9 +132,11 @@ Pour vérifier une archive Salon décompressée, démarrer son serveur puis lanc
 
 Ouvrir [Exploration](https://madec01.github.io/island/exploration/) et choisir Héberger sur mon téléphone. Les joueurs scannent le QR ou utilisent le code sur la même page. Garder l’onglet hôte au premier plan et le téléphone éveillé, idéalement branché. Il exécute la simulation et détient les états privés, réserver ce mode à un groupe de confiance. Fermer ou recharger cet onglet met fin à la partie. Les invités peuvent reprendre en rechargeant leur propre onglet.
 
-Connexion Internet requise, de préférence sur le même Wi-Fi privé. PeerJS Cloud assure la signalisation et fournit ses relais par défaut, avec STUN Google. Les services de connexion voient les métadonnées réseau. Les données de jeu transitent sur les canaux WebRTC chiffrés. Les réseaux isolés et les restrictions UDP peuvent empêcher la connexion. La version Node reste disponible pour ces cas.
+Connexion Internet requise, de préférence sur le même Wi-Fi privé. PeerJS Cloud assure la signalisation et fournit ses relais par défaut, avec STUN Google. Les services de connexion voient les métadonnées réseau. Sur GitHub Pages, l’hôte enregistre également le salon sur le [relais HTTPS](https://ile-salon-madec01.madec.chatgpt.site). Les invités passent automatiquement par ce service si la connexion directe tarde ou échoue. Le relais voit les codes, les identifiants de liaison, les clés publiques et les horaires. Les commandes et les états de jeu sont chiffrés dans les navigateurs via Web Crypto (ECDH P-256 et AES-GCM). Le relais distribue les clés publiques. Partagez le code uniquement avec vos invités. Les salons silencieux depuis plus de 25 secondes deviennent introuvables. Le service nettoie les données inactives depuis plus de deux minutes lors des créations et périodiquement au fil des requêtes.
 
-Compiler via `npm run build -- --mode phone` et servir le contenu de dist dans le sous-répertoire exploration. La commande `SIM=1 node scripts/phones.js` remplace le transport par un canal inter-onglets pour les tests. La commande sans SIM utilise PeerJS.
+Le [Worker](relay/worker.js) est déployé séparément de GitHub Pages et utilise une base D1 liée sous le nom `DB` avec ce [schéma](relay/schema.sql). Le relais ajoute de la latence, surtout pour les jeux de réflexes. Sa disponibilité dépend des quotas de l’hébergement. Le test en ligne `node scripts/check-relay.mjs` ouvre plusieurs contextes Chromium sans WebRTC et utilise le véritable service. La version Node locale peut fonctionner hors ligne.
+
+Compiler via `npm run build -- --mode phone` et servir le contenu de dist dans le sous-répertoire exploration. La commande `SIM=1 node scripts/phones.js` remplace le transport par un canal inter-onglets pour les tests. La commande sans SIM utilise PeerJS et, sur la page publique, le relais de secours.
 
 
 Le test `SIM=1 QUICK=1 node scripts/phones.js` ajoute une troisième personne et associe un écran par QR. Pour tester de véritables canaux WebRTC avec des clients Node sur la même machine, utiliser Node 24, installer les dépendances facultatives, puis lancer les essais depuis le dépôt.

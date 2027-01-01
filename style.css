@@ -1046,3 +1046,10 @@ dialog[open] > * {
 .crew:has(canvas) img {
   visibility: hidden;
 }
+#connectionStatus:empty {display:none}
+#connectionStatus {color:#fff4b8;font-weight:600;line-height:1.24;font-size:0.93rem}
+.home:has(#connectionStatus:not(:empty)) {overflow-y:auto}
+@media (max-width:640px) {
+  .home:has(#connectionStatus:not(:empty)) .hero {display:none}
+  .home:has(#connectionStatus:not(:empty)) {justify-content:safe center}
+}
