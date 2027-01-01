@@ -1,0 +1,218 @@
+export const tools = [
+  {
+    id: 'O01',
+    name: 'Bouée',
+    price: 4,
+    effect: 'En cas de chute, récupère la moitié de la part théorique arrondie vers le bas',
+  },
+  {
+    id: 'O02',
+    name: 'Bouclier',
+    price: 5,
+    effect: 'Bloque les vols et échanges dirigés contre toi ce tour',
+  },
+  { id: 'O03', name: 'Pelle', price: 6, effect: '+4 si seul sur un trésor collecté' },
+  {
+    id: 'O04',
+    name: 'Boomerang',
+    price: 7,
+    effect: 'Vole jusqu’à 3 du sac d’une cible dans la limite de perte',
+  },
+  {
+    id: 'O05',
+    name: 'Aimant',
+    price: 9,
+    effect: 'Double uniquement ta part de terrain après partage, hors primes',
+  },
+  {
+    id: 'O06',
+    name: 'Dynamite',
+    price: 10,
+    effect:
+      'Fissure un site au tour suivant, signalée avant de choisir, jamais le dernier lieu sûr',
+  },
+  {
+    id: 'O07',
+    name: 'Échange',
+    price: 12,
+    effect: 'Permute deux destinations dont la tienne, une permutation maximum par joueur',
+  },
+  {
+    id: 'O08',
+    name: 'Fantôme',
+    price: 7,
+    effect: 'Poids nul pour la fissure, compte dans le partage',
+  },
+  {
+    id: 'O09',
+    name: 'Ancre',
+    price: 6,
+    effect: 'Stabilise le lieu initialement visé pour tous, même si tu es déplacé',
+  },
+  {
+    id: 'O10',
+    name: 'Clé',
+    price: 4,
+    effect: 'Ouvre un coffre marqué à l’épave sans forcer la serrure',
+  },
+  {
+    id: 'O11',
+    name: 'Longue-vue',
+    price: 5,
+    effect: 'Examine la récompense d’un lieu brumeux avant de choisir',
+  },
+  { id: 'O12', name: 'Torche', price: 3, effect: 'Révèle les valeurs masquées pendant l’éclipse' },
+  {
+    id: 'O13',
+    name: 'Assurance',
+    price: 3,
+    effect: 'Annule la prochaine perte de sac due à une catastrophe ce tour',
+  },
+  {
+    id: 'O14',
+    name: 'Filet',
+    price: 4,
+    effect: 'Rattrape un singe ou un crabe porteur d’un bonus, +4 au lieu indiqué',
+  },
+  {
+    id: 'O15',
+    name: 'Carte au trésor',
+    price: 5,
+    effect: 'Montre une cache privée de +7 sur un lieu annoncé',
+  },
+  {
+    id: 'O16',
+    name: 'Fausse carte',
+    price: 3,
+    effect:
+      'Ajoute à la vue adverse un indice douteux, clairement distinct des gains garantis. Le bon choix de piste vaut +2 à la cible, sinon +2 au farceur',
+  },
+  {
+    id: 'O17',
+    name: 'Parapluie',
+    price: 4,
+    effect: 'Évite les déplacements imposés par la tempête',
+  },
+  {
+    id: 'O18',
+    name: 'Perroquet mécanique',
+    price: 6,
+    effect:
+      'Copie pour le tour suivant le dernier outil standard admissible utilisé publiquement. Pas de copie en chaîne',
+  },
+  {
+    id: 'O19',
+    name: 'Tornade',
+    price: 8,
+    effect:
+      'Mélange les positions de deux trésors avant le prochain choix et montre leurs valeurs finales',
+  },
+  {
+    id: 'O20',
+    name: 'Grappin',
+    price: 6,
+    effect: 'Permet de rejoindre une annexe distante repérée, sans entrer sur un site condamné',
+  },
+  { id: 'X01', name: 'Téléporteur', price: 6, effect: 'Rejoins un secret ouvert' },
+  { id: 'X02', name: 'Rayon réducteur', price: 6, effect: 'Annule tout le poids sur ce lieu' },
+  { id: 'X03', name: 'Clone', price: 6, effect: '+3 sur une seconde piste' },
+  { id: 'X04', name: 'Inversion de gravité', price: 6, effect: 'Repêche les tombés · +2' },
+  { id: 'X05', name: 'Aspirateur', price: 6, effect: 'Restes du partage · jusqu’à 5' },
+]
+export const buddies = [
+  'Singe',
+  'Perroquet',
+  'Tortue',
+  'Chien',
+  'Grenouille',
+  'Crabe',
+  'Aigle',
+  'Caméléon',
+  'Bébé dragon',
+]
+export const secrets = [
+  { id: 'L01', name: 'Grotte sous-marine', clue: 'Bulles alignées à marée basse', place: 'grotte' },
+  {
+    id: 'L02',
+    name: 'Village de singes',
+    clue: 'Bananes suspendues dans les arbres',
+    place: 'jungle',
+  },
+  {
+    id: 'L03',
+    name: 'Ancien casino pirate',
+    clue: 'Lanternes du bateau dans une crique',
+    place: 'plage',
+  },
+  { id: 'L04', name: 'Îlot intermittent', clue: 'Banc de sable qui émerge', place: 'plage' },
+  {
+    id: 'L05',
+    name: 'Laboratoire abandonné',
+    clue: 'Lueur bleue et antenne rouillée',
+    place: 'temple',
+  },
+  {
+    id: 'L06',
+    name: 'Sanctuaire derrière la cascade',
+    clue: 'Empreintes humides et rideau d’eau qui s’ouvre',
+    place: 'grotte',
+  },
+  {
+    id: 'L07',
+    name: 'Cabane de la sorcière',
+    clue: 'Champignons lumineux et fumée violette',
+    place: 'jungle',
+  },
+  { id: 'L08', name: 'Épave extraterrestre', clue: 'Reflets verts dans le ciel', place: 'epave' },
+  { id: 'L09', name: 'Mine de diamants', clue: 'Wagonnet qui sort de la roche', place: 'volcan' },
+  {
+    id: 'L10',
+    name: 'Passage souterrain',
+    clue: 'Courant d’air et entrée dans la falaise',
+    place: 'camp',
+  },
+]
+export const weather = [
+  'Marée basse',
+  'Pluie d’or',
+  'Crabes chapardeurs',
+  'Cargaison perdue',
+  'Séisme',
+  'Navire pirate',
+  'Éruption',
+  'Tsunami',
+  'Cyclone',
+  'Éclipse',
+  'Invasion de singes',
+  'Dinosaure',
+  'Marée exceptionnelle',
+  'Enlèvement cosmique',
+  'Orage tropical',
+]
+export const quests = [
+  'Trésor du capitaine',
+  'Petites nageuses',
+  'Bateau échoué',
+  'Cristaux du temple',
+  'Butin des singes',
+  'Quatre flammes anciennes',
+  'Prisonnier pirate',
+  'Créature légendaire',
+]
+export const merchants = [
+  'Pirate au perroquet',
+  'Raton laveur louche',
+  'Sorcière',
+  'Tortue sage',
+  'Extraterrestre rare',
+]
+export const buildings = [
+  'Pont',
+  'Cabane',
+  'Tour de guet',
+  'Port',
+  'Barricade',
+  'Mine',
+  'Piège',
+  'Banque',
+]

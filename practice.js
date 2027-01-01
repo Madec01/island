@@ -20,7 +20,7 @@ export class Practice {
   send(raw) {
     const m = JSON.parse(raw)
     if (m.type === 'new') {
-      const r = (this.room = room('SOLO'))
+      const r = (this.room = room('SOLO',2))
       r.host = add(r, { name: m.name, color: m.color, animal: m.animal }).id
       for (const name of ['Léa', 'Noé', 'Lou']) add(r, { name, bot: true })
       this.loop = setInterval(() => {
@@ -48,7 +48,7 @@ export class Practice {
         animal,
       }))
       const { rounds, intro, muted, serial } = r
-      Object.assign(r, room('SOLO'), { rounds, intro, muted, serial: serial + 1 })
+      Object.assign(r, room('SOLO',2), { rounds, intro, muted, serial: serial + 1 })
       players.forEach((p) => add(r, p))
       r.host = r.players[0].id
     } else input(r, r.players[0], m, now)

@@ -1,0 +1,586 @@
+{
+  "browser": "156.0.8078.79",
+  "checks": [
+    {
+      "id": "R01",
+      "steps": 2,
+      "peak": 132,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R02",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R03",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R04",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R05",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R06",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R07",
+      "steps": 2,
+      "peak": 179,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R08",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R09",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R10",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R11",
+      "steps": 2,
+      "peak": 179,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R12",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R13",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R14",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R15",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R16",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R17",
+      "steps": 2,
+      "peak": 132,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R18",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R19",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R20",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R21",
+      "steps": 3,
+      "peak": 147,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R22",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R23",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R24",
+      "steps": 2,
+      "peak": 132,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R25",
+      "steps": 4,
+      "peak": 147,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R26",
+      "steps": 3,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R27",
+      "steps": 2,
+      "peak": 140,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R28",
+      "steps": 2,
+      "peak": 179,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R29",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R30",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R31",
+      "steps": 2,
+      "peak": 132,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R32",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R33",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R34",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "R35",
+      "steps": 2,
+      "peak": 132,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "D01",
+      "steps": 2,
+      "peak": 163,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "D02",
+      "steps": 2,
+      "peak": 163,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "D03",
+      "steps": 2,
+      "peak": 147,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "D04",
+      "steps": 2,
+      "peak": 163,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "D05",
+      "steps": 2,
+      "peak": 163,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C01",
+      "steps": 3,
+      "peak": 218,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C02",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C03",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C04",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C05",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C06",
+      "steps": 3,
+      "peak": 218,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C07",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "C08",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "K01",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "K02",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "K03",
+      "steps": 4,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "K04",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "K05",
+      "steps": 4,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "K06",
+      "steps": 4,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A01",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A02",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A03",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A04",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A05",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A06",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A07",
+      "steps": 2,
+      "peak": 140,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A08",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "A09",
+      "steps": 2,
+      "peak": 148,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L01",
+      "steps": 2,
+      "peak": 184,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L02",
+      "steps": 2,
+      "peak": 187,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L03",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L04",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L05",
+      "steps": 2,
+      "peak": 140,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L06",
+      "steps": 2,
+      "peak": 184,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L07",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L08",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L09",
+      "steps": 2,
+      "peak": 140,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "L10",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "M01",
+      "steps": 3,
+      "peak": 234,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "M02",
+      "steps": 3,
+      "peak": 218,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "M03",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "M04",
+      "steps": 3,
+      "peak": 202,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "M05",
+      "steps": 3,
+      "peak": 218,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "P01",
+      "steps": 2,
+      "peak": 140,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "P03",
+      "steps": 6,
+      "peak": 195,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "P04",
+      "steps": 2,
+      "peak": 124,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "P05",
+      "steps": 3,
+      "peak": 195,
+      "overflow": false,
+      "tooSmall": false
+    },
+    {
+      "id": "P06",
+      "steps": 2,
+      "peak": 140,
+      "overflow": false,
+      "tooSmall": false
+    }
+  ]
+}

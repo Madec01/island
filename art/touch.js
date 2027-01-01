@@ -17,6 +17,11 @@ const slots = {
   plage: [0.5, 2],
   epave: [0.83, 2],
 }
+export function pinTag(p) {
+  const tag = p.tag?.replace(/^⚠\s*/, '') || ''
+  const trace = p.offers?.some((o) => o.label.startsWith('Explorer'))
+  return (p.danger ? '⚠ ' : '') + (trace ? 'Explorer' : tag || 'Sac')
+}
 export function touchLayout(canvas, s) {
   if (!camera.src) camera.src = portraitURL
   const w = canvas.clientWidth || 330,
@@ -76,14 +81,25 @@ export function updatePins(canvas, s, { w, h, bw, bh, pins }) {
       const short = { camp: 'Camp', sable: 'Sable' }
       b.textContent = s.final ? 'Coffre' : short[p.id] || p.name
       const prize = document.createElement('span')
-      if (p.gold) prize.className = 'island-gold'
-      prize.textContent = p.gold || (p.id === 'camp' ? 'Bouée' : 'Objet')
+      if (p.gold && !p.masked) prize.className = 'island-gold'
+      prize.textContent =
+        p.masked || p.gold === null
+          ? p.range || '4–30'
+          : p.gold || (p.id === 'camp' ? (s.version === 2 ? 'Dépôt' : 'Bouée') : 'Objet')
+      if (p.tag || p.danger) {
+        const flag = document.createElement('small')
+        flag.textContent = pinTag(p)
+        b.classList.add('pin-tagged')
+        b.append(flag)
+      }
       b.append(prize)
       b.setAttribute(
         'aria-label',
         [
           s.final ? 'Coffre' : p.name,
-          p.gold ? p.gold + ' pièces' : prize.textContent,
+          p.gold && !p.masked ? p.gold + ' pièces' : prize.textContent,
+          p.tag || '',
+          p.danger ? 'Sac exposé' : '',
           p.crack ? 'sol fissuré' : 'sol sûr',
         ].join(', '),
       )

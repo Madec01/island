@@ -1,3 +1,4 @@
+import { socialAction } from './social-actions.js'
 import { add, room, begin, games, input, tick, project } from '../engine.js'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
@@ -9,6 +10,7 @@ function action(r, i, j) {
     y = (Math.sin(j * 0.3 + i) + 1) / 2,
     n = j + i
   const s = r.ctx.state
+  if (r.game.startsWith('S')) return socialAction(r.ctx, r.players[i].id)
   switch (r.game) {
     case 'I01':
     case 'I04':
@@ -53,10 +55,11 @@ function action(r, i, j) {
   }
 }
 function replay(code, log) {
-  const r = room('TESTAB'),
+  const r = room('TESTAB', 2),
     frames = [],
     commands = []
   for (const name of ['Martin', 'Léa', 'Noé', 'Lou']) add(r, { name })
+  r.options.seated = true
   begin(r, 100000, { seed, force: code })
   if (code === 'HELI') r.round = r.rounds
   while (r.phase !== 'play') tick(r, r.deadline)
@@ -66,6 +69,7 @@ function replay(code, log) {
   for (let k = 0; k < steps; k++) {
     const now = start + k * 50
     tick(r, now)
+    if (r.phase === 'result') break
     if (k % 10 === 5)
       for (const [i, p] of r.players.entries()) {
         const cmd = log
@@ -74,6 +78,7 @@ function replay(code, log) {
         assert.equal(cmd.at, now)
         assert.equal(cmd.id, p.id)
         commands.push(cmd)
+        if (!cmd.a) continue
         input(r, p, { type: 'act', ...cmd }, now)
       }
     for (const p of r.players) {
@@ -84,7 +89,7 @@ function replay(code, log) {
     if (log) assert.equal(project(r, null, now).me, null)
     frames.push(JSON.stringify([r.ctx.state, r.ctx.scores]))
   }
-  tick(r, r.deadline)
+  if (r.phase === 'play') tick(r, r.deadline)
   assert.equal(r.phase, 'result')
   if (log) project(r, null, r.start)
   const result = r.players.map((p) => project(r, p.id, r.start))
@@ -106,10 +111,10 @@ for (const code of Object.keys(games).sort()) {
     screen: true,
     roles: a.result.map((v) => v.me.id),
     steps: a.frames.length,
-    actions: a.commands.length,
+    actions: a.commands.filter((a) => a.a).length,
     identical: true,
     gains: a.result[0].players.map((p) => p.award.gain),
   })
 }
-assert.equal(matrix.length, 25)
-writeFileSync('proofs/v11/matrix.json', JSON.stringify(matrix, null, 2))
+assert.equal(matrix.length, 41)
+writeFileSync('proofs/v2/matrix.json', JSON.stringify(matrix, null, 2))

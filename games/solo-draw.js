@@ -143,6 +143,15 @@ function helicopter(g, t) {
   g.save()
   g.translate(480 + sin(t * 0.72) * 21, 59 + sin(t * 4) * 4)
   g.rotate(sin(t * 3) * 0.035)
+  if (g.canvas?.drawModel?.(g, 'heli', 41, 1, 280)) {
+    const a = t * 29
+    oval(g, 0, -47, 149, 6, '#fff5')
+    line(g, -150 * sin(a), -47, 150 * sin(a), -47, 6, ink)
+    line(g, 142 - 22 * sin(a), -15 - 22 * cos(a), 142 + 22 * sin(a), -15 + 22 * cos(a), 5, ink)
+    oval(g, 142, -15, 6, 6, '#ffe077')
+    g.restore()
+    return
+  }
   line(g, -41, 29, -41, 42, 6, ink)
   line(g, 31, 29, 31, 42, 6, ink)
   line(g, -58, 42, 47, 42, 6, ink)
@@ -181,6 +190,10 @@ function coconut(g, x, y, size, type, t) {
   g.save()
   g.translate(x, y)
   g.scale(size / 54, size / 54)
+  if (type === 1 && g.canvas?.drawModel?.(g, 'coco', 0, -2, 77)) {
+    g.restore()
+    return
+  }
   if (type < 0) {
     line(g, 3, -16, 10, -32, 4, '#48283b')
     rect(g, -2, -23, 14, 9, ink, 3)

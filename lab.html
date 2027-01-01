@@ -23,7 +23,7 @@
   ;(async () => {
     if ((await fetch('./health').then((r) => r.json())).lab) {
       bar.innerHTML =
-        '<button id="next">Phase suivante</button><button id="end">Finale</button> Vitesse <input id="speed" type=number value=1> Latence ms <input id="lag" type=number value=0><button id="apply">Appliquer</button><p>Créer sur le premier téléphone, associer la TV et ajouter les bots. Paramètres URL ?seed=1&game=B02 ou ?ref=1 ou &event=Séisme</p>'
+        '<button id="next">Phase suivante</button><button id="end">Finale</button> Vitesse <input id="speed" type=number value=1> Latence ms <input id="lag" type=number value=0><button id="apply">Appliquer</button><p>Créer sur le premier téléphone, associer la TV et ajouter les bots. Paramètres URL ?seed=1&game=B02 ou ?ref=1 ou &amp;scene=L06&amp;global=G05&amp;quest=0. Pour les jeux sociaux, rejoignez le salon avec des joueurs humains.</p>'
       for (let src of ['tv.html', 'index.html' + location.search, 'index.html']) {
         let f = document.createElement('iframe')
         f.name = 'pane' + frames.length

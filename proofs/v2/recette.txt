@@ -1,0 +1,182 @@
+✔ I05 • dévoilement du glyphe en cours sans séquence future (0.735954ms)
+ℹ tests 157
+ℹ suites 0
+ℹ pass 157
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12084.298527
+
+[final4]
+E01 · rames reçues après délais simulés de 80 et 240 ms
+Mobiles 4 joueurs I01 E01 S01 B02 S05 I04 C03 S07 B03 E04 S11 I06 HELI podium et revanche OK
+E01 · rames reçues après délais simulés de 80 et 240 ms
+Kraken · retrait physique simulé, rattachement, deux bascules indépendantes et contrôles conservés
+I04 · visée conservée et envoi unique après retrait manuel { x: 0.8000000090826126, y: 0.6950000885565017 }
+Avec TV 4 joueurs I01 E01 S01 B02 S05 I04 C03 S07 B03 E04 S11 I06 HELI podium et revanche OK
+Aucun SDK Cast chargé · aucune page publique dans le parcours mobile
+
+[v2counts]
+Mobiles 2 joueurs I01 C03 S12 I07 C01 S07 I04 I08 F01 I02 I06 S06 HELI podium et revanche OK
+Mobiles 8 joueurs I06 E04 S01 I09 C01 S12 B02 I04 S07 B01 E02 S11 HELI podium et revanche OK
+Mobiles 3 joueurs I01 C03 S01 I09 B03 S05 I07 B04 S09 I08 I05 S11 HELI podium et revanche OK
+Mobiles 5 joueurs I06 E02 S01 B02 E03 S05 I04 B04 S08 I08 C01 S11 HELI podium et revanche OK
+Mobiles 7 joueurs I06 E02 S01 B02 E03 S05 I04 B04 S08 I08 C01 S11 HELI podium et revanche OK
+Mobiles 6 joueurs I06 E04 S01 I09 C01 S12 B02 I04 S07 B01 E02 S11 HELI podium et revanche OK
+Aucun SDK Cast chargé · aucune page publique dans le parcours mobile
+
+[newassoc]
+Salon existant proposé et lien mobile décodé.
+Rotation à deux minutes, ancien QR refusé, nouvelle association sans place supplémentaire, retrait réussi.
+
+[newhttps]
+HTTPS /island/ + WSS séparé en boucle locale, certificat de test · 2 joueurs, TV 720p, QR décodé et suivi, rechargements et receiver.html HTTP 200
+
+[newcast]
+SDK simulés · message perdu, répétition, ticket, ACK, TV publique, reprise et perte TV vérifiés
+
+[rtc3]
+RTCDataChannel ouvert entre deux clients PeerJS locaux
+TV passive, choix secrets, gains et reprise du second joueur vérifiés
+
+[rtc4]
+RTCDataChannel ouvert entre deux clients PeerJS locaux
+Quatre joueurs, mots privés, débat, votes, bluff, étoiles et revanche avec écran vérifiés
+
+[pub2]
+Page publique, salon sur téléphone hôte, lien et code OK
+Choix et révélation avec un robot dans le salon public OK
+
+[rootpub]
+Pages • 4 personnages, podium et revanche, sans WebSocket
+
+[v2group]
+I01 8 messages de commande transmis, résultat affiché sur 4 écrans
+I01 8 messages de commande transmis, résultat affiché sur 5 écrans
+HELI 8 messages de commande transmis, résultat affiché sur 4 écrans
+HELI 8 messages de commande transmis, résultat affiché sur 5 écrans
+I02 4 messages de commande transmis, résultat affiché sur 4 écrans
+I02 4 messages de commande transmis, résultat affiché sur 5 écrans
+I03 4 messages de commande transmis, résultat affiché sur 4 écrans
+I03 4 messages de commande transmis, résultat affiché sur 5 écrans
+I04 4 messages de commande transmis, résultat affiché sur 4 écrans
+I04 4 messages de commande transmis, résultat affiché sur 5 écrans
+I05 4 messages de commande transmis, résultat affiché sur 4 écrans
+I05 4 messages de commande transmis, résultat affiché sur 5 écrans
+I06 4 messages de commande transmis, résultat affiché sur 4 écrans
+I06 4 messages de commande transmis, résultat affiché sur 5 écrans
+I07 4 messages de commande transmis, résultat affiché sur 4 écrans
+I07 4 messages de commande transmis, résultat affiché sur 5 écrans
+I08 8 messages de commande transmis, résultat affiché sur 4 écrans
+I08 8 messages de commande transmis, résultat affiché sur 5 écrans
+I09 8 messages de commande transmis, résultat affiché sur 4 écrans
+I09 8 messages de commande transmis, résultat affiché sur 5 écrans
+I10 8 messages de commande transmis, résultat affiché sur 4 écrans
+I10 8 messages de commande transmis, résultat affiché sur 5 écrans
+E01 4 messages de commande transmis, résultat affiché sur 4 écrans
+E01 4 messages de commande transmis, résultat affiché sur 5 écrans
+E02 4 messages de commande transmis, résultat affiché sur 4 écrans
+E02 4 messages de commande transmis, résultat affiché sur 5 écrans
+E03 4 messages de commande transmis, résultat affiché sur 4 écrans
+E03 4 messages de commande transmis, résultat affiché sur 5 écrans
+E04 4 messages de commande transmis, résultat affiché sur 4 écrans
+E04 4 messages de commande transmis, résultat affiché sur 5 écrans
+E05 23 messages de commande transmis, résultat affiché sur 4 écrans
+E05 18 messages de commande transmis, résultat affiché sur 5 écrans
+B01 8 messages de commande transmis, résultat affiché sur 4 écrans
+B01 8 messages de commande transmis, résultat affiché sur 5 écrans
+B02 4 messages de commande transmis, résultat affiché sur 4 écrans
+B02 4 messages de commande transmis, résultat affiché sur 5 écrans
+B03 21 messages de commande transmis, résultat affiché sur 4 écrans
+B03 18 messages de commande transmis, résultat affiché sur 5 écrans
+B04 10 messages de commande transmis, résultat affiché sur 4 écrans
+B04 12 messages de commande transmis, résultat affiché sur 5 écrans
+C01 4 messages de commande transmis, résultat affiché sur 4 écrans
+C01 4 messages de commande transmis, résultat affiché sur 5 écrans
+C02 4 messages de commande transmis, résultat affiché sur 4 écrans
+C02 4 messages de commande transmis, résultat affiché sur 5 écrans
+C03 4 messages de commande transmis, résultat affiché sur 4 écrans
+C03 4 messages de commande transmis, résultat affiché sur 5 écrans
+F01 4 messages de commande transmis, résultat affiché sur 4 écrans
+F01 4 messages de commande transmis, résultat affiché sur 5 écrans
+F02 4 messages de commande transmis, résultat affiché sur 4 écrans
+F02 4 messages de commande transmis, résultat affiché sur 5 écrans
+
+[finalF]
+F01 4 messages de commande transmis, résultat affiché sur 4 écrans
+F01 4 messages de commande transmis, résultat affiché sur 5 écrans
+F02 4 messages de commande transmis, résultat affiché sur 4 écrans
+F02 4 messages de commande transmis, résultat affiché sur 5 écrans
+
+[socnet]
+S01 mobile OK
+S02 mobile OK
+S03 mobile OK
+S04 mobile OK
+S05 mobile OK
+S06 mobile OK
+S07 mobile OK
+S08 mobile OK
+S09 mobile OK
+S10 mobile OK
+S11 mobile OK
+S12 mobile OK
+S13 mobile OK
+S14 mobile OK
+S15 mobile OK
+S16 mobile OK
+S01 écran OK
+S02 écran OK
+S03 écran OK
+S04 écran OK
+S05 écran OK
+S06 écran OK
+S07 écran OK
+S08 écran OK
+S09 écran OK
+S10 écran OK
+S11 écran OK
+S12 écran OK
+S13 écran OK
+S14 écran OK
+S15 écran OK
+S16 écran OK
+
+[newmemo]
+QR TV 1080p décodé avec le bon lien
+Mobile { loadMs: 1086, renduParSec: 17, rafParSec: 21.6, p95ms: 83 }
+TV { loadMs: 786, renduParSec: 16.3, rafParSec: 16.1, p95ms: 83 }
+I01 + HELI · résultat et revanche 1 · tas JS après GC (Kio) 3235
+I02 + HELI · résultat et revanche 2 · tas JS après GC (Kio) 3295
+I03 + HELI · résultat et revanche 3 · tas JS après GC (Kio) 3372
+I04 + HELI · résultat et revanche 4 · tas JS après GC (Kio) 3405
+I05 + HELI · résultat et revanche 5 · tas JS après GC (Kio) 3498
+I06 + HELI · résultat et revanche 6 · tas JS après GC (Kio) 3517
+I07 + HELI · résultat et revanche 7 · tas JS après GC (Kio) 3456
+I08 + HELI · résultat et revanche 8 · tas JS après GC (Kio) 3582
+I09 + HELI · résultat et revanche 9 · tas JS après GC (Kio) 3610
+I10 + HELI · résultat et revanche 10 · tas JS après GC (Kio) 3638
+
+[perf2]
+QR TV 1080p décodé avec le bon lien
+Mobile { loadMs: 294, renduParSec: 30.2, rafParSec: 60.2, p95ms: 17 }
+TV { loadMs: 255, renduParSec: 29.9, rafParSec: 59.9, p95ms: 17 }
+I01 + HELI · résultat et revanche 1 · tas JS après GC (Kio) 3274
+I02 + HELI · résultat et revanche 2 · tas JS après GC (Kio) 3250
+I03 + HELI · résultat et revanche 3 · tas JS après GC (Kio) 3292
+I04 + HELI · résultat et revanche 4 · tas JS après GC (Kio) 3417
+I05 + HELI · résultat et revanche 5 · tas JS après GC (Kio) 3460
+I06 + HELI · résultat et revanche 6 · tas JS après GC (Kio) 3475
+I07 + HELI · résultat et revanche 7 · tas JS après GC (Kio) 3503
+I08 + HELI · résultat et revanche 8 · tas JS après GC (Kio) 3477
+I09 + HELI · résultat et revanche 9 · tas JS après GC (Kio) 3500
+I10 + HELI · résultat et revanche 10 · tas JS après GC (Kio) 3619
+
+[kittest]
+No errors detected in compressed data of Exploration-Salon.zip.
+{"ok":true,"version":2,"lab":false}
+Deux QR décodés et ouverts, deux téléphones et une TV sur adresse réseau.
+Gains 18 et 12, premier défi I06
+Geste et résultat à vitesse normale, aucune erreur navigateur
+No errors detected in compressed data of Exploration-Windows-x64.zip.

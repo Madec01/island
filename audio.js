@@ -43,9 +43,14 @@ export function sound(freq = 520, delay = 0, down = false, local = false) {
   o.start(t)
   o.stop(t + 0.3)
 }
+let speaker
 export function score(s, left) {
   owner = s.music && !s.muted
   if (!enabled) return
+  if (s.game?.startsWith('S') && s.phase === 'play' && s.view?.speaker !== speaker) {
+    speaker = s.view?.speaker
+    if (speaker) sound(628)
+  }
   let next =
     s.phase === 'lobby'
       ? 0
@@ -54,7 +59,7 @@ export function score(s, left) {
         : s.final
           ? 4
           : s.game
-            ? 'FC'.includes(s.game[0])
+            ? 'FCS'.includes(s.game[0])
               ? 3
               : 2
             : 1

@@ -1,4 +1,6 @@
-import { touchLayout, updatePins, sea } from './art/touch.js'
+import { actorFrame, buddy } from './art/activities.js'
+import { landscape, closeup } from './art/world.js'
+import { pinTag, touchLayout, updatePins, sea } from './art/touch.js'
 import anchors from './art/anchors.json'
 const { sin, cos, abs, PI } = Math,
   TAU = 2 * PI
@@ -189,7 +191,7 @@ function position(id, finale = false) {
     o = offsets[id] || [0, 0]
   return [p[0] + o[0], p[1] + o[1]]
 }
-function sign(c, p, finale) {
+function sign(c, p, finale, version) {
   const [x, y] = position(p.id, finale)
   const w = p.name.length > 8 ? 234 : 204
   const danger = p.crack,
@@ -204,14 +206,28 @@ function sign(c, p, finale) {
     line(c, [-w / 2 + 27, -18, -w / 2 + 16, 0, -w / 2 + 26, 0, -w / 2 + 17, 18], '#ffda56', 5)
   }
   label(c, finale ? 'Coffre' : p.name, danger ? -19 : -33, 2, 29, 'white', w - (danger ? 123 : 98))
-  if (p.gold) {
+  if (p.danger || p.tag) {
+    rect(c, -w * 0.43, 25, w * 0.86, 32, 10, p.danger ? '#a12436' : '#0f5163')
+    label(c, pinTag(p), 0, 42, 23, '#fff7ca', w * 0.81)
+  }
+  if (p.gold === null || p.masked) label(c, p.range || '4–30', w / 2 - 36, 2, 22, '#ffdc45', 60)
+  else if (p.gold) {
     const u = w / 2 - 24
     oval(c, u, 0, 14, 17, '#e17d0a')
     oval(c, u - 1, -1, 13, 16, '#ffd53d')
     oval(c, u - 1, -1, 7, 10, '#f5960b')
     line(c, [u - 3, -7, u - 4, 1], '#ffef63', 3)
     label(c, String(p.gold), u - 34, 2, 32, '#ffdc45', 35)
-  } else label(c, p.id === 'camp' ? 'Bouée' : 'Objet', w / 2 - 37, 2, 21, '#ffdc45', 60)
+  } else
+    label(
+      c,
+      p.id === 'camp' ? (version === 2 ? 'Dépôt' : 'Bouée') : 'Objet',
+      w / 2 - 37,
+      2,
+      21,
+      '#ffdc45',
+      60,
+    )
   c.restore()
 }
 function boat(c, x, y, scale, pirate = false) {
@@ -265,6 +281,7 @@ function visitor(c, p, x, y, size, rot, lift, wet, pose, flip) {
   c.rotate(rot)
   const im = cast[p.animal]
   if (flip) c.scale(-1, 1)
+  const in3D = !pose && c.canvas.drawPawn?.(c, p, size)
   if (poses.naturalWidth && pose) {
     c.drawImage(
       poses,
@@ -277,7 +294,7 @@ function visitor(c, p, x, y, size, rot, lift, wet, pose, flip) {
       size * 1.08,
       size * 1.08,
     )
-  } else if (im?.naturalWidth) c.drawImage(im, -size * 0.5, -size * 0.5, size, size)
+  } else if (!in3D && im?.naturalWidth) c.drawImage(im, -size * 0.5, -size * 0.5, size, size)
   if (wet) {
     oval(c, -size * 0.29, 0.22 * size, size * 0.052, size * 0.077, '#50ddec')
     oval(c, 0.23 * size, -0.16 * size, size * 0.04, size * 0.078, '#56e7ff')
@@ -304,7 +321,7 @@ function party(c, s, t, clock, reduce) {
     lobby = phase === 'lobby',
     podium = phase === 'podium',
     reveal = phase === 'reveal',
-    loot = phase === 'loot'
+    loot = phase === 'loot' || phase === 'explore'
   const n = players.length,
     gap = Math.min(lobby || podium ? 155 : 118, 948 / n)
   const jumps = reveal ? t : loot ? 6 + t : 0
@@ -355,7 +372,7 @@ function party(c, s, t, clock, reduce) {
       const destX = cx + ((j % cols) - (num - 1) / 2) * stride,
         destY = cy + (same.length > 2 ? 100 : 121) + h * 81
       const move = ease(jumps / 2)
-      x = mix(x, destX, move)
+      x = mix(x, destX, move) + (s.world ? (622 - (x + destX) / 2) * Math.sin(move * PI) * 0.66 : 0)
       y = mix(y, destY, move)
       size = mix(size, stride, move)
       if (jumps < 2) {
@@ -408,8 +425,9 @@ function party(c, s, t, clock, reduce) {
       caption = ''
     }
     visitor(c, p, x, y, size, rot, lift, wet, pose, flip)
+    if (p.buddy) buddy(c, p, x, y, size, clock)
     if (wet) spray(c, x, y, jumps - 4.37)
-    if (outcome && (loot || (reveal && t > 4.5))) {
+    if (outcome && (phase === 'loot' || (reveal && t > 4.5))) {
       const gain = outcome.gain
       if (gain > 0) bag(c, x + size * 0.33, y - 16, 0.64 + Math.min(4, Math.floor(gain / 5)) * 0.14)
       label(
@@ -589,8 +607,8 @@ function handheld(canvas, s, t, clock, stage, reduce) {
   updatePins(canvas, s, layout)
   const { phase, players } = s,
     n = players.length
-  const reveal = phase === 'reveal' || phase === 'loot',
-    jumps = phase === 'loot' ? 6 + t : t
+  const reveal = ['reveal', 'loot', 'explore'].includes(phase),
+    jumps = phase === 'loot' || phase === 'explore' ? 6 + t : t
   const lobby = phase === 'lobby' || phase === 'podium' || phase === 'evolve'
   const screen = ['choice', 'announce', 'lock'].includes(phase)
   if (s.final && (screen || reveal)) {
@@ -621,6 +639,7 @@ function handheld(canvas, s, t, clock, stage, reduce) {
       for (let i = 0; i < 28; i++)
         oval(c, (i * 118) % w, (t * 89 + i * 45) % h, 4 + 3 * cos(clock * 6 + i), 7, '#ffe165')
   }
+  landscape(c, s, t, clock, layout)
   if (phase === 'intro') {
     c.save()
     const zoom = Math.min(w / 1100, h / 680)
@@ -717,7 +736,9 @@ function handheld(canvas, s, t, clock, stage, reduce) {
     const result = s.results?.[p.id]
     if (arrival) {
       const move = ease(jumps / 2)
-      x = mix(x, arrival.x, move)
+      x =
+        mix(x, arrival.x, move) +
+        (s.world ? (w * 0.48 - (x + arrival.x) / 2) * Math.sin(move * PI) * 0.6 : 0)
       y = mix(y, arrival.y, move)
       size = mix(size, arrival.step, move)
       if (jumps < 2) {
@@ -765,10 +786,11 @@ function handheld(canvas, s, t, clock, stage, reduce) {
     c.translate(x, y)
     c.scale(size / 100, size / 100)
     visitor(c, p, 0, 0, 100, rot, (lift * 100) / size, wet, pose, flip)
-    if (arrival && jumps > 4.5 && result.gain > 0)
+    if (p.buddy) buddy(c, p, 0, 0, 100, clock)
+    if (phase !== 'explore' && arrival && jumps > 4.5 && result.gain > 0)
       bag(c, 34, -16, 0.66 + Math.min(4, Math.floor(result.gain / 5)) * 0.15)
     c.restore()
-    if (arrival && jumps > 4.5) {
+    if (phase !== 'explore' && arrival && jumps > 4.5) {
       const gain = result.gain
         ? '+' + result.gain
         : wet
@@ -790,6 +812,7 @@ function handheld(canvas, s, t, clock, stage, reduce) {
     spray(c, 0, 0, jumps - 4.37)
     c.restore()
   }
+  if (phase === 'explore') closeup(c, s, reduce ? 10 : t, clock, layout, visitor)
   if (seen.size > 48) seen.clear()
   c.restore()
 }
@@ -806,14 +829,20 @@ export function drawBoard(canvas, s, t) {
   const stage = s.round ? Math.min(2, Math.floor(((s.round - 1) * 3) / s.rounds)) : 0
   const reveal = s.phase === 'reveal'
   if (reveal && reduce) t = 5.8
+  if (s.version === 2 || s.world) actorFrame(canvas, s, clock)
+  else canvas.drawPawn = undefined
   if (canvas.dataset.mobile === '1') return handheld(canvas, s, t, clock, stage, reduce)
   c.save()
   c.scale(canvas.width / 1280, canvas.height / 720)
   if (reveal && !reduce) {
     const z = 1 + 0.046 * ease((t - 1.1) / 1.4) * (1 - ease((t - 3.3) / 1.2))
-    c.translate(640, 360)
+    const fall = s.world && Object.values(s.results || {}).find((r) => r.fall)
+    const [fx, fy] = fall ? position(fall.place, s.final) : [640, 360]
+    const focusX = mix(640, fx, 0.52),
+      focusY = mix(360, fy, 0.52)
+    c.translate(focusX, focusY)
     c.scale(z, z)
-    c.translate(-640, -360)
+    c.translate(-focusX, -focusY)
   }
   ocean(c, clock, stage)
   relief(c, clock, canvas)
@@ -825,15 +854,16 @@ export function drawBoard(canvas, s, t) {
     c.fillStyle = g
     c.fillRect(0, 0, 1280, 720)
   }
-  if (['announce', 'choice', 'lock', 'reveal', 'loot'].includes(s.phase)) {
+  landscape(c, s, t, clock, null)
+  if (['announce', 'choice', 'lock', 'reveal', 'loot', 'explore'].includes(s.phase)) {
     events(c, s, t, clock, stage)
     for (const p of s.places) {
       if (
-        ((reveal && t > 1.8) || s.phase === 'loot') &&
+        ((reveal && t > 1.8) || s.phase === 'loot' || s.phase === 'explore') &&
         !s.players.some((q) => s.results?.[q.id]?.place === p.id)
       )
         continue
-      sign(c, p, s.final)
+      sign(c, p, s.final, s.version)
     }
   }
   if (s.phase === 'intro') tutorial(c, s, t, clock, reduce)

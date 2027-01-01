@@ -10,3 +10,4 @@ SAMPLES=32 WIDTH=1920 blender -b --python-exit-code 1 -P art/lagon.py
 mv public/art/{lagon.png,lagon.glb,equipage.glb} art/source/
 convert art/source/lagon.png -quality 91 public/art/lagon.webp
 blender -b --python-exit-code 1 -P art/portrait.py
+bash scripts/art-prep.sh

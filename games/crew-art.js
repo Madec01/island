@@ -1,14 +1,4 @@
-import {
-  box,
-  path,
-  label,
-  oval,
-  ink,
-  cream,
-  gold,
-  hot,
-  mint,
-} from './crew-kit.js'
+import { box, path, label, oval, ink, cream, gold, hot, mint } from './crew-kit.js'
 
 /** Toutes les coordonnées sont locales aux personnages, sur le canevas de jeu 960 × 540. */
 export function fin(g, x, y, direction, t) {
@@ -18,14 +8,11 @@ export function fin(g, x, y, direction, t) {
   oval(g, -4, 27, 64, 16, '#01436d60')
   for (let i = 0; i < 8; i++) {
     const f = (t * 2 + i / 8) % 1
-    oval(
-      g,
-      -36 - 54 * f,
-      14 + Math.sin(i * 7) * 22,
-      11 * (1 - f),
-      6 * (1 - f),
-      '#eaffff99',
-    )
+    oval(g, -36 - 54 * f, 14 + Math.sin(i * 7) * 22, 11 * (1 - f), 6 * (1 - f), '#eaffff99')
+  }
+  if (g.canvas?.drawModel?.(g, 'B01', 0, 0, 130)) {
+    g.restore()
+    return
   }
   g.save()
   g.translate(-38, -2)
@@ -101,6 +88,10 @@ export function flyingSaucer(g, x, y, t) {
   g.translate(x, y)
   oval(g, 0, 42, 62, 18, '#001c3d6c')
   g.rotate(0.09 * Math.sin(t * 5))
+  if (g.canvas?.drawModel?.(g, 'B04', 0, 0, 158)) {
+    g.restore()
+    return
+  }
   oval(g, 0, -8, 38, 34, '#1d224e')
   oval(g, 0, -8, 34, 31, '#70ebee')
   oval(g, -15, -24, 8, 5, cream)
@@ -111,8 +102,7 @@ export function flyingSaucer(g, x, y, t) {
   oval(g, 0, -1, 59, 12, '#dc9fff')
   for (let i = 0; i < 7; i++) {
     const a = (2 * Math.PI * i) / 7 + t * 2
-    if (Math.sin(a) > 0)
-      oval(g, 55 * Math.cos(a), 8 + 7 * Math.sin(a), 6, 4, i % 2 ? mint : gold)
+    if (Math.sin(a) > 0) oval(g, 55 * Math.cos(a), 8 + 7 * Math.sin(a), 6, 4, i % 2 ? mint : gold)
   }
   g.restore()
 }
@@ -136,6 +126,10 @@ export function crystal(g, x, y, t) {
   g.save()
   g.translate(x, y + 5 * Math.sin(t * 3))
   oval(g, 0, 35, 34, 9, '#48dcff3b')
+  if (g.canvas?.drawModel?.(g, 'gem', 0, 0, 80)) {
+    g.restore()
+    return
+  }
   path(
     g,
     [
@@ -215,8 +209,7 @@ export function temple(g, x, y) {
   box(g, -48, 20, 96, 12, gold, 4)
   for (const side of [-1, 1]) {
     box(g, side * 33 - 10, -24, 20, 46, '#d98131', 4)
-    for (let i = 0; i < 3; i++)
-      box(g, side * 33 - 10, -21 + i * 14, 17, 11, '#ffcb59', 2)
+    for (let i = 0; i < 3; i++) box(g, side * 33 - 10, -21 + i * 14, 17, 11, '#ffcb59', 2)
   }
   path(
     g,
@@ -260,6 +253,10 @@ export function craft(g, x, y, t) {
       22 + f * 24,
       f > 0.48 ? '#fdf1df88' : i % 2 ? gold : '#f78036',
     )
+  }
+  if (g.canvas?.drawModel?.(g, 'rocket', 0, 0, 267)) {
+    g.restore()
+    return
   }
   for (const sign of [-1, 1]) {
     path(
@@ -306,6 +303,10 @@ export function craft(g, x, y, t) {
 export function crate(g, x, y, size) {
   g.save()
   g.translate(x, y)
+  if (g.canvas?.drawModel?.(g, 'crate', 0, 0, size * 1.56)) {
+    g.restore()
+    return
+  }
   g.scale(size / 56, size / 56)
   box(g, -29, -29, 58, 58, '#48202b', 8)
   box(g, -25, -25, 50, 50, '#f5bb60', 5)
@@ -320,7 +321,6 @@ export function crate(g, x, y, size) {
       '#ffd078',
       6,
     )
-  for (const i of [-1, 1])
-    for (const j of [-1, 1]) oval(g, i * 21, j * 21, 2.4, 2.4, ink)
+  for (const i of [-1, 1]) for (const j of [-1, 1]) oval(g, i * 21, j * 21, 2.4, 2.4, ink)
   g.restore()
 }

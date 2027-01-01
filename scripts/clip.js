@@ -101,7 +101,7 @@ try {
   await take(8)
   await next('lock')
   await next('reveal')
-  for (let i = 0; i < 59; i++) await step(0.1)
+  for (let i = 0; i < 46; i++) await step(0.1)
   await next('loot')
   await take(17)
   await next('demo')
@@ -133,7 +133,7 @@ try {
     'veryfast',
     '-movflags',
     '+faststart',
-    'proofs/v11/partie.mp4',
+    'proofs/v2/partie.mp4',
   ])
   console.log(n, 'images')
 } finally {

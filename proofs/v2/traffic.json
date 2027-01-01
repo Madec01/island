@@ -1,0 +1,71 @@
+[
+  {
+    "players": 2,
+    "durationSim": 1049.55,
+    "totalPlayers": 23608698,
+    "meanPlayer": 11804349,
+    "tv": 10482831,
+    "max": 3642,
+    "sizes": {
+      "intro": 1046,
+      "announce": 2826,
+      "choice": 2877,
+      "lock": 2875,
+      "reveal": 3253,
+      "loot": 3481,
+      "demo": 2055,
+      "count": 1151,
+      "play": 1306,
+      "result": 1276,
+      "evolve": 3578,
+      "explore": 3642,
+      "podium": 1950
+    }
+  },
+  {
+    "players": 4,
+    "durationSim": 1089.1,
+    "totalPlayers": 65108109,
+    "meanPlayer": 16277027,
+    "tv": 14869796,
+    "max": 4730,
+    "sizes": {
+      "intro": 1329,
+      "announce": 3454,
+      "choice": 3505,
+      "lock": 3503,
+      "reveal": 4125,
+      "loot": 4436,
+      "demo": 1909,
+      "count": 1721,
+      "play": 1817,
+      "result": 1864,
+      "evolve": 4543,
+      "explore": 4730,
+      "podium": 2871
+    }
+  },
+  {
+    "players": 8,
+    "durationSim": 1099.9,
+    "totalPlayers": 191399427,
+    "meanPlayer": 23924928,
+    "tv": 22524420,
+    "max": 6398,
+    "sizes": {
+      "intro": 1827,
+      "announce": 4299,
+      "choice": 4349,
+      "lock": 4347,
+      "reveal": 5532,
+      "loot": 6177,
+      "demo": 3084,
+      "count": 2730,
+      "play": 2884,
+      "result": 2936,
+      "evolve": 6398,
+      "explore": 6337,
+      "podium": 4538
+    }
+  }
+]

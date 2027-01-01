@@ -1,0 +1,65 @@
+[
+  {
+    "buddy": "Singe",
+    "trials": 128,
+    "gain": 128,
+    "changed": 128,
+    "hints": 0
+  },
+  {
+    "buddy": "Perroquet",
+    "trials": 128,
+    "gain": 0,
+    "changed": 0,
+    "hints": 128
+  },
+  {
+    "buddy": "Tortue",
+    "trials": 128,
+    "gain": 576,
+    "changed": 64,
+    "hints": 0
+  },
+  {
+    "buddy": "Chien",
+    "trials": 128,
+    "gain": 256,
+    "changed": 128,
+    "hints": 0
+  },
+  {
+    "buddy": "Grenouille",
+    "trials": 128,
+    "gain": 384,
+    "changed": 128,
+    "hints": 0
+  },
+  {
+    "buddy": "Crabe",
+    "trials": 128,
+    "gain": 192,
+    "changed": 64,
+    "hints": 0
+  },
+  {
+    "buddy": "Aigle",
+    "trials": 128,
+    "gain": 0,
+    "changed": 0,
+    "hints": 128
+  },
+  {
+    "buddy": "Caméléon",
+    "trials": 128,
+    "gain": 192,
+    "changed": 64,
+    "hints": 0
+  },
+  {
+    "buddy": "Bébé dragon",
+    "trials": 128,
+    "gain": 576,
+    "changed": 64,
+    "hints": 0
+  }
+]

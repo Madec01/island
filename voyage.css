@@ -1,0 +1,162 @@
+.voyage .voy-panel,
+.voyage .voy-private,
+.voyage .voy-receipt {
+  display: grid;
+  gap: 5px;
+  border-radius: 18px;
+  padding: 9px;
+  background: linear-gradient(115deg, #05334ee8, #0b5063fa);
+  border: 1px solid #66d9df80;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.voyage .voy-receipt b {
+  color: var(--gold);
+}
+.voyage .voy-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.voyage .voy-row > * {
+  flex: 1;
+  min-width: 0;
+}
+.voyage .voy-row .go {
+  flex: 1.35;
+}
+.voyage .voy-row button,
+.voyage .voy-panel select {
+  min-height: 49px;
+  padding: 4px 6px 7px;
+  line-height: 1.05;
+}
+.voyage .voy-offer {
+  background: linear-gradient(#a0ffe8, #5cdbdc);
+  color: #093451;
+  border-radius: 12px;
+}
+.voyage .voy-effect,
+.voyage .voy-risk {
+  color: #bafaff;
+  font-size: 0.95em;
+}
+.voyage .voy-risk {
+  color: #ffe599;
+}
+.voyage .voy-offer.on {
+  background: linear-gradient(#fff598, #fed849);
+  color: #4e3614;
+}
+.voyage.tv #mission:not(:empty) {
+  display: block;
+}
+.phone.voyage.announce #people {
+  display: none;
+}
+.phone.voyage.loot #details {
+  grid-template-columns: 1fr 1fr;
+}
+.phone.voyage.loot #details > div {
+  font-size: 0.89em;
+  gap: 3px;
+  padding: 4px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.phone.voyage.loot #details img {
+  width: 24px;
+  height: 24px;
+}
+.phone.voyage.loot #details span {
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phone.voyage.loot #details strong {
+  font-size: 0.98em;
+}
+.phone.voyage #mission,
+.phone.voyage #brief {
+  line-height: 1.1;
+}
+.phone.voyage #brief {
+  max-height: 3.35em;
+  overflow-y: auto;
+}
+.phone.voyage .scene {
+  min-height: 205px;
+}
+.phone.voyage.loot .scene,
+.phone.voyage.explore .scene {
+  min-height: 105px;
+}
+.phone.voyage #actions {
+  min-height: 0;
+  flex-shrink: 1;
+  overflow-y: auto;
+}
+.phone.voyage #actions > .voy-row {
+  flex: none;
+}
+.phone.voyage #actions > .voy-panel {
+  min-height: 0;
+  overflow: auto;
+}
+.phone.voyage.choice #actions > .voy-panel {
+  display: flex;
+  flex-direction: column;
+}
+.phone.voyage.choice .voy-panel > * {
+  flex: none;
+}
+.phone.voyage.choice #actions .go {
+  font-size: clamp(17px, 5vw, 22px);
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .phone.voyage.choice #actions,
+  .phone.voyage.choice:has(#target) #actions {
+    grid-row: 2/5;
+    justify-content: safe center;
+  }
+  .phone.voyage.loot #details {
+    overflow-y: auto;
+    max-height: 52vh;
+  }
+  .phone.voyage #actions {
+    justify-content: safe center;
+  }
+  .phone.voyage .scene {
+    grid-row: 2/4;
+    min-height: 0;
+  }
+  .phone.voyage #brief {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .phone.voyage:not(.loot) #actions {
+    grid-row: 2/5;
+  }
+  .phone.voyage.loot #brief {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .phone.voyage #mission {
+    grid-row: 4;
+  }
+}
+
+@media (max-height: 600px) and (orientation: portrait) {
+  .phone.voyage .voy-panel {
+    gap: 2px;
+    padding: 5px;
+  }
+  .phone.voyage .voy-panel .voy-effect,
+  .phone.voyage .voy-panel .voy-risk {
+    font-size: 13px;
+  }
+  .phone.voyage.choice #actions button.voy-offer {
+    font-size: 14px;
+  }
+}

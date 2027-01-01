@@ -26,6 +26,7 @@ function deal(c, v, round) {
   const all = c.state.order
   v.pairs = match(round ? [...all.slice(1), all[0]] : all)
   v.round = round
+  c.state.promises = {}
   c.state.actions = {}
   v.ready = 0
   v.reveal = null
@@ -53,6 +54,10 @@ export const F01 = challenge(
       deal(c, v, 0)
     },
     input(c, v, id, a) {
+      if (a.k === 'promise' && c.version === 2 && !v.reveal && index(a.n, 2)) {
+        c.state.promises[id] = a.n
+        return
+      }
       if (a.k !== 'pick' || !index(a.n, 2) || v.reveal || c.t / c.duration >= 0.42 + v.round * 0.5)
         return
       c.state.actions[id] = a.n
@@ -74,10 +79,19 @@ export const F01 = challenge(
       const n = c.state.actions[id]
       return {
         pick: n,
+        ...(c.version === 2
+          ? { signals: true, promise: c.state.promises[id], matePromise: c.state.promises[mate] }
+          : {}),
         winnings: c.scores[id],
         hint: v.reveal
           ? 'Tu gagnes ' + v.reveal[id][1] + ' pièces'
-          : 'Négocie avec ' +
+          : (c.version === 2
+              ? c.state.promises[mate] === 0
+                ? '🤝 Promesse de '
+                : c.state.promises[mate] === 1
+                  ? '👀 Méfiance de '
+                  : 'Fais signe à '
+              : 'Négocie avec ') +
             name(c, mate) +
             ' • ' +
             Math.ceil((0.42 + v.round * 0.5) * c.duration - c.t) +
@@ -86,11 +100,18 @@ export const F01 = challenge(
     },
     buttons(v) {
       return {
+        cols: v.signals && !v.reveal ? 2 : undefined,
         items: v.reveal
           ? [[v.reveal && 'Décisions révélées']]
           : [
               ['🤝 Partager', 'pick', 0, v.pick === 0],
               ['🏴‍☠️ Voler', 'pick', 1, v.pick === 1],
+              ...(v.signals
+                ? [
+                    ['🤝 Je promets', 'promise', 0, v.promise === 0],
+                    ['👀 Je me méfie', 'promise', 1, v.promise === 1],
+                  ]
+                : []),
             ],
       }
     },

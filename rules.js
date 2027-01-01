@@ -1,3 +1,10 @@
+import { tools } from './games/catalog.js'
+import { give as grant } from './games/wallet.js'
+function prize(r, p, last = false) {
+  return r.version === 2
+    ? grant(r, p, tools[Math.floor(r.islandRandom() * 20)].name)
+    : give(p, r.random, last)
+}
 export const items = [
   'Bouclier',
   'Boomerang',
@@ -98,9 +105,22 @@ export function schedule(players, n, r = Math.random, ref = false) {
     let i = rest.findIndex((x) => x[0] !== list.at(-1)[0])
     list.push(rest.splice(Math.max(i, 0), 1)[0])
   }
+  return assign(players, ref ? reference : list, r, bosses)
+}
+export function assign(
+  players,
+  list,
+  r,
+  bosses = mix(
+    players.map((p) => p.id),
+    r,
+  ),
+) {
+  const ids = players.map((p) => p.id),
+    count = ids.length
   let last = [],
     b = 0
-  return (ref ? reference : list).map((game) => {
+  return list.map((game) => {
     let teams = [],
       boss = null
     if (game[0] === 'E') {
@@ -155,7 +175,7 @@ export function places(room) {
   let { event, active } = room.cal[room.round - 1]
   room.event = event
   room.sunken = room.cal[room.round - 1].sunken
-  if (event === events[3]) for (let p of room.players) if (!p.item) give(p, room.random)
+  if (event === events[3]) for (let p of room.players) if (!p.item) prize(room, p)
   let places = active.map((id, i) => ({
     id,
     name: names[Object.keys(base).indexOf(id)] || (id === 'sable' ? 'Banc de sable' : 'Pirate'),
@@ -185,6 +205,7 @@ export function reset(p) {
   })
 }
 export function resolve(room) {
+  const v2 = room.version === 2 && !room.final
   let { players, places, final } = room,
     log = [],
     results = {},
@@ -195,7 +216,10 @@ export function resolve(room) {
     let a = p.choice || {},
       place = places.find((x) => x.id === a.place)?.id
     results[p.id] = {
-      place: place || places.find((x) => !x.crack).id,
+      place:
+        place ||
+        (v2 && places.find((x) => x.gold && !x.crack && !x.danger)?.id) ||
+        places.find((x) => !x.crack).id,
       auto: !place || !!a.assisted,
       item: !final && a.use ? p.item : null,
       who: players.find((q) => q.id === a.target && p !== q)?.id,
@@ -218,8 +242,8 @@ export function resolve(room) {
   }
   for (let p of order) {
     let v = results[p.id]
-    if (v.item === 'Ancre') stable.add(v.place)
-    if (v.item && !['Échange', 'Boomerang'].includes(v.item)) used(p)
+    if (v.item === 'Ancre' || v.item === 'Rayon réducteur') stable.add(v.place)
+    if (v.item && (v2 ? v.item !== 'Échange' : !['Échange', 'Boomerang'].includes(v.item))) used(p)
   }
   for (let p of order) {
     let v = results[p.id],
@@ -243,8 +267,10 @@ export function resolve(room) {
       if (base[x.id]) room.pots[x.id] = Math.min(24, room.pots[x.id] + 3)
       continue
     }
+
     let fall =
       x.crack && !stable.has(x.id) && g.filter((p) => results[p.id].item !== 'Fantôme').length >= 2
+    if (v2 && !fall) room.remainders += x.gold % n
     for (let p of g) {
       let v = results[p.id],
         s = p.stats,
@@ -254,6 +280,13 @@ export function resolve(room) {
           ? Math.floor(part / 2)
           : 0
         : part * (v.item === 'Aimant' ? 2 : 1) + (v.item === 'Pelle' && n === 1 && part ? 4 : 0)
+      if (v2) {
+        const entry =
+          !fall && p.choice?.place === x.id && x.offers?.find((o) => o.id === p.choice.scene)
+        if (entry?.replace) gain = 0
+        v.count = n
+        v.part = part
+      }
       p.gold += gain
       v.fall = fall
       v.gain = gain
@@ -262,10 +295,10 @@ export function resolve(room) {
         : x.gold
           ? x.gold + ' ÷ ' + n + ' → +' + gain
           : p.item
-            ? give(p, room.random)
+            ? prize(room, p)
             : x.id === 'camp'
               ? (p.item = 'Bouée')
-              : give(p, room.random)
+              : prize(room, p)
       if (final) continue
       let visits = p.visits
       visits[x.id] = (visits[x.id] || 0) + 1
@@ -292,7 +325,7 @@ export function resolve(room) {
   for (let p of order) {
     let v = results[p.id],
       q = players.find((q) => q.id === v.who)
-    if (v.item !== 'Boomerang') continue
+    if (v2 || v.item !== 'Boomerang') continue
     if (!q || results[q.id].item === 'Bouclier' || !q.gold) {
       log.push(p.name + ' · vol rendu ' + (q ? '→ ' + q.name : ''))
       continue
@@ -307,6 +340,7 @@ export function resolve(room) {
   room.results = results
 }
 export function reward(room) {
+  if (room.version === 2 && room.game.startsWith('S')) throw Error('paiement social séparé')
   let { players, game, ctx, teams = [], boss } = room,
     f = game[0],
     winners = [],
@@ -352,7 +386,7 @@ export function reward(room) {
   }
   if (winners.length) {
     let p = mix(winners, room.random)[0]
-    p.award.item = give(p, room.random, room.round === room.rounds)
+    p.award.item = prize(room, p, room.round === room.rounds)
   }
 }
 export function compare(a, b) {

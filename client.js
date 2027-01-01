@@ -2,6 +2,27 @@ import '@fontsource/lilita-one/latin-400.css'
 import '@fontsource/fredoka/latin-500.css'
 import '@fontsource/fredoka/latin-700.css'
 import './style.css'
+import { games as social } from './games/social-client.js'
+import { draw3D } from './art/activities.js'
+import { plateau } from './voyage-ui.js'
+import { preferences } from './preferences.js'
+let quickStart = false,
+  stopBeacon
+async function associate(screen) {
+  if (!phoneHost) return send('attach', { screen })
+  if (!host()) return
+  send('pair')
+  try {
+    await (await import('./phone.js')).inviteScreen(ws.peer, screen, s.code)
+    pairing = null
+    history.replaceState(null, '', location.pathname + location.search)
+    channel?.postMessage({ done: s.code })
+    dlg.close()
+    toast('Connexion de l’écran…')
+  } catch {
+    toast('QR indisponible. Entre le code TV sur l’écran.')
+  }
+}
 import { link, displayQR, sharePanel, screenChannel } from './invitation.js'
 import { games as solo } from './games/solo.js'
 import { games as group } from './games/group.js'
@@ -16,7 +37,7 @@ if (!Object.hasOwn)
   Object.hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key)
 const phoneHost = import.meta.env.MODE === 'phone'
 const practice = import.meta.env.MODE === 'pages' && !import.meta.env.VITE_WS_URL
-const games = { ...solo, ...group },
+const games = { ...solo, ...group, ...social },
   $ = (q) => document.querySelector(q),
   main = $('main'),
   dlg = $('dialog'),
@@ -71,7 +92,7 @@ const channel =
   !tv &&
   screenChannel(
     () => (host() ? s.code : null),
-    (screen) => send('attach', { screen }),
+    associate,
     (code) => {
       if (!s && pairing && document.querySelector('[data-room="' + code + '"]')) {
         pairing = null
@@ -103,12 +124,12 @@ let rules = [
   'Choisis en secret où chercher de l’or.',
   'Seul, tu prends tout. À plusieurs, vous partagez.',
   'À deux ou plus sur un sol fissuré, plouf !',
-  'Gagne les défis et finis la partie avec le plus d’or.',
+  'Encaisse ou tente ta chance. Le plus riche gagne !',
 ]
 const btn = (a, t, cls = '') => `<button data-a="${a}" class="${cls}">${t}</button>`
 const brand = '<div class="brand">À la <em>dérive</em></div>'
 const settings = btn('settings', '⚙', 'settings')
-const coin = (n) => `<b class="gold"><i></i>${n}</b>`
+const coin = (n) => (s?.quick ? '★ ' + n : `<b class="gold"><i></i>${n}</b>`)
 function toast(t) {
   $('#toast').textContent = t
   clearTimeout(toast.timer)
@@ -128,15 +149,28 @@ ${step === 'tv' ? '<img id="createQr" alt="Association temporaire"><p>Scanne pou
 ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur le téléphone de l’hôte.</p>' : `<input id="name" placeholder="Ton pseudo" maxlength=11 required autocomplete=nickname><div id="pick"></div>`}
 <button class="go">${step === 'new' ? 'Créer' : step === 'tv' ? 'Associer' : 'Embarquer'}　→</button></form>`
         : phoneHost
-          ? `<div class="eyebrow">ENTRE AMIS · MÊME WI-FI</div>${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}<p>Garde cette page ouverte. WebRTC via PeerJS · Internet requis. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
+          ? `<div class="eyebrow">EXPLORATION · MÊME WI-FI</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<p>Garde cette page ouverte. WebRTC via PeerJS · Internet requis. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
           : practice
-            ? `<div class="eyebrow">À LA DÉRIVE</div><a class="link go" href="./amis/">Jouer entre amis sans PC</a>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
-            : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
+            ? `<div class="eyebrow">À LA DÉRIVE</div><a class="link go" href="./exploration/">Exploration · téléphone hôte</a><a class="link" href="./amis/">Entre amis · version classique</a>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
+            : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
   }</section>`
   if (phoneHost && step === 'tv') {
-    document.querySelector('#createQr + p').textContent =
-      'Sur le téléphone hôte, touche Ajouter un écran puis saisis le code ici.'
-    document.querySelector('#createQr').remove()
+    const qr = $('#createQr')
+    stopBeacon?.()
+    import('./phone.js').then(({ screenBeacon }) => {
+      if (!qr.isConnected) return
+      stopBeacon = screenBeacon(
+        (ticket) => {
+          const url = new URL(base)
+          url.hash = 'ecran=' + ticket
+          displayQR(qr, url.href)
+        },
+        (code) => {
+          if (qr.isConnected) connect({ type: 'tv', code, ticket: code })
+        },
+        () => toast('Utilise le code TV pour associer cet écran.'),
+      )
+    })
   } else if (step === 'tv') connect({ type: 'screen' })
   if (pairing && !step) channel?.postMessage({ ask: true })
   if ($('#code')) $('#code').value = (params.get('code') || '').slice(0, 6)
@@ -152,6 +186,8 @@ ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur 
       if (name) localStorage.nick = name
       connect({
         type: step,
+        version: params.has('v1') ? 1 : 2,
+        options: quickStart ? { quick: 'S01' } : undefined,
         name,
         animal,
         color: palette[color],
@@ -188,6 +224,7 @@ function send(type, data = {}) {
   else sock.send(m)
 }
 async function connect(info, callback) {
+  stopBeacon?.()
   ws?.close()
   failed = false
   ready = callback
@@ -347,11 +384,13 @@ function lobby() {
     qrc = s.code
     displayQR($('#qr'), link(base, s.code))
   }
+  const q = s.options?.quick
+  const allowed = !q || (q === 'series' ? s.available.length : s.available.includes(q))
   let tools = host()
     ? `<div class="row">${[10, 12, 14].map((n, i) => btn('rounds' + n, ['Courte', 'Classique', 'Grande'][i] + '<small>' + n + ' manches</small>', s.rounds === n ? 'on' : '')).join('')}</div>
-<div class="row">${practice ? 'Partie solo · adversaires robots' : s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', s.pair ? 'TV · ' + s.pair : 'Ajouter un écran')}${import.meta.env.VITE_CAST_APP_ID ? btn('cast', '<span id="cast">' + castText + '</span>') : ''}</div>
+<div class="row">${s.version === 2 && !practice ? btn('prefs', q === 'series' ? 'Série ★' : q ? games[q].title : s.options.mode === 'party' ? 'Entre potes ▾' : 'Mixte ▾') : ''}${practice ? 'Partie solo · adversaires robots' : s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', s.pair ? 'TV · ' + s.pair : 'Ajouter un écran')}${import.meta.env.VITE_CAST_APP_ID ? btn('cast', '<span id="cast">' + castText + '</span>') : ''}</div>
 <div class="row">${s.players.length < 8 ? btn('bot', '+ Robot') : ''}${btn('intro', s.intro ? '✓ Règles' : 'Sans intro')}${btn('mute', s.muted ? 'Son coupé' : '♫ Son')}</div>
-<button class="go" data-a="begin" ${s.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>`
+<button class="go" data-a="begin" ${s.players.length < 2 || !allowed ? 'disabled' : ''}>${q && !allowed ? 'Invitez des amis ou changez de jeu' : 'Lancer la partie'}</button>`
     : '<h3>En attente du départ…</h3>'
   update('#actions', tools)
   update('#codeText', s.code)
@@ -422,6 +461,8 @@ function briefing() {
   let { phase, final, game, players, me, event, results } = s
   if (phase === 'lobby')
     return phoneHost && host() ? 'Garde cet onglet ouvert pendant la partie.' : ''
+  if (phase === 'explore') return me && s.scene ? s.scene.title : 'Exploration en cours'
+  if (phase === 'podium' && s.quick) return 'Une étoile par victoire'
   if (phase === 'podium') return 'Avant finale + coffre + sauvetage • mission +8'
   if (game) {
     let teams =
@@ -473,7 +514,7 @@ function briefing() {
       (final
         ? 'Sans objet · seul le 30 est fissuré'
         : event
-          ? event + ' · ' + notes[events.indexOf(event)]
+          ? event + ' · ' + (s.world?.note || notes[events.indexOf(event)] || '')
           : s.round === s.rounds
             ? 'Derniers objets avant la finale'
             : '⚡ À plusieurs, plouf !') +
@@ -552,6 +593,7 @@ ${phase === 'lobby' && !practice ? '<section class="join"><img id="qr"><div>Code
   if (dlg.open && s.pair && dlg.querySelector('[data-a=pair]'))
     dlg.querySelector('[data-a=pair]').textContent = 'Code TV · ' + s.pair
   if (phase === 'lobby') lobby()
+  if (s.version === 2 && !s.final && plateau(s, me, send, $('#actions'))) return
   if (phase === 'choice') choose()
   if (game && me && ['play', 'demo'].includes(phase))
     games[game].controls($('#actions'), s.view, players, me.id, (a) => send('act', { a }))
@@ -561,7 +603,7 @@ ${phase === 'lobby' && !practice ? '<section class="join"><img id="qr"><div>Code
       players
         .map(
           (p) =>
-            `<div>${icon(p.animal)}${p.name} <strong>${phase === 'loot' ? s.results[p.id].text : p.award.score + ' pts · +' + p.award.gain + (p.award.item ? ' / ' + p.award.item : '')}</strong></div>`,
+            `<div>${icon(p.animal)}${p.name} <strong>${phase === 'loot' ? s.results[p.id].text : s.quick ? '★ +' + p.award.gain : p.award.score + ' pts · +' + p.award.gain + (p.award.item ? ' / ' + p.award.item : '')}</strong></div>`,
         )
         .join(''),
     )
@@ -579,7 +621,7 @@ function podium() {
     s.players
       .map(
         (p) =>
-          `<div class="rank"><b>${p.rank}</b>${icon(p.animal)}<span>${p.name} · ${p.title}<small>${p.mission.label} +${p.bonus}　|　${p.before} + ${p.chest} + ${p.rescue}</small></span>${coin(p.gold)}</div>`,
+          `<div class="rank"><b>${p.rank}</b>${icon(p.animal)}<span>${p.name} · ${p.title}<small>${s.quick ? 'Jeux de salon' : p.mission.label + ' +' + p.bonus + '　|　' + p.before + ' + ' + p.chest + ' + ' + p.rescue}</small></span>${coin(p.gold)}</div>`,
       )
       .join(''),
   )
@@ -589,7 +631,7 @@ function podium() {
       '#actions',
       '<div class="row">' +
         btn('photo', 'Photo souvenir') +
-        (host() ? btn('again', 'Revanche', 'go') : '') +
+        (host() ? btn('again', s.quick ? 'Encore une' : 'Revanche', 'go') : '') +
         '</div>',
     )
 }
@@ -610,7 +652,7 @@ function frame(now) {
   score(s, left)
   if (s.phase === 'count') update('#count', String(left || 'Go !'))
   if (s.phase === 'intro') update('#rule', rules[Math.min(3, Math.floor(t / 3.5))])
-  if (s.game)
+  if (s.game) {
     games[s.game].render(
       $('canvas'),
       s.view,
@@ -618,7 +660,8 @@ function frame(now) {
       s.me?.id || null,
       Math.min(s.view.duration, s.phase === 'play' || s.phase === 'demo' ? t : s.view.t),
     )
-  else drawBoard($('canvas'), s, t)
+    if (s.version === 2) draw3D($('main canvas'), s, t)
+  } else drawBoard($('canvas'), s, t)
 }
 requestAnimationFrame(frame)
 function replay() {
@@ -684,7 +727,7 @@ document.addEventListener('click', async (e) => {
     return
   }
   if (a === 'confirm') {
-    send('attach', { screen: pairing })
+    associate(pairing)
     return
   }
   if (a === 'settings') return settingsPanel()
@@ -708,6 +751,12 @@ document.addEventListener('click', async (e) => {
     else home()
     return
   }
+  if (a === 'prefs') return preferences(dlg, s, games, send)
+  if (a === 'quick') {
+    quickStart = true
+    return home('new')
+  }
+  if (a === 'new') quickStart = false
   if (['new', 'join'].includes(a)) return home(a)
   if (a.startsWith('animal')) {
     animal = +a.slice(6)
@@ -763,6 +812,9 @@ document.addEventListener('click', async (e) => {
   if (a === 'begin' && lab)
     return send('begin', {
       ref: params.has('ref'),
+      scene: params.get('scene'),
+      global: params.get('global'),
+      quest: params.get('quest'),
       force: params.get('game'),
       event: params.get('event'),
       seed: params.get('seed') || undefined,
@@ -787,6 +839,13 @@ document.addEventListener(
   { once: true },
 )
 let cached = JSON.parse(sessionStorage.getItem(store) || 'null')
+if (phoneHost)
+  window.addEventListener('beforeunload', (event) => {
+    if (ws?.stop && host() && !failed && s.players.length > 1) {
+      event.preventDefault()
+      event.returnValue = true
+    }
+  })
 if (practice) {
   if (tv) location.replace('./')
   else home()

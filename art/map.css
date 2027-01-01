@@ -96,3 +96,24 @@
     inset 2px 0 #e77400,
     0 1px #ce6d1d;
 }
+.island-pins > .island-pin.pin-tagged {
+  justify-content: space-evenly;
+  gap: 0;
+  padding: 0;
+  line-height: 0.97;
+}
+.island-pins > .island-pin.pin-tagged small {
+  order: 1;
+  background: #fef4c9;
+  color: #112944;
+  border-radius: 5px;
+  max-width: 98%;
+  padding-inline: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.04;
+  font-size: clamp(10px, 0.74em, 13px);
+}
+.island-pins > .island-pin.pin-tagged > span {
+  font-size: 0.98em;
+}

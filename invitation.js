@@ -46,7 +46,7 @@ export function sharePanel(dlg, base, code, toast) {
 // L’association reste exécutée par le socket authentifié de l’hôte.
 export function screenChannel(hostCode, attach, done) {
   if (!('BroadcastChannel' in window)) return null
-  const channel = new BroadcastChannel('derive-screen-v1')
+  const channel = new BroadcastChannel('derive-screen-v2-' + new URL('./', location.href).pathname)
   channel.onmessage = ({ data }) => {
     const code = hostCode()
     if (code && data.ask) channel.postMessage({ offer: code })

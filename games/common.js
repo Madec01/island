@@ -18,6 +18,10 @@ export function avatar(c, p, x, y, size = 50) {
   c.arc(0, 0, size * 0.51, 0, Math.PI * 2)
   c.fill()
   c.stroke()
+  if (c.canvas?.drawPawn?.(c, p, size)) {
+    c.restore()
+    return
+  }
   let a = imgs[p.animal]
   if (a?.naturalWidth) c.drawImage(a, -size / 2, -size / 2, size, size)
   else {

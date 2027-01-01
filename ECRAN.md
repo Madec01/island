@@ -2,20 +2,19 @@
 
 ## Configuration initiale
 
-Relie le PC à la télévision en HDMI. En local, installe [Node.js 24 LTS](https://nodejs.org/) sur le PC et décompresse entièrement le ZIP Salon. Réunis les appareils sur le même réseau privé. Autorise Node sur ce réseau si le système le demande. Garde le pare-feu actif.
-
-Pour utiliser un service déjà déployé, ouvre simplement son adresse suivie de `tv.html` sur le PC. Les mobiles doivent utiliser ce même service. Le déploiement public de cette version reste en attente.
+Pour le mode téléphone hôte, ouvre [l’écran commun](https://madec01.github.io/island/exploration/tv.html) dans un navigateur récent sur la télévision ou sur un ordinateur relié en HDMI. L’hôte continue de jouer sur son téléphone. Un grand écran est facultatif.
 
 ## Chaque soirée
 
-1. En local, double-clique sur **LANCER_LE_JEU.bat** sous Windows, ou lance `sh Jouer.command` sous macOS. Laisse le terminal ouvert. Le lien **Écran commun** permet de rouvrir le plateau. Passe en plein écran avec F11 sur PC.
-2. L’hôte scanne le **premier QR** depuis son téléphone. Crée un salon puis confirme **Associer à mon salon**, ou sélectionne ton salon déjà ouvert dans ce navigateur. Ce QR se renouvelle toutes les deux minutes.
-3. Les amis scannent le **nouveau QR** pour rejoindre le salon. L’hôte lance la partie sur son téléphone. La télévision ne prend aucune place.
-4. Pendant les défis, chacun peut choisir **Passer en manette** ou **Jouer sur mon téléphone**. Pour arrêter la diffusion, l’hôte touche **Retirer l’écran** dans le salon ou les préférences ⚙.
+1. Ouvre la page TV. Scanne son QR d’association sur le téléphone hôte. Choisis le salon existant ou crée-le et confirme l’association. Ne partage pas ce premier QR avec les joueurs.
+2. Autre possibilité, touche **Ajouter un écran** dans le salon ou les réglages de l’hôte. Entre le code TV sur l’écran dans les deux minutes. Si l’association échoue, redemande le code.
+3. Une fois le salon affiché, les invités scannent le nouveau QR de participation. La TV reste spectatrice. Rien de privé ne doit être projeté depuis le téléphone hôte.
+4. Touche l’écran si le navigateur bloque le son. Sur un téléphone, **Passer en manette** agrandit les commandes et **Jouer sur mon téléphone** restaure la vue complète.
 
-## Dépannage
+## En cas de panne
 
-- **QR illisible ou salon introuvable** — Depuis le téléphone de l’hôte, touche **Ajouter un écran** dans le salon ou ⚙. Saisis le code TV sur le PC. Les invités utilisent le code du salon, différent. En local, vérifie que les deux adresses du terminal correspondent au même Wi-Fi privé.
-- **Écran coupé** — Continue sur les téléphones. Si seul le câble a été retiré, le PC peut rester connecté. Choisis la vue téléphone ou retire l’écran. Reconnecte le plateau avec un nouveau code. Garde le serveur allumé.
-- **Silence** — Touche ⚙ puis **Activer le son** sur la page PC ou sur le téléphone hôte. Une seule source de musique est active.
-- **Cast absent** — L’écran Web en HDMI fonctionne directement. Cast nécessite Internet, HTTPS et un récepteur Google enregistré. Voir [la configuration Cast](TELE.md). Aucun test Cast physique n’a été réalisé.
+Si la TV se déconnecte, continue sur les téléphones. Recharge la page TV et associe-la à nouveau si nécessaire. Pour débrancher le câble, touche d’abord **Retirer l’écran** afin de réactiver le son de l’hôte. Un câble débranché ne ferme pas la page.
+
+Pour la version locale, le PC héberge le service. Lance le fichier Windows ou macOS fourni dans le ZIP et ouvre **Écran commun** à l’adresse du terminal. Il faut conserver ce PC allumé. Le QR de l’ordinateur pointe alors vers son adresse locale. Aucun lien Pages n’est nécessaire.
+
+**Chromecast reste non vérifié sur matériel.** Son bouton nécessite le déploiement d’un récepteur et un ID d’application. S’il manque, utilise la page TV ou le câble HDMI. [Configuration et recette Cast](TELE.md).

@@ -55,7 +55,7 @@ try {
   await tv.click('form .go')
   await tv.waitForSelector('.lobby')
   await tv.waitForFunction(() => document.querySelector('#qr').naturalWidth > 0)
-  const png = PNG.sync.read(await tv.screenshot({ path: 'proofs/v11/tv1080.png' }))
+  const png = PNG.sync.read(await tv.screenshot({ path: 'proofs/v2/tv1080.png' }))
   assert.equal(jsQR(png.data, png.width, png.height).data, base + '?code=' + h.snap.code)
   console.log('QR TV 1080p décodé avec le bon lien')
   for (let p of [h, tv]) {

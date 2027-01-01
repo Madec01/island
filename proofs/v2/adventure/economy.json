@@ -1,0 +1,1169 @@
+{
+  "summary": {
+    "runCount": 21000,
+    "visits": 1260000,
+    "losses": 35491,
+    "lossRate": 0.028,
+    "maxLoss": 10,
+    "maxPayout": 348,
+    "negative": 0,
+    "missing": 0,
+    "unique": 69
+  },
+  "method": "Décisions simulées, scores aléatoires individuels et boss. Avant finale et missions.",
+  "periods": [
+    {
+      "n": 2,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 400,
+          "mean": 150.073,
+          "secured": 94.375,
+          "loss": 0.36,
+          "top": 0.37
+        },
+        {
+          "profile": "audace",
+          "participants": 400,
+          "mean": 183.973,
+          "secured": 117.293,
+          "loss": 2.33,
+          "top": 0.91
+        },
+        {
+          "profile": "exploration",
+          "participants": 400,
+          "mean": 126.555,
+          "secured": 81.125,
+          "loss": 2.683,
+          "top": 0.323
+        },
+        {
+          "profile": "commerce",
+          "participants": 400,
+          "mean": 125.663,
+          "secured": 87.988,
+          "loss": 3.05,
+          "top": 0.393
+        },
+        {
+          "profile": "occasion",
+          "participants": 400,
+          "mean": 142.215,
+          "secured": 110.98,
+          "loss": 2.31,
+          "top": 0.523
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 400,
+          "mean": 175.643,
+          "secured": 134.358,
+          "loss": 0.343,
+          "top": 0.373
+        },
+        {
+          "profile": "audace",
+          "participants": 400,
+          "mean": 217.078,
+          "secured": 166.73,
+          "loss": 2.675,
+          "top": 0.918
+        },
+        {
+          "profile": "exploration",
+          "participants": 400,
+          "mean": 151.008,
+          "secured": 116.93,
+          "loss": 3.103,
+          "top": 0.31
+        },
+        {
+          "profile": "commerce",
+          "participants": 400,
+          "mean": 150.953,
+          "secured": 125.323,
+          "loss": 4.655,
+          "top": 0.43
+        },
+        {
+          "profile": "occasion",
+          "participants": 400,
+          "mean": 164.668,
+          "secured": 147.068,
+          "loss": 2.49,
+          "top": 0.475
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 400,
+          "mean": 205.318,
+          "secured": 135.38,
+          "loss": 0.633,
+          "top": 0.37
+        },
+        {
+          "profile": "audace",
+          "participants": 400,
+          "mean": 254.005,
+          "secured": 165.425,
+          "loss": 3.615,
+          "top": 0.96
+        },
+        {
+          "profile": "exploration",
+          "participants": 400,
+          "mean": 175.958,
+          "secured": 116.748,
+          "loss": 3.958,
+          "top": 0.338
+        },
+        {
+          "profile": "commerce",
+          "participants": 400,
+          "mean": 170.928,
+          "secured": 114.003,
+          "loss": 5.983,
+          "top": 0.388
+        },
+        {
+          "profile": "occasion",
+          "participants": 400,
+          "mean": 190.505,
+          "secured": 156.923,
+          "loss": 2.793,
+          "top": 0.46
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 600,
+          "mean": 127.1,
+          "secured": 80.05,
+          "loss": 0.338,
+          "top": 0.268
+        },
+        {
+          "profile": "audace",
+          "participants": 600,
+          "mean": 160.73,
+          "secured": 103.04,
+          "loss": 2.118,
+          "top": 0.827
+        },
+        {
+          "profile": "exploration",
+          "participants": 600,
+          "mean": 111.75,
+          "secured": 72.027,
+          "loss": 2.348,
+          "top": 0.19
+        },
+        {
+          "profile": "commerce",
+          "participants": 600,
+          "mean": 105.783,
+          "secured": 72.945,
+          "loss": 2.523,
+          "top": 0.18
+        },
+        {
+          "profile": "occasion",
+          "participants": 600,
+          "mean": 114.42,
+          "secured": 85.967,
+          "loss": 1.47,
+          "top": 0.228
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 600,
+          "mean": 153.465,
+          "secured": 117.03,
+          "loss": 0.343,
+          "top": 0.268
+        },
+        {
+          "profile": "audace",
+          "participants": 600,
+          "mean": 194.568,
+          "secured": 149.7,
+          "loss": 2.742,
+          "top": 0.868
+        },
+        {
+          "profile": "exploration",
+          "participants": 600,
+          "mean": 129.513,
+          "secured": 101.467,
+          "loss": 3.333,
+          "top": 0.167
+        },
+        {
+          "profile": "commerce",
+          "participants": 600,
+          "mean": 125.028,
+          "secured": 101.192,
+          "loss": 3.737,
+          "top": 0.147
+        },
+        {
+          "profile": "occasion",
+          "participants": 600,
+          "mean": 132.93,
+          "secured": 116.1,
+          "loss": 1.903,
+          "top": 0.238
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 600,
+          "mean": 176.142,
+          "secured": 114.883,
+          "loss": 0.493,
+          "top": 0.258
+        },
+        {
+          "profile": "audace",
+          "participants": 600,
+          "mean": 225.065,
+          "secured": 148.917,
+          "loss": 3.355,
+          "top": 0.903
+        },
+        {
+          "profile": "exploration",
+          "participants": 600,
+          "mean": 148.538,
+          "secured": 99.647,
+          "loss": 3.673,
+          "top": 0.157
+        },
+        {
+          "profile": "commerce",
+          "participants": 600,
+          "mean": 143.728,
+          "secured": 96.687,
+          "loss": 4.658,
+          "top": 0.132
+        },
+        {
+          "profile": "occasion",
+          "participants": 600,
+          "mean": 156.843,
+          "secured": 125.385,
+          "loss": 2.375,
+          "top": 0.23
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 800,
+          "mean": 117.18,
+          "secured": 73.928,
+          "loss": 0.266,
+          "top": 0.16
+        },
+        {
+          "profile": "audace",
+          "participants": 800,
+          "mean": 150.205,
+          "secured": 95.778,
+          "loss": 1.819,
+          "top": 0.779
+        },
+        {
+          "profile": "exploration",
+          "participants": 800,
+          "mean": 104.15,
+          "secured": 68.651,
+          "loss": 1.876,
+          "top": 0.16
+        },
+        {
+          "profile": "commerce",
+          "participants": 800,
+          "mean": 93.554,
+          "secured": 63.294,
+          "loss": 2.293,
+          "top": 0.064
+        },
+        {
+          "profile": "occasion",
+          "participants": 800,
+          "mean": 102.741,
+          "secured": 76.593,
+          "loss": 1.275,
+          "top": 0.106
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 800,
+          "mean": 139.75,
+          "secured": 106.373,
+          "loss": 0.376,
+          "top": 0.154
+        },
+        {
+          "profile": "audace",
+          "participants": 800,
+          "mean": 181.985,
+          "secured": 139.733,
+          "loss": 2.228,
+          "top": 0.831
+        },
+        {
+          "profile": "exploration",
+          "participants": 800,
+          "mean": 120.43,
+          "secured": 94.923,
+          "loss": 2.593,
+          "top": 0.129
+        },
+        {
+          "profile": "commerce",
+          "participants": 800,
+          "mean": 108.174,
+          "secured": 86.271,
+          "loss": 2.995,
+          "top": 0.05
+        },
+        {
+          "profile": "occasion",
+          "participants": 800,
+          "mean": 121.284,
+          "secured": 104.073,
+          "loss": 1.718,
+          "top": 0.096
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 800,
+          "mean": 161.19,
+          "secured": 105.154,
+          "loss": 0.375,
+          "top": 0.184
+        },
+        {
+          "profile": "audace",
+          "participants": 800,
+          "mean": 209.845,
+          "secured": 138.338,
+          "loss": 2.793,
+          "top": 0.843
+        },
+        {
+          "profile": "exploration",
+          "participants": 800,
+          "mean": 137.19,
+          "secured": 93.253,
+          "loss": 3.166,
+          "top": 0.099
+        },
+        {
+          "profile": "commerce",
+          "participants": 800,
+          "mean": 123.233,
+          "secured": 83.17,
+          "loss": 3.733,
+          "top": 0.04
+        },
+        {
+          "profile": "occasion",
+          "participants": 800,
+          "mean": 136.9,
+          "secured": 106.929,
+          "loss": 1.816,
+          "top": 0.094
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1000,
+          "mean": 111.932,
+          "secured": 70.165,
+          "loss": 0.253,
+          "top": 0.158
+        },
+        {
+          "profile": "audace",
+          "participants": 1000,
+          "mean": 145.6,
+          "secured": 93.028,
+          "loss": 1.817,
+          "top": 0.753
+        },
+        {
+          "profile": "exploration",
+          "participants": 1000,
+          "mean": 92.494,
+          "secured": 62.376,
+          "loss": 1.567,
+          "top": 0.069
+        },
+        {
+          "profile": "commerce",
+          "participants": 1000,
+          "mean": 80.237,
+          "secured": 53.667,
+          "loss": 1.73,
+          "top": 0.006
+        },
+        {
+          "profile": "occasion",
+          "participants": 1000,
+          "mean": 90.555,
+          "secured": 66.934,
+          "loss": 0.898,
+          "top": 0.023
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1000,
+          "mean": 132.318,
+          "secured": 100.581,
+          "loss": 0.329,
+          "top": 0.158
+        },
+        {
+          "profile": "audace",
+          "participants": 1000,
+          "mean": 170.824,
+          "secured": 131.419,
+          "loss": 2.191,
+          "top": 0.773
+        },
+        {
+          "profile": "exploration",
+          "participants": 1000,
+          "mean": 108.799,
+          "secured": 86.366,
+          "loss": 2.053,
+          "top": 0.057
+        },
+        {
+          "profile": "commerce",
+          "participants": 1000,
+          "mean": 94.323,
+          "secured": 74.191,
+          "loss": 2.651,
+          "top": 0.001
+        },
+        {
+          "profile": "occasion",
+          "participants": 1000,
+          "mean": 107.011,
+          "secured": 90.949,
+          "loss": 1.182,
+          "top": 0.022
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1000,
+          "mean": 153.685,
+          "secured": 99.635,
+          "loss": 0.389,
+          "top": 0.131
+        },
+        {
+          "profile": "audace",
+          "participants": 1000,
+          "mean": 199.519,
+          "secured": 130.528,
+          "loss": 2.829,
+          "top": 0.813
+        },
+        {
+          "profile": "exploration",
+          "participants": 1000,
+          "mean": 128.058,
+          "secured": 90.418,
+          "loss": 2.484,
+          "top": 0.05
+        },
+        {
+          "profile": "commerce",
+          "participants": 1000,
+          "mean": 107.035,
+          "secured": 71.861,
+          "loss": 3.254,
+          "top": 0
+        },
+        {
+          "profile": "occasion",
+          "participants": 1000,
+          "mean": 122.995,
+          "secured": 94.931,
+          "loss": 1.559,
+          "top": 0.011
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1200,
+          "mean": 101.79,
+          "secured": 64.014,
+          "loss": 0.193,
+          "top": 0.196
+        },
+        {
+          "profile": "audace",
+          "participants": 1200,
+          "mean": 107.438,
+          "secured": 68.426,
+          "loss": 1.219,
+          "top": 0.501
+        },
+        {
+          "profile": "exploration",
+          "participants": 1200,
+          "mean": 86.727,
+          "secured": 57.883,
+          "loss": 1.485,
+          "top": 0.101
+        },
+        {
+          "profile": "commerce",
+          "participants": 1200,
+          "mean": 69.829,
+          "secured": 46.643,
+          "loss": 1.502,
+          "top": 0.01
+        },
+        {
+          "profile": "occasion",
+          "participants": 1200,
+          "mean": 84.375,
+          "secured": 62.323,
+          "loss": 0.92,
+          "top": 0.035
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1200,
+          "mean": 120.268,
+          "secured": 91.448,
+          "loss": 0.303,
+          "top": 0.181
+        },
+        {
+          "profile": "audace",
+          "participants": 1200,
+          "mean": 128.674,
+          "secured": 98.504,
+          "loss": 1.613,
+          "top": 0.513
+        },
+        {
+          "profile": "exploration",
+          "participants": 1200,
+          "mean": 104.758,
+          "secured": 83.586,
+          "loss": 2.023,
+          "top": 0.101
+        },
+        {
+          "profile": "commerce",
+          "participants": 1200,
+          "mean": 80.497,
+          "secured": 62.691,
+          "loss": 2.282,
+          "top": 0.007
+        },
+        {
+          "profile": "occasion",
+          "participants": 1200,
+          "mean": 101.318,
+          "secured": 85.453,
+          "loss": 1.149,
+          "top": 0.04
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1200,
+          "mean": 140.413,
+          "secured": 90.843,
+          "loss": 0.315,
+          "top": 0.197
+        },
+        {
+          "profile": "audace",
+          "participants": 1200,
+          "mean": 151.096,
+          "secured": 98.341,
+          "loss": 1.743,
+          "top": 0.528
+        },
+        {
+          "profile": "exploration",
+          "participants": 1200,
+          "mean": 119.918,
+          "secured": 84.333,
+          "loss": 2.643,
+          "top": 0.087
+        },
+        {
+          "profile": "commerce",
+          "participants": 1200,
+          "mean": 90.502,
+          "secured": 59.802,
+          "loss": 2.879,
+          "top": 0.003
+        },
+        {
+          "profile": "occasion",
+          "participants": 1200,
+          "mean": 116.209,
+          "secured": 89.626,
+          "loss": 1.557,
+          "top": 0.03
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1400,
+          "mean": 99.159,
+          "secured": 62.395,
+          "loss": 0.204,
+          "top": 0.251
+        },
+        {
+          "profile": "audace",
+          "participants": 1400,
+          "mean": 84.449,
+          "secured": 54.298,
+          "loss": 0.852,
+          "top": 0.308
+        },
+        {
+          "profile": "exploration",
+          "participants": 1400,
+          "mean": 83.196,
+          "secured": 57.074,
+          "loss": 1.027,
+          "top": 0.114
+        },
+        {
+          "profile": "commerce",
+          "participants": 1400,
+          "mean": 64.752,
+          "secured": 43.1,
+          "loss": 1.52,
+          "top": 0.01
+        },
+        {
+          "profile": "occasion",
+          "participants": 1400,
+          "mean": 81.276,
+          "secured": 60.494,
+          "loss": 0.9,
+          "top": 0.044
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1400,
+          "mean": 118.716,
+          "secured": 90.306,
+          "loss": 0.256,
+          "top": 0.287
+        },
+        {
+          "profile": "audace",
+          "participants": 1400,
+          "mean": 98.175,
+          "secured": 76.024,
+          "loss": 1.023,
+          "top": 0.309
+        },
+        {
+          "profile": "exploration",
+          "participants": 1400,
+          "mean": 96.461,
+          "secured": 77.934,
+          "loss": 1.349,
+          "top": 0.1
+        },
+        {
+          "profile": "commerce",
+          "participants": 1400,
+          "mean": 74.126,
+          "secured": 58.351,
+          "loss": 2.148,
+          "top": 0.004
+        },
+        {
+          "profile": "occasion",
+          "participants": 1400,
+          "mean": 94.276,
+          "secured": 79.252,
+          "loss": 1.172,
+          "top": 0.026
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1400,
+          "mean": 139.272,
+          "secured": 90.376,
+          "loss": 0.311,
+          "top": 0.293
+        },
+        {
+          "profile": "audace",
+          "participants": 1400,
+          "mean": 113.939,
+          "secured": 75.843,
+          "loss": 1.272,
+          "top": 0.309
+        },
+        {
+          "profile": "exploration",
+          "participants": 1400,
+          "mean": 112.561,
+          "secured": 82.536,
+          "loss": 1.639,
+          "top": 0.085
+        },
+        {
+          "profile": "commerce",
+          "participants": 1400,
+          "mean": 84.034,
+          "secured": 56.289,
+          "loss": 2.471,
+          "top": 0.002
+        },
+        {
+          "profile": "occasion",
+          "participants": 1400,
+          "mean": 110.854,
+          "secured": 85.751,
+          "loss": 1.398,
+          "top": 0.036
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "rounds": 10,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1600,
+          "mean": 92.978,
+          "secured": 58.671,
+          "loss": 0.211,
+          "top": 0.249
+        },
+        {
+          "profile": "audace",
+          "participants": 1600,
+          "mean": 64.692,
+          "secured": 40.699,
+          "loss": 0.473,
+          "top": 0.18
+        },
+        {
+          "profile": "exploration",
+          "participants": 1600,
+          "mean": 79.211,
+          "secured": 54.918,
+          "loss": 0.959,
+          "top": 0.147
+        },
+        {
+          "profile": "commerce",
+          "participants": 1600,
+          "mean": 59.224,
+          "secured": 38.872,
+          "loss": 1.349,
+          "top": 0.004
+        },
+        {
+          "profile": "occasion",
+          "participants": 1600,
+          "mean": 76.56,
+          "secured": 56.496,
+          "loss": 0.901,
+          "top": 0.058
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "rounds": 12,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1600,
+          "mean": 110.304,
+          "secured": 83.932,
+          "loss": 0.234,
+          "top": 0.272
+        },
+        {
+          "profile": "audace",
+          "participants": 1600,
+          "mean": 76.054,
+          "secured": 58.241,
+          "loss": 0.705,
+          "top": 0.175
+        },
+        {
+          "profile": "exploration",
+          "participants": 1600,
+          "mean": 94.366,
+          "secured": 76.629,
+          "loss": 1.3,
+          "top": 0.136
+        },
+        {
+          "profile": "commerce",
+          "participants": 1600,
+          "mean": 66.102,
+          "secured": 51.899,
+          "loss": 1.904,
+          "top": 0.003
+        },
+        {
+          "profile": "occasion",
+          "participants": 1600,
+          "mean": 91.802,
+          "secured": 77.534,
+          "loss": 1.024,
+          "top": 0.052
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "rounds": 14,
+      "profiles": [
+        {
+          "profile": "prudence",
+          "participants": 1600,
+          "mean": 129.786,
+          "secured": 83.987,
+          "loss": 0.291,
+          "top": 0.301
+        },
+        {
+          "profile": "audace",
+          "participants": 1600,
+          "mean": 89.034,
+          "secured": 58.498,
+          "loss": 0.845,
+          "top": 0.18
+        },
+        {
+          "profile": "exploration",
+          "participants": 1600,
+          "mean": 109.723,
+          "secured": 79.626,
+          "loss": 1.616,
+          "top": 0.12
+        },
+        {
+          "profile": "commerce",
+          "participants": 1600,
+          "mean": 74.74,
+          "secured": 50.233,
+          "loss": 2.309,
+          "top": 0.001
+        },
+        {
+          "profile": "occasion",
+          "participants": 1600,
+          "mean": 106.113,
+          "secured": 82.063,
+          "loss": 1.301,
+          "top": 0.036
+        }
+      ]
+    }
+  ],
+  "incomes": {
+    "Plage": 842544,
+    "Volcan": 1219379,
+    "Grotte": 1147931,
+    "Découverte": 230189,
+    "Tortue échouée": 11198,
+    "Diamant du cratère": 439577,
+    "Pièce ancienne": 11620,
+    "Quête": 367172,
+    "Cristal sonore": 17528,
+    "Crabe géant": 13576,
+    "Singe": 7529,
+    "Fumée au loin": 3636,
+    "Fausse carte": 14810,
+    "Sortie plage": 110564,
+    "Catastrophe": -129200,
+    "Temple": 1018439,
+    "Carte au trésor": 30269,
+    "Sanctuaire derrière la cascade": 380211,
+    "Sable": 124598,
+    "Bénédiction +9": -30835,
+    "Bénédiction": 45936,
+    "Construction": -311810,
+    "Inversion de gravité": -2588,
+    "Poche": 176206,
+    "Assurance": -20532,
+    "Filet": 16848,
+    "Téléporteur": -27438,
+    "Jungle": 860813,
+    "Contrebande": -4404,
+    "Roue de fortune": -97,
+    "Mine de diamants": 87353,
+    "Fresque": 2460,
+    "Trou dans le sol": 7184,
+    "Trois tunnels": 7372,
+    "Grappin": -18780,
+    "Aspirateur": -19734,
+    "Atelier improvisé": 1675,
+    "Prochain danger": -3002,
+    "Caisse échouée": 13362,
+    "Coffre à clé": 6741,
+    "Veine d’obsidienne": 7914,
+    "Grotte sous-marine": 287325,
+    "Bouteille à la mer": 9770,
+    "Boomerang": -112,
+    "Échange": -15348,
+    "Coffre surprise": -15125,
+    "Pirate endormi": 1878,
+    "Chien perdu": 4818,
+    "Clone": -2838,
+    "Pirate": 93303,
+    "Génie": 9248,
+    "Îlot intermittent": 87348,
+    "Mine": 17066,
+    "Aimant": -2061,
+    "Torche": -573,
+    "Quitte ou double": 7498,
+    "Restes de partage": 2035,
+    "Butin à venir": -4642,
+    "Piège": 0,
+    "Réussi !": 10965,
+    "Fossile": 4854,
+    "Vente": 3009,
+    "Trèfle": 7017,
+    "Vieux carnet": 2856,
+    "Piste secrète": -3334,
+    "Radio": 3584,
+    "Coffre fermé": 2100,
+    "Course de crabes": -63,
+    "Rayon réducteur": -22812,
+    "Poursuite": 2293,
+    "Œuf chaud": 5190,
+    "Trois coffres": 111,
+    "Boussole cassée": 1242,
+    "Statue": 915,
+    "Bouclier": -10885,
+    "Chien": 6040,
+    "Excursion": 12172,
+    "Port": 5992,
+    "Dés du pirate": 54,
+    "Offrande": -1065,
+    "Banane partagée": 416,
+    "Banane de joueur": 416,
+    "Contrat rempli": 3165,
+    "Cale inondée": 2084,
+    "Champignon": 3132,
+    "Pont": 13176,
+    "Tornade": -1312,
+    "Banque": 2200,
+    "Frais bancaires": -2200,
+    "Longue-vue": -245,
+    "Fantôme": -910,
+    "Enchères": -302,
+    "Parapluie": -64,
+    "Maudit": 680,
+    "Malédiction": -320,
+    "Ancre": -10854,
+    "Pelle": -42,
+    "Deux fossiles": 147,
+    "Banane mystérieuse": 368,
+    "Clé": -20,
+    "Tir à la corde": 224,
+    "Au vert !": 312,
+    "Bouée": -124,
+    "Pierre, feuille, ciseaux": 492,
+    "Pacte": -540,
+    "Perroquet mécanique": -276,
+    "Alliance": 1098,
+    "Coquillages": 288,
+    "Bataille de pouces": 260,
+    "Raccourci": 30,
+    "Éboulement": -31,
+    "Départ": 0,
+    "Pot repris": 131,
+    "Part cédée": -129
+  },
+  "scenes": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "P01",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "WORK"
+  ]
+}

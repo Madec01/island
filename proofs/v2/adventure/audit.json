@@ -1,0 +1,358 @@
+{
+  "profiles": [
+    "prudence",
+    "audace",
+    "exploration",
+    "commerce",
+    "occasion"
+  ],
+  "initial": [
+    0,
+    3,
+    35,
+    100
+  ],
+  "players": [
+    2,
+    4,
+    8
+  ],
+  "codes": {
+    "R01": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R02": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R03": {
+      "attempts": 60,
+      "actions": 460
+    },
+    "R04": {
+      "attempts": 60,
+      "actions": 316
+    },
+    "R05": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R06": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R07": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R08": {
+      "attempts": 60,
+      "actions": 416
+    },
+    "R09": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R10": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R11": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R12": {
+      "attempts": 60,
+      "actions": 528
+    },
+    "R13": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R14": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R15": {
+      "attempts": 60,
+      "actions": 460
+    },
+    "R16": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R17": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R18": {
+      "attempts": 60,
+      "actions": 416
+    },
+    "R19": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R20": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R21": {
+      "attempts": 60,
+      "actions": 388
+    },
+    "R22": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R23": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R24": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R25": {
+      "attempts": 60,
+      "actions": 388
+    },
+    "R26": {
+      "attempts": 60,
+      "actions": 350
+    },
+    "R27": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R28": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R29": {
+      "attempts": 60,
+      "actions": 520
+    },
+    "R30": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R31": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R32": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R33": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R34": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "R35": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "D01": {
+      "attempts": 60,
+      "actions": 204
+    },
+    "D02": {
+      "attempts": 60,
+      "actions": 204
+    },
+    "D03": {
+      "attempts": 60,
+      "actions": 2412
+    },
+    "D04": {
+      "attempts": 60,
+      "actions": 204
+    },
+    "D05": {
+      "attempts": 60,
+      "actions": 492
+    },
+    "C01": {
+      "attempts": 60,
+      "actions": 334
+    },
+    "C02": {
+      "attempts": 60,
+      "actions": 361
+    },
+    "C03": {
+      "attempts": 60,
+      "actions": 334
+    },
+    "C04": {
+      "attempts": 60,
+      "actions": 334
+    },
+    "C05": {
+      "attempts": 60,
+      "actions": 361
+    },
+    "C06": {
+      "attempts": 60,
+      "actions": 334
+    },
+    "C07": {
+      "attempts": 60,
+      "actions": 361
+    },
+    "C08": {
+      "attempts": 60,
+      "actions": 334
+    },
+    "K01": {
+      "attempts": 60,
+      "actions": 406
+    },
+    "K02": {
+      "attempts": 60,
+      "actions": 406
+    },
+    "K03": {
+      "attempts": 60,
+      "actions": 490
+    },
+    "K04": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "K05": {
+      "attempts": 60,
+      "actions": 502
+    },
+    "K06": {
+      "attempts": 60,
+      "actions": 502
+    },
+    "A01": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A02": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A03": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A04": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A05": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A06": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A07": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A08": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "A09": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "L01": {
+      "attempts": 60,
+      "actions": 512
+    },
+    "L02": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "L03": {
+      "attempts": 60,
+      "actions": 412
+    },
+    "L04": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "L05": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "L06": {
+      "attempts": 60,
+      "actions": 436
+    },
+    "L07": {
+      "attempts": 60,
+      "actions": 444
+    },
+    "L08": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "L09": {
+      "attempts": 60,
+      "actions": 596
+    },
+    "L10": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "M01": {
+      "attempts": 60,
+      "actions": 466
+    },
+    "M02": {
+      "attempts": 60,
+      "actions": 410
+    },
+    "M03": {
+      "attempts": 60,
+      "actions": 444
+    },
+    "M04": {
+      "attempts": 60,
+      "actions": 424
+    },
+    "M05": {
+      "attempts": 60,
+      "actions": 376
+    },
+    "P01": {
+      "attempts": 60,
+      "actions": 204
+    },
+    "P03": {
+      "attempts": 60,
+      "actions": 352
+    },
+    "P04": {
+      "attempts": 60,
+      "actions": 280
+    },
+    "P05": {
+      "attempts": 60,
+      "actions": 93
+    },
+    "P06": {
+      "attempts": 60,
+      "actions": 100
+    },
+    "WORK": {
+      "attempts": 60,
+      "actions": 367
+    }
+  }
+}

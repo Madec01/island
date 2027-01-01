@@ -1,0 +1,522 @@
+{
+  "counts": {
+    "repères": 7,
+    "secrets": 10,
+    "rencontres": 35,
+    "événements": 15,
+    "marchands": 5,
+    "outils": 20,
+    "gadgets": 5,
+    "compagnons": 9,
+    "quêtes et variantes": 8,
+    "duels": 5,
+    "bâtiments": 8,
+    "plans": 8,
+    "casino": 6,
+    "boss": 4,
+    "salon": 16,
+    "défis et finale": 41,
+    "paires": 124,
+    "questions": 40,
+    "alibis": 20,
+    "objets": 40,
+    "mimes": 64,
+    "mots interdits": 84,
+    "thèmes": 30,
+    "sons": 44,
+    "messages": 42,
+    "dilemmes": 51,
+    "modèles": 56,
+    "missions": 20
+  },
+  "report": [
+    {
+      "code": "I01",
+      "title": "Coco Panique",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "HELI",
+      "title": "Le dernier hélicoptère",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I02",
+      "title": "Crabe Express",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I03",
+      "title": "Ça mord !",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I04",
+      "title": "Pingouins givrés",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I05",
+      "title": "Mémoire ancestrale",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I06",
+      "title": "Tsunami",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I07",
+      "title": "Tour de bambou",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I08",
+      "title": "Sous pression",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I09",
+      "title": "Où est mon animal ?",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I10",
+      "title": "Photo de famille",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "E01",
+      "title": "À vos rames !",
+      "sizes": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "E02",
+      "title": "Cuisine catastrophe",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "E03",
+      "title": "Démineurs du dimanche",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "E04",
+      "title": "Lance-moi !",
+      "sizes": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "E05",
+      "title": "Grue tropicale",
+      "sizes": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "B01",
+      "title": "Aileron en vue",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "B02",
+      "title": "Kraken Attack",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "B03",
+      "title": "Dieu du volcan",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "B04",
+      "title": "Enlèvement tropical",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "C01",
+      "title": "Tous à la cale !",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "C02",
+      "title": "Pont suspendu",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "C03",
+      "title": "Décollage immédiat",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "F01",
+      "title": "Le partage du butin",
+      "sizes": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "F02",
+      "title": "Le pirate infiltré",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S01",
+      "title": "Le mot de trop",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S02",
+      "title": "La question décalée",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S03",
+      "title": "L’alibi bancal",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S04",
+      "title": "Le commissaire-priseur",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S05",
+      "title": "Mime à la dérive",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S06",
+      "title": "Le mot interdit",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S07",
+      "title": "Dessine-moi la carte",
+      "sizes": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "S08",
+      "title": "Sur la même longueur d’onde",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S09",
+      "title": "La file invisible",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S10",
+      "title": "Le chef d’orchestre",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S11",
+      "title": "Le marché des naufragés",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S12",
+      "title": "Bruit de la jungle",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S13",
+      "title": "Le message naufragé",
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S14",
+      "title": "Le compte impossible",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "S15",
+      "title": "Le portrait-robot",
+      "sizes": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "S16",
+      "title": "Le pari des copains",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

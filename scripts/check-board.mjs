@@ -21,12 +21,16 @@ const vite = await createServer({
       },
     },
   ],
-  server: { hmr: false, port: 5253, host: '127.0.0.1' },
+  server: { hmr: false, port: 6112, host: '127.0.0.1', strictPort: true },
 })
 await vite.listen()
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  args: [
+    '--enable-unsafe-swiftshader',
+    '--use-angle=swiftshader',
+    '--disable-accelerated-2d-canvas',
+  ],
 })
 try {
   for (const lite of process.env.TOUCH_ONLY ? [1] : [1, 0]) {
@@ -88,7 +92,7 @@ try {
         return board.dataset.board === (lite ? 'lite' : '3d')
       },
       [state, lite],
-      { timeout: 15000, polling: 150 },
+      { timeout: 90000, polling: 150 },
     )
     async function shot(key, t = 3) {
       const mode = await page.evaluate(

@@ -1,8 +1,7 @@
 import { Peer } from 'peerjs'
-import { serve } from './session.js'
 const random = (n) => crypto.getRandomValues(new Uint8Array(n))
 const key = () => Array.from(random(24), (x) => x.toString(16).padStart(2, '0')).join('')
-const prefix = 'ile-madec01-v1-'
+const prefix = 'ile-madec01-v2-'
 const options = { secure: true }
 function channel(deliver, disconnect) {
   const callbacks = {}
@@ -69,7 +68,7 @@ export class Phone {
       this.readyState = 1
       this.onopen()
     }
-    peer.on('open', () => {
+    peer.on('open', async () => {
       if (this.readyState !== 0) return
       if (host) {
         const clients = new Set(),
@@ -84,6 +83,8 @@ export class Phone {
             }
           },
         }
+        const { serve } = await import('./session.js')
+        if (this.readyState === 3) return
         this.stop = serve(hub, { key, code: () => code })
         hub.accept(local)
         peer.on('connection', (conn) => {
@@ -147,4 +148,68 @@ export class Phone {
     if (this.visible) document.removeEventListener('visibilitychange', this.visible)
     this.peer.destroy()
   }
+}
+
+// Le grand écran publie une adresse éphémère. Le seul message de réponse
+// contient un code public. Le jeton du joueur reste dans son onglet.
+export function screenBeacon(onTicket, join, fail) {
+  let peer,
+    expires,
+    ended = false
+  function close() {
+    ended = true
+    clearTimeout(expires)
+    peer?.destroy()
+  }
+  function rotate() {
+    peer?.destroy()
+    const ticket = key()
+    peer = new Peer(prefix + 'ecran-' + ticket, options)
+    const current = peer
+    current.on('error', () => {
+      if (!ended && peer === current) fail()
+    })
+    current.on('open', () => {
+      if (ended || peer !== current) return
+      onTicket(ticket)
+      expires = setTimeout(rotate, 120000)
+    })
+    current.on('connection', (conn) => {
+      conn.on('error', () => {})
+      conn.on('data', (code) => {
+        if (ended || peer !== current || typeof code !== 'string' || !/^[A-Z2-9]{6}$/.test(code))
+          return
+        ended = true
+        conn.send('ok')
+        clearTimeout(expires)
+        setTimeout(() => {
+          close()
+          join(code)
+        }, 250)
+      })
+    })
+  }
+  rotate()
+  return close
+}
+export function inviteScreen(peer, screen, code) {
+  return new Promise((resolve, reject) => {
+    if (!peer || !/^[a-f0-9]{48}$/.test(screen)) return reject()
+    const link = peer.connect(prefix + 'ecran-' + screen, { reliable: true, serialization: 'json' })
+    const timer = setTimeout(() => {
+      link.close()
+      reject()
+    }, 13000)
+    link.on('open', () => link.send(code))
+    link.on('error', () => {
+      clearTimeout(timer)
+      reject()
+    })
+    link.on('data', (v) => {
+      if (v === 'ok') {
+        clearTimeout(timer)
+        resolve()
+      }
+    })
+  })
 }

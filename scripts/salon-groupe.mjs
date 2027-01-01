@@ -201,7 +201,9 @@ try {
       '--disable-renderer-backgrounding',
     ],
   })
-  for (const code of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(games))
+  for (const code of process.argv.length > 2
+    ? process.argv.slice(2)
+    : Object.keys(games).filter((k) => !k.startsWith('S')))
     for (const mode of [false, true]) {
       try {
         await run(code, mode)

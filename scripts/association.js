@@ -36,7 +36,7 @@ try {
   const code = await h.innerText('#codeText')
   assert.equal(await scan(h, '.shareQr'), base + '?code=' + code)
   assert.equal(await h.inputValue('dialog input'), base + '?code=' + code)
-  await h.screenshot({ path: 'proofs/v11/partage.png' })
+  await h.screenshot({ path: 'proofs/v2/partage.png' })
   await h.tap('[data-a=close]')
   const tab = await h.context().newPage()
   await tab.goto(first)

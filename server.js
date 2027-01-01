@@ -14,7 +14,7 @@ const rooms = new Map(),
   code = () =>
     Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[randomInt(32)]).join('')
 const allowed = (process.env.ORIGINS || '').split(',').filter(Boolean)
-app.get('/health', (_, res) => res.json({ ok: true, version: 1, lab }))
+app.get('/health', (_, res) => res.json({ ok: true, version: 2, lab }))
 app.use(
   express.static('dist', {
     setHeaders(res, path) {

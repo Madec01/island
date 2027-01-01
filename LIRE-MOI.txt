@@ -1,4 +1,9 @@
-À LA DÉRIVE  •  1.1  •  2 À 8 JOUEURS
+À LA DÉRIVE  •  EXPLORATION 2.0  •  2 À 8 JOUEURS
+
+Sans PC, ouvre https://madec01.github.io/island/exploration/ sur ton téléphone.
+Touche Héberger sur mon téléphone, puis Inviter. Garde cet onglet ouvert.
+Les étapes suivantes concernent la version locale avec ordinateur.
+
 
 Une seule fois
 Décompresse tout le ZIP Salon. Installe Node.js 24 LTS sur l’ordinateur
@@ -22,5 +27,4 @@ Le code TV s’entre sur le PC. Le code du salon s’entre sur les téléphones.
 Évite le réseau invité isolé. Ne désactive pas le pare-feu.
 
 Le jeu local fonctionne sans Internet une fois Node installé.
-Jouer sans PC chez soi nécessite une mise en ligne, encore en attente.
 Le récepteur Google Cast reste à enregistrer et à tester sur matériel.

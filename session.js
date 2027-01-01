@@ -1,3 +1,4 @@
+import { configure } from './games/program.js'
 import { room, add, begin, tick, advance, input, project } from './engine.js'
 export function serve(
   wss,
@@ -67,7 +68,13 @@ export function serve(
       if (wss.local && rooms.size) return false
       let c = code()
       while (rooms.has(c)) c = code()
-      r = Object.assign(room(c), { auths: new Map(), time: now, speed: 1, wall: now })
+      r = Object.assign(room(c, m.version === 2 ? 2 : 1), {
+        auths: new Map(),
+        time: now,
+        speed: 1,
+        wall: now,
+      })
+      if (r.version === 2) configure(r, m.options)
       rooms.set(c, r)
     }
     if (m.type === 'tv' && typeof m.ticket !== 'string') return false
@@ -137,7 +144,9 @@ export function serve(
     ws.seq = m.seq
     ws.ids.add(m.id)
     if (ws.ids.size > 512) ws.ids.delete(ws.ids.values().next().value)
-    input(r, p, m, r.time)
+    const accepted = input(r, p, m, r.time)
+    if (r.version === 2 && (accepted || (m.type === 'pick' && r.phase === 'choice')))
+      r.changed = true
     if (p.id !== r.host) return
     if (m.type === 'attach') return attachScreen(ws, m.screen)
     if (m.type === 'detach') {
@@ -160,6 +169,7 @@ export function serve(
     }
     if (m.type === 'mute') r.muted = !r.muted
     if (r.phase === 'lobby') {
+      if (r.version === 2 && m.type === 'options') configure(r, m.options)
       if (m.type === 'bot') add(r, { name: 'Mousse ' + r.uid, bot: true })
       if (m.type === 'remove') r.players = r.players.filter((q) => !q.bot || q.id !== m.player)
       if (m.type === 'intro') r.intro = !r.intro
@@ -168,8 +178,10 @@ export function serve(
     }
     if (m.type === 'skipIntro' && r.phase === 'intro') advance(r, r.time)
     if (m.type === 'again' && r.phase === 'podium') {
-      let fresh = room(r.code)
+      let fresh = room(r.code, r.version)
       Object.assign(r, fresh, {
+        options: r.options,
+        history: r.history,
         players: r.players,
         host: r.host,
         match: r.match,
@@ -285,7 +297,12 @@ export function serve(
         }
       let serial = r.serial
       tick(r, r.time)
-      if (serial !== r.serial || frames % (r.ctx ? 2 : 5) === 0) {
+      if (
+        r.changed ||
+        serial !== r.serial ||
+        frames % (r.ctx || r.phase === 'explore' ? 2 : 5) === 0
+      ) {
+        r.changed = false
         r.seq++
         for (let a of r.auths.values()) if (a.ws) snapshot(a.ws)
       }

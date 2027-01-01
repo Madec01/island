@@ -1,6 +1,9 @@
 import { chromium } from 'playwright'
+import jsQR from 'jsqr'
+import { PNG } from 'pngjs'
 import express from 'express'
 import assert from 'node:assert/strict'
+const quick = !!process.env.QUICK
 const sim = process.env.SIM === '1'
 if (sim) {
   const { build } = await import('vite')
@@ -45,6 +48,7 @@ async function open(url) {
       } catch {}
     }),
   )
+  await p.addInitScript(() => (localStorage.motion = 'off'))
   p.setDefaultTimeout(20000)
   await p.goto(url)
   return p
@@ -59,7 +63,7 @@ async function enter(p, name) {
 }
 try {
   const h = await open(base)
-  await h.tap('[data-a=new]')
+  await h.tap(quick ? '[data-a=quick]' : '[data-a=new]')
   await enter(h, 'Martin')
   await h.tap('[data-a=invite]')
   let link = await h.inputValue('dialog input')
@@ -67,19 +71,40 @@ try {
   const g = await open(link)
   await enter(g, 'Léa')
   await h.waitForSelector('.member:nth-child(2)')
-  await h.tap('[data-a=intro]')
-  await h.tap('[data-a=begin]')
-  await g.waitForSelector('main.choice')
-  await h.tap('[data-a=placevolcan]')
-  await h.tap('[data-a=lock]')
-  await g.tap('[data-a=placegrotte]')
-  await g.tap('[data-a=lock]')
-  await h.waitForSelector('main.reveal')
-  await g.reload()
-  await g.waitForSelector('main.reveal')
-  assert.equal(await h.innerText('#money'), '18')
-  assert.equal(await g.innerText('#money'), '12')
-  console.log('Choix, gains et reprise du second téléphone vérifiés')
+  if (quick) {
+    const third = await open(link)
+    await enter(third, 'Sacha')
+    const tv = await open(base + 'tv.html')
+    await tv.setViewportSize({ width: 1280, height: 720 })
+    await tv.waitForSelector('#createQr[src]')
+    const qr = PNG.sync.read(await tv.locator('#createQr').screenshot())
+    const ticket = jsQR(qr.data, qr.width, qr.height).data
+    assert(new URL(ticket).hash.startsWith('#ecran='))
+    const inviter = await open(ticket)
+    await inviter.tap('[data-room]')
+    await tv.waitForSelector('main.lobby')
+    await h.tap('[data-a=begin]')
+    await g.bringToFront()
+    await g.waitForSelector('main.play')
+    await g.getByText('J’ai lu', { exact: true }).tap()
+    await tv.waitForSelector('main.play')
+    assert.equal(await tv.locator('#actions button').count(), 0)
+    console.log('Jeux de salon, QR d’association, trois téléphones, écran et lecture privée OK')
+  } else {
+    await h.tap('[data-a=intro]')
+    await h.tap('[data-a=begin]')
+    await g.waitForSelector('main.choice')
+    await h.tap('[data-a=placevolcan]')
+    await h.tap('[data-a=lock]')
+    await g.tap('[data-a=placegrotte]')
+    await g.tap('[data-a=lock]')
+    await h.waitForSelector('main.reveal')
+    await g.reload()
+    await g.waitForSelector('main.reveal')
+    assert.equal(await h.innerText('#money'), '18')
+    assert.equal(await g.innerText('#money'), '12')
+    console.log('Choix, gains et reprise du second téléphone vérifiés')
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

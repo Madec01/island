@@ -1,6 +1,8 @@
 # Première partie sur la télé
 
-## Le plus simple pour ce soir
+Pour jouer avec un téléphone hôte, ouvre [Exploration](https://madec01.github.io/island/exploration/) puis [la page TV](https://madec01.github.io/island/exploration/tv.html) sur le grand écran. Suis [les étapes d’association](ECRAN.md).
+
+## Héberger sur un ordinateur
 
 **Matériel** — Un ordinateur relié à la télé en HDMI, le Wi-Fi de la maison et un navigateur récent sur chaque téléphone. Le navigateur intégré de la télé peut aussi servir s’il prend en charge les standards Web récents.
 

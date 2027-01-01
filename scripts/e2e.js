@@ -2,7 +2,8 @@ import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { reference } from '../rules.js'
-const port = 3311,
+const old = process.env.V1 === '1'
+const port = +(process.env.PORT || 3311),
   base = 'http://127.0.0.1:' + port + '/'
 const server = spawn(process.execPath, ['server.js'], {
   env: { ...process.env, PORT: port, LAB: 1 },
@@ -70,11 +71,11 @@ async function enter(p, name) {
 }
 async function shoot(p, title) {
   await p.waitForTimeout(300)
-  await p.screenshot({ path: 'proofs/v11/' + (standalone ? 'mobile-' : 'tv-') + title + '.png' })
+  await p.screenshot({ path: 'proofs/v2/' + (standalone ? 'mobile-' : 'tv-') + title + '.png' })
 }
 async function run(n, withScreen = false) {
   standalone = !withScreen
-  let h = await open('?ref=1&seed=78&lite=1'),
+  let h = await open('?ref=1&seed=78&lite=1' + (old ? '&v1=1' : '')),
     clients = [h]
   await tap(h, 'new')
   await enter(h, 'Martin')
@@ -117,7 +118,24 @@ async function run(n, withScreen = false) {
   let seen = []
   for (let i = 0; i < 13; i++) {
     await next('announce')
+    if (!old && n === 4 && i === 4) {
+      assert.equal(h.snap.world.aftermath?.code, 'B02')
+      await shoot(screen || h, 'apres-kraken')
+    }
     await next('choice')
+    if (!old && n === 4 && i === 1) {
+      for (const [j, p] of clients.entries()) {
+        await tap(p, 'place' + ['grotte', 'jungle', 'jungle', 'plage'][j])
+        const offer = ['L06', '', '', 'M01'][j]
+        if (offer) {
+          if (await p.locator('#offer').count()) await p.selectOption('#offer', offer)
+          else await tap(p, 'offer' + offer)
+        }
+        await tap(p, 'lock')
+      }
+      await h.waitForTimeout(380)
+      assert.equal(h.snap.me.choice.scene, 'L06')
+    }
     if (n === 4 && i === 0) {
       for (let j of [0, 1, 2, 3]) {
         let p = clients[j]
@@ -145,11 +163,63 @@ async function run(n, withScreen = false) {
       await h.waitForTimeout(350)
       await shoot(screen || h, 'chute')
     }
-    await next('loot')
+    await lab({ next: true })
+    await h.waitForSelector('main.explore,main.loot')
+    if (!old && n === 4 && i === 1) {
+      await Promise.all(clients.map((p) => wait(p, 'explore')))
+      assert.deepEqual(
+        clients.map((p) => p.snap.scene?.id),
+        ['L06', 'D01', 'D01', 'M01'],
+      )
+      if (screen) assert.equal(screen.snap.scene, null)
+      await Promise.all(
+        clients.map((p, j) => shoot(p, ['cascade', 'duel', 'duel2', 'marchand'][j])),
+      )
+      await h.tap('[data-scene-key=try]')
+      await h.getByText('Encaisser 14', { exact: true }).tap()
+      await h.waitForTimeout(480)
+      assert(h.snap.me.flags.deep)
+      await shoot(screen || h, 'palier14')
+    }
+    if (h.snap.phase === 'explore') await next('loot')
     await next('demo')
     await next('count')
     await next('play')
     seen.push(h.snap.game)
+    if (!old && n === 4 && i === 2) {
+      await Promise.all(clients.map((p) => wait(p, 'play')))
+      assert.deepEqual(
+        clients.map((p) => p.snap.view.word),
+        ['piscine', 'piscine', 'plage', 'piscine'],
+      )
+      if (screen) assert.equal(screen.snap.view.word, undefined)
+      await lab({ step: 22 })
+      await h.waitForTimeout(420)
+      await clients[2].reload()
+      await wait(clients[2], 'play')
+      assert.equal(clients[2].snap.view.stage, 'debate')
+      await lab({ step: 10 })
+      await h.waitForTimeout(450)
+      await shoot(screen || h, 'vote')
+      await shoot(h, 'bulletin')
+      for (const [j, p] of clients.entries())
+        await p
+          .locator('#actions button')
+          .filter({ hasText: j === 2 ? 'Léa' : 'Noé' })
+          .first()
+          .tap()
+      await h.waitForTimeout(400)
+      if (screen) assert(!('votes' in screen.snap.view))
+      await lab({ step: 5 })
+      await h.waitForTimeout(450)
+      assert.equal(h.snap.view.stage, 'bluff')
+      await clients[2].getByText('piscine', { exact: true }).tap()
+      await h.waitForTimeout(400)
+      await lab({ step: 4 })
+      await h.waitForTimeout(400)
+      assert.equal(h.snap.view.stage, 'verdict')
+      await shoot(screen || h, 'verdict')
+    }
     await Promise.all(
       clients.map(async (p) => {
         await wait(p, 'play')
@@ -180,7 +250,7 @@ async function run(n, withScreen = false) {
       await wait(clients[2], 'play')
       assert.equal(clients[2].snap.me.id, 'p3')
     }
-    if (n === 4 && i === 2) {
+    if (n === 4 && i === (old ? 2 : 3)) {
       const boss = clients.find((p) => p.snap.me.id === h.snap.boss)
       for (const j of [0, 2]) {
         await boss.locator('#actions button').nth(j).tap()
@@ -235,7 +305,7 @@ async function run(n, withScreen = false) {
         )
       }
     }
-    if (screen && i === 3) {
+    if (screen && i === (old ? 3 : 5)) {
       const p = clients[1]
       await tap(p, 'view')
       await wait(p, 'pad')
@@ -293,7 +363,10 @@ async function run(n, withScreen = false) {
   }
   await next('podium')
   if (n === 4) {
-    assert.deepEqual(seen, [...reference, 'HELI'])
+    assert.deepEqual(seen, [
+      ...(old ? reference : 'I01 E01 S01 B02 S05 I04 C03 S07 B03 E04 S11 I06'.split(' ')),
+      'HELI',
+    ])
     await shoot(screen || h, 'podium')
     await shoot(h, 'classement')
   }

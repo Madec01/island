@@ -46,11 +46,11 @@ async function enter(p, name) {
 try {
   let tv = await open(base + 'tv.html', 1280, 720)
   await tv.waitForTimeout(500)
-  await tv.screenshot({ path: 'proofs/v11/demarrage.png' })
+  await tv.screenshot({ path: 'proofs/v2/local-demarrage.png' })
   let url = await scan(tv, '#createQr')
   assert(url.startsWith(base + '#ecran='))
   let h = await open(url)
-  await h.screenshot({ path: 'proofs/v11/accueil.png' })
+  await h.screenshot({ path: 'proofs/v2/local-accueil.png' })
   await h.tap('[data-a=new]')
   await enter(h, 'Martin')
   await h.tap('[data-a=confirm]')

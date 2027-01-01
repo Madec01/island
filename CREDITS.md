@@ -22,3 +22,9 @@ Les effets de confirmation, décompte, chutes, pièces et séquences de statues 
 - Fredoka et Lilita One distribuées par Fontsource sous SIL Open Font License 1.1. Textes dans public/Fredoka.txt et public/Lilita.txt.
 - Three.js, QRCode, Express et ws sont sous licence MIT. Les notices fournies par les paquets figurent dans public/notices et les versions dans package-lock.json.
 - Vite, Playwright, Prettier, jsQR et pngjs servent à la construction, au formatage ou aux tests. Les SDK Google Cast restent chargés depuis les domaines officiels et soumis aux conditions de Google. Aucun compte, numéro de série ou secret de déploiement n’est fourni.
+
+## Exploration et salons sur téléphone
+
+Les 56 accessoires de l’extension sont des créations Blender du projet. Les figurines WebGL et la planche de secours partagent les mêmes modèles. Le manifeste figure dans `art/props.json`. Les six pistes Sound de la première version sont conservées. Les effets de tour de parole sont des sons brefs produits par le navigateur.
+
+Le client WebRTC s’appuie sur PeerJS et ses dépendances. Les notices fournies figurent dans `public/notices/`. La version de test native utilise séparément des dépendances de développement facultatives. La distribution Windows x64 inclut le binaire Node.js officiel et son fichier LICENSE-Node.txt.
