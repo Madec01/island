@@ -10,6 +10,8 @@ kit="$dir/A-la-derive"
 mkdir -p "$kit"
 npm run build
 cp -R dist games engine.js rules.js session.js server.js launch.js Jouer.cmd Jouer.command LANCER_LE_JEU.bat package*.json LIRE-MOI.txt CREDITS.md README.md ECRAN.md MOBILE.md TELE.md "$kit/"
+mkdir -p "$kit/art"
+cp art/arcade.js art/arcade-gl.js "$kit/art/"
 cd "$kit"
 npm ci --omit=dev --no-audit --no-fund
 cd "$dir"

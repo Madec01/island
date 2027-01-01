@@ -35,9 +35,9 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      6,
-      2,
-      2,
+      5,
+      5,
+      5,
       2
     ]
   },
@@ -182,10 +182,10 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      3,
-      3,
-      3,
-      3
+      2,
+      2,
+      5,
+      5
     ]
   },
   {
@@ -203,10 +203,10 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      5,
-      5,
       2,
-      2
+      2,
+      5,
+      5
     ]
   },
   {
@@ -225,9 +225,9 @@
     "identical": true,
     "gains": [
       2,
+      2,
       5,
-      5,
-      2
+      5
     ]
   },
   {
@@ -247,8 +247,8 @@
     "gains": [
       5,
       2,
-      5,
-      2
+      2,
+      5
     ]
   },
   {
@@ -287,8 +287,8 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      5,
-      5,
+      2,
+      2,
       2,
       5
     ]
@@ -308,10 +308,10 @@
     "actions": 304,
     "identical": true,
     "gains": [
+      3,
       5,
-      4,
       5,
-      4
+      5
     ]
   },
   {
@@ -329,10 +329,10 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      3,
       2,
+      6,
       4,
-      6
+      3
     ]
   },
   {
@@ -413,10 +413,10 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      2,
       4,
-      6,
-      3
+      4,
+      2,
+      6
     ]
   },
   {
@@ -497,9 +497,9 @@
     "actions": 360,
     "identical": true,
     "gains": [
-      2,
+      3,
       6,
-      6,
+      4,
       3
     ]
   },
@@ -522,6 +522,48 @@
       4,
       6,
       4
+    ]
+  },
+  {
+    "code": "I11",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      3,
+      4,
+      6,
+      3
+    ]
+  },
+  {
+    "code": "I12",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      6,
+      6,
+      6
     ]
   },
   {

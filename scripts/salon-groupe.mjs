@@ -20,10 +20,18 @@ async function open(url = '', tv = false) {
     viewport: tv ? { width: 1280, height: 720 } : { width: 360, height: 640 },
     hasTouch: !tv,
   })
-  p.setDefaultTimeout(9000)
+  p.setDefaultTimeout(process.env.ARCADE_GL ? 30000 : 9000)
   await p.addInitScript(() => {
     localStorage.motion = 'off'
   })
+  // Keep the board lightweight when five software WebGL contexts run concurrently.
+  if (process.env.ARCADE_GL)
+    await p.addInitScript(() => {
+      const context = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (type, opts) {
+        return opts?.failIfMajorPerformanceCaveat ? null : context.call(this, type, opts)
+      }
+    })
   p.inputs = []
   p.on('pageerror', (err) => errors.push(err.message))
   p.on('response', (r) => {
@@ -39,7 +47,7 @@ async function open(url = '', tv = false) {
       if (m.type === 'act') p.inputs.push(m.a)
     })
   })
-  await p.goto(base + url)
+  await p.goto(base + (process.env.ARCADE_GL ? url.replace('lite=1', 'lite=0') : url))
   return p
 }
 const act = (p, a) => p.locator('[data-a="' + a + '"]').tap()
@@ -150,6 +158,10 @@ async function run(code, withScreen) {
       assert.ok(!(key in tv.snap.view), code + ' fuite ' + key)
   }
   const shared = tv || host
+  if (['I11', 'I12'].includes(code)) {
+    const backend = process.env.ARCADE_GL ? 'webgl' : 'lite'
+    await Promise.all(pages.map((p) => p.waitForSelector('canvas[data-arcade="' + backend + '"]')))
+  }
   if (out)
     await Promise.all(
       pages.map((p, i) =>
@@ -196,7 +208,9 @@ try {
     executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
     args: [
       '--no-sandbox',
-      '--disable-gpu',
+      ...(process.env.ARCADE_GL
+        ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']
+        : ['--disable-gpu']),
       '--disable-background-timer-throttling',
       '--disable-renderer-backgrounding',
     ],

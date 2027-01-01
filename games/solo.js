@@ -27,6 +27,7 @@ import {
 } from './solo-draw.js'
 import { avatar } from './common.js'
 
+import { slalom, cargo } from './arcade.js'
 export const games = {}
 const latency = (c, id) => (c.bots.includes(id) ? 0 : clamp(c.latency || 0, 0, 0.15))
 const unit = (x) => Number.isFinite(x) && x >= 0 && x <= 1
@@ -197,6 +198,7 @@ function register(id, title, rule, impl) {
       }
     },
     render(canvas, v, players, id, t) {
+      if (impl.render) return impl.render(canvas, v, players, id)
       if (canvas.dataset?.mobile === '1' && id) {
         renderMobile(code, canvas, v, players, id, Number.isFinite(t) ? t : v.t)
         return
@@ -213,7 +215,7 @@ function register(id, title, rule, impl) {
       g.restore()
     },
     controls(el, v, players, p, send) {
-      directInput(id, el, send, v)
+      if (!impl.render) directInput(id, el, send, v)
       controls(el, impl.buttons || [], impl.pad, id, send, impl.readout?.(v, p))
       if (id === 'I05') {
         Array.from(el.firstChild.children).forEach((button, i) => {
@@ -1149,3 +1151,6 @@ register(
     },
   },
 )
+
+register('I11', 'Slalom du lagon', 'Choisis ta voie. Étoile +2, mine −1.', slalom)
+register('I12', 'Tour du port', 'Lâche au-dessus de ta pile. Posée +1, centrée +3.', cargo)

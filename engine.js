@@ -16,7 +16,7 @@ import {
 import { games as solo } from './games/solo.js'
 import { games as group } from './games/group.js'
 import { games as social, duration, pay, winners } from './games/social.js'
-import { defaults, prepare, socialList } from './games/program.js'
+import { defaults, prepare, socialList, arcade } from './games/program.js'
 import { initIsland, board, land, settle, afterChallenge } from './games/voyage.js'
 import { startScenes, tickScenes, actScene, sceneView } from './games/adventure.js'
 const missions = [
@@ -109,6 +109,7 @@ export function begin(r, now, opt = {}) {
   r.quick = r.version === 2 && !!r.options.quick
   if (
     r.quick &&
+    !arcade.includes(r.options.quick) &&
     (!socialList(r).length ||
       (r.options.quick !== 'series' && !socialList(r).includes(r.options.quick)))
   )

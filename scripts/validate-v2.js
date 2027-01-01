@@ -35,7 +35,7 @@ for (const [k, rows, n] of [
   ['casino', casino, 6],
   ['boss', Object.keys(games).filter((k) => k[0] === 'B'), 4],
   ['salon', Object.keys(games).filter((k) => k[0] === 'S'), 16],
-  ['défis et finale', Object.keys(games), 41],
+  ['défis et finale', Object.keys(games), 43],
 ])
   unique(k, rows, n, true)
 for (const [k, rows, n] of [

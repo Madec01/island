@@ -10,6 +10,15 @@ Pour 2 à 8 joueurs. Un téléphone par personne, sans compte. L’hôte touche 
 
 Le site public utilise WebRTC avec moteur sur le téléphone hôte. Chacun doit faire confiance à l’hôte. Dans la variante serveur, le service Node arbitre les parties indépendamment de l’hôte et permet le transfert de ce rôle. Le déploiement permanent de cette variante et le test matériel Chromecast restent en attente. L’écran Web fonctionne dans les deux configurations.
 
+## Défis 3D · version 2.1
+
+- [Slalom du lagon](https://madec01.github.io/island/exploration/?arcade=lagon) · Choisis la voie de ton hors-bord. Une étoile rapporte deux points, une mine en retire un.
+- [Tour du port](https://madec01.github.io/island/exploration/?arcade=port) · Touche le bouton pour lâcher la caisse au passage de la grue. Une pose vaut un point, trois si elle est centrée.
+
+Ouvre le lien de ton choix sur le téléphone hôte, crée un salon et invite tes amis ou ajoute un robot. Pour changer de défi, touche le titre dans le salon, sélectionne la formule et applique. Ces défis peuvent aussi apparaître pendant l’exploration. Chaque joueur voit sa propre scène sur son téléphone. La TV montre toutes les pistes ou les piles. Sans WebGL, le jeu emploie les vues issues de Blender.
+
+![Slalom](proofs/arcade/I11.png) ![Grue](proofs/arcade/I12.png)
+
 ## Installation locale depuis les sources
 
 Utiliser Node.js 24 LTS et npm. Depuis le répertoire du projet décompressé, exécuter les commandes suivantes.
@@ -80,11 +89,11 @@ Pour créer le ZIP de secours depuis Linux ou macOS, exécuter `sh scripts/bundl
 | `node scripts/soiree.js` | QR, 1080p, dix individuels et finales, dix revanches et mémoire |
 | `node scripts/salon-groupe.mjs` | 25 activités, quatre joueurs dans chaque configuration depuis le salon |
 | `node scripts/check-solo.mjs` et `node scripts/check-group.mjs` | Contrôles isolés, jeux et captures |
-| `node scripts/matrix.js` | Relecture horodatée à graine fixe et comparaison des 41 simulations |
+| `node scripts/matrix.js` | Relecture horodatée à graine fixe et comparaison des 43 simulations |
 | `node scripts/association.js` | Association par QR dans un salon déjà ouvert, expiration après deux minutes |
 | `node scripts/check-board.mjs` | WebGL, perte de contexte et Canvas léger |
 | `node scripts/chrono-v2.js` | Neuf parties en parallèle à vitesse normale, environ 26 min |
-| `node scripts/validate-v2.js` | Catalogue, compatibilité, 20 missions et 242 parcours |
+| `node scripts/validate-v2.js` | Catalogue, compatibilité, 20 missions et 256 parcours |
 | `node scripts/salon-social.mjs` | 16 jeux de salon en navigateur dans les deux configurations |
 | `node scripts/social-browser.mjs` | Manipulation des 16 jeux de salon en Chromium |
 | `node scripts/adventure-audit.mjs` | 5 040 paires de scènes rejouées avec et sans TV |

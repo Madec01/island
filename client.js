@@ -42,6 +42,8 @@ const games = { ...solo, ...group, ...social },
   main = $('main'),
   dlg = $('dialog'),
   params = new URLSearchParams(location.search),
+  arcadeStart =
+    params.get('arcade') === 'lagon' ? 'I11' : params.get('arcade') === 'port' ? 'I12' : '',
   receiver = location.pathname.endsWith('receiver.html'),
   tv = receiver || location.pathname.endsWith('tv.html'),
   base = new URL(import.meta.env.VITE_PUBLIC_BASE_URL || './', location.href),
@@ -149,7 +151,7 @@ ${step === 'tv' ? '<img id="createQr" alt="Association temporaire"><p>Scanne pou
 ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur le téléphone de l’hôte.</p>' : `<input id="name" placeholder="Ton pseudo" maxlength=11 required autocomplete=nickname><div id="pick"></div>`}
 <button class="go">${step === 'new' ? 'Créer' : step === 'tv' ? 'Associer' : 'Embarquer'}　→</button></form>`
         : phoneHost
-          ? `<div class="eyebrow">EXPLORATION · MÊME WI-FI</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<p>Garde cette page ouverte. WebRTC via PeerJS · Internet requis. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
+          ? `<div class="eyebrow">${arcadeStart ? games[arcadeStart].title + ' · 3D' : 'EXPLORATION · MÊME WI-FI'}</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<p>Garde cette page ouverte. WebRTC via PeerJS · Internet requis. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
           : practice
             ? `<div class="eyebrow">À LA DÉRIVE</div><a class="link go" href="./exploration/">Exploration · téléphone hôte</a><a class="link" href="./amis/">Entre amis · version classique</a>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
             : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
@@ -187,7 +189,11 @@ ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur 
       connect({
         type: step,
         version: params.has('v1') ? 1 : 2,
-        options: quickStart ? { quick: 'S01' } : undefined,
+        options: quickStart
+          ? { quick: 'S01' }
+          : arcadeStart && step === 'new'
+            ? { quick: arcadeStart }
+            : undefined,
         name,
         animal,
         color: palette[color],
@@ -385,7 +391,10 @@ function lobby() {
     displayQR($('#qr'), link(base, s.code))
   }
   const q = s.options?.quick
-  const allowed = !q || (q === 'series' ? s.available.length : s.available.includes(q))
+  const allowed =
+    !q ||
+    ['I11', 'I12'].includes(q) ||
+    (q === 'series' ? s.available.length : s.available.includes(q))
   let tools = host()
     ? `<div class="row">${[10, 12, 14].map((n, i) => btn('rounds' + n, ['Courte', 'Classique', 'Grande'][i] + '<small>' + n + ' manches</small>', s.rounds === n ? 'on' : '')).join('')}</div>
 <div class="row">${s.version === 2 && !practice ? btn('prefs', q === 'series' ? 'Série ★' : q ? games[q].title : s.options.mode === 'party' ? 'Entre potes ▾' : 'Mixte ▾') : ''}${practice ? 'Partie solo · adversaires robots' : s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', s.pair ? 'TV · ' + s.pair : 'Ajouter un écran')}${import.meta.env.VITE_CAST_APP_ID ? btn('cast', '<span id="cast">' + castText + '</span>') : ''}</div>
@@ -660,7 +669,7 @@ function frame(now) {
       s.me?.id || null,
       Math.min(s.view.duration, s.phase === 'play' || s.phase === 'demo' ? t : s.view.t),
     )
-    if (s.version === 2) draw3D($('main canvas'), s, t)
+    if (s.version === 2 && !['I11', 'I12'].includes(s.game)) draw3D($('main canvas'), s, t)
   } else drawBoard($('canvas'), s, t)
 }
 requestAnimationFrame(frame)

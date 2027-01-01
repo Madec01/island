@@ -19,7 +19,7 @@ export function configure(r, v) {
     if (typeof v[k] === 'boolean' && typeof defaults[k] === 'boolean') r.options[k] = v[k]
   }
   if (['mix', 'party'].includes(v.mode)) r.options.mode = v.mode
-  if (typeof v.quick === 'string' && /^(|series|S0[1-9]|S1[0-6]|F0[12])$/.test(v.quick))
+  if (typeof v.quick === 'string' && /^(|series|I1[12]|S0[1-9]|S1[0-6]|F0[12])$/.test(v.quick))
     r.options.quick = v.quick
 }
 const group = (key, n) => Array.from({ length: n }, (_, i) => key + String(i + 1).padStart(2, '0'))
@@ -34,6 +34,7 @@ export function socialList(r) {
       n % 2 === 0 ? ['F01'] : [],
     )
 }
+export const arcade = ['I11', 'I12']
 const accusation = ['S01', 'S02', 'S03', 'S10', 'F02']
 function genres(pool, wanted, discovery = true) {
   const chosen = []
@@ -59,6 +60,7 @@ export function prepare(r, opt = {}) {
   const pool = mix(socialList(r), f)
   const discovery = !r.history?.S01topic?.length
   if (r.quick) {
+    if (arcade.includes(o.quick)) return assign(players, [o.quick], f)
     if (!pool.length) return []
     const selected = pool.includes(o.quick) ? [o.quick] : genres(pool, 5, discovery)
     return assign(players, selected, f)
@@ -71,7 +73,7 @@ export function prepare(r, opt = {}) {
   )
     return assign(players, route, f)
   const take = (k, c) => mix(group(k, c), f)
-  const I = take('I', 10),
+  const I = take('I', 12),
     B = h === 2 ? [] : take('B', 4),
     C = take('C', 3),
     E = h < 4 ? [] : h % 2 ? mix(['E02', 'E03'], f) : take('E', 5)

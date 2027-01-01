@@ -1,0 +1,21 @@
+✔ I05 • dévoilement du glyphe en cours sans séquence future (0.16208ms)
+ℹ tests 163
+ℹ suites 0
+ℹ pass 163
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10943.664185
+I11 4 messages de commande transmis, résultat affiché sur 4 écrans
+I11 4 messages de commande transmis, résultat affiché sur 5 écrans
+I12 4 messages de commande transmis, résultat affiché sur 4 écrans
+I12 4 messages de commande transmis, résultat affiché sur 5 écrans
+I11 4 messages de commande transmis, résultat affiché sur 4 écrans
+I11 4 messages de commande transmis, résultat affiché sur 5 écrans
+I12 4 messages de commande transmis, résultat affiché sur 4 écrans
+I12 4 messages de commande transmis, résultat affiché sur 5 écrans
+lagon · hôte et invité, commandes et retour en jeu OK
+port · hôte et invité, commandes et retour en jeu OK
+Slalom du lagon · hôte + robot, commandes et rendu WebGL OK
+Tour du port · hôte + robot, commandes et rendu WebGL OK

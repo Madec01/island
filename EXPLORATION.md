@@ -2,6 +2,27 @@
 
 **[Ouvrir le salon sur téléphone](https://madec01.github.io/island/exploration/)** · [Télévision](https://madec01.github.io/island/exploration/tv.html) · [Guide de partie](MOBILE.md) · [Guide écran](ECRAN.md)
 
+## Mise à jour 2.1 · deux défis 3D supplémentaires
+
+Le catalogue atteint 42 jeux et une finale. Les [256 parcours](proofs/v2/inventaire.json) et [43 relectures](proofs/v2/matrix.json) sont actualisés. La suite Node contient 163 tests. Le reste de ce rapport décrit la campagne 2.0 et ses mesures historiques, consultables au [tag 2.0](https://github.com/Madec01/island/tree/v2.0.0).
+
+| Jeu | Effectif | Mobiles | Avec écran Web |
+|---|---|---|---|
+| [I11 · Slalom du lagon](https://madec01.github.io/island/exploration/?arcade=lagon) | 2 à 8 | [WebGL et repli léger](proofs/arcade/I11.png) | [Quatre pistes](proofs/arcade/TV-I11.png) |
+| [I12 · Tour du port](https://madec01.github.io/island/exploration/?arcade=port) | 2 à 8 | [WebGL et repli léger](proofs/arcade/I12.png) | [Quatre grues](proofs/arcade/TV-I12.png) |
+
+Les essais Chromium à quatre ont exercé les entrées et atteint les résultats, avec et sans TV. Le premier lancement de cinq profils WebGL logiciels a dépassé le délai de neuf secondes. Le second a utilisé le plateau léger, WebGL logiciel pour les défis et une limite de trente secondes. La fluidité sur matériel physique reste à mesurer. Le mode léger réutilise les huit modèles précalculés par Blender. Les modèles et leur générateur sont documentés dans les [crédits](CREDITS.md).
+
+Pour reproduire les essais, après installation des dépendances sur Linux avec Chromium, utiliser les commandes suivantes. Le dernier essai ouvre deux salons temporaires sur le site public avec un robot.
+
+```sh
+node scripts/salon-groupe.mjs I11 I12
+ARCADE_GL=1 node scripts/salon-groupe.mjs I11 I12
+SIM=1 ARCADE=lagon node scripts/phones.js
+SIM=1 ARCADE=port node scripts/phones.js
+node scripts/arcade-phone.mjs
+```
+
 La version publique utilise le téléphone de l’hôte. Internet et un réseau autorisant WebRTC sont nécessaires. Laisser cet onglet ouvert au premier plan. La variante Node incluse permet de jouer en réseau privé après installation, y compris sans accès Internet. Les deux modes utilisent le même automate, les mêmes règles et les mêmes vues.
 
 ## Deux parcours rapides

@@ -12,6 +12,10 @@ function action(r, i, j) {
   const s = r.ctx.state
   if (r.game.startsWith('S')) return socialAction(r.ctx, r.players[i].id)
   switch (r.game) {
+    case 'I11':
+      return { k: n % 3 }
+    case 'I12':
+      return { k: 0 }
     case 'I01':
     case 'I04':
     case 'I09':
@@ -116,5 +120,5 @@ for (const code of Object.keys(games).sort()) {
     gains: a.result[0].players.map((p) => p.award.gain),
   })
 }
-assert.equal(matrix.length, 41)
+assert.equal(matrix.length, 43)
 writeFileSync('proofs/v2/matrix.json', JSON.stringify(matrix, null, 2))

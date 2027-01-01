@@ -15,7 +15,7 @@
     "casino": 6,
     "boss": 4,
     "salon": 16,
-    "défis et finale": 41,
+    "défis et finale": 43,
     "paires": 124,
     "questions": 40,
     "alibis": 20,
@@ -163,6 +163,32 @@
     {
       "code": "I10",
       "title": "Photo de famille",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I11",
+      "title": "Slalom du lagon",
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "I12",
+      "title": "Tour du port",
       "sizes": [
         2,
         3,

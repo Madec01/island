@@ -12,6 +12,8 @@ export function preferences(dlg, s, games, send) {
   const opts = [
     ['mix', 'Exploration · Mixte'],
     ['party', 'Exploration · Entre potes'],
+    ['I11', '3D · Slalom du lagon'],
+    ['I12', '3D · Tour du port'],
     ['series', 'Sans plateau · 5 jeux maximum'],
     ...Object.entries(games)
       .filter(([id]) => /^[SF]/.test(id))
@@ -31,7 +33,7 @@ export function preferences(dlg, s, games, send) {
           '</option>',
       )
       .join('') +
-    '</select><small>Les jeux de salon se jouent entre humains. Les étoiles restent dans ce mode.</small>' +
+    '</select><small>Les défis 3D acceptent aussi les robots. Les étoiles restent dans ce mode.</small>' +
     Object.entries(names)
       .map(
         ([k, t]) =>

@@ -62,7 +62,8 @@ async function enter(p, name) {
   console.log('Salon', name)
 }
 try {
-  const h = await open(base)
+  const arcade = process.env.ARCADE
+  const h = await open(arcade ? base + '?arcade=' + arcade : base)
   await h.tap(quick ? '[data-a=quick]' : '[data-a=new]')
   await enter(h, 'Martin')
   await h.tap('[data-a=invite]')
@@ -71,7 +72,20 @@ try {
   const g = await open(link)
   await enter(g, 'Léa')
   await h.waitForSelector('.member:nth-child(2)')
-  if (quick) {
+  if (arcade) {
+    await h.tap('[data-a=begin]')
+    await Promise.all([h, g].map((p) => p.waitForSelector('main.play canvas[data-arcade]')))
+    for (const p of [h, g]) {
+      assert.equal(
+        await p.innerText('#title'),
+        arcade === 'port' ? 'Tour du port' : 'Slalom du lagon',
+      )
+      await p.locator('#actions button').first().tap()
+    }
+    await g.reload()
+    await g.waitForSelector('main.play canvas[data-arcade]')
+    console.log(arcade, '· hôte et invité, commandes et retour en jeu OK')
+  } else if (quick) {
     const third = await open(link)
     await enter(third, 'Sacha')
     const tv = await open(base + 'tv.html')

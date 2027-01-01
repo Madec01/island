@@ -28,3 +28,7 @@ Les effets de confirmation, décompte, chutes, pièces et séquences de statues 
 Les 56 accessoires de l’extension sont des créations Blender du projet. Les figurines WebGL et la planche de secours partagent les mêmes modèles. Le manifeste figure dans `art/props.json`. Les six pistes Sound de la première version sont conservées. Les effets de tour de parole sont des sons brefs produits par le navigateur.
 
 Le client WebRTC s’appuie sur PeerJS et ses dépendances. Les notices fournies figurent dans `public/notices/`. La version de test native utilise séparément des dépendances de développement facultatives. La distribution Windows x64 inclut le binaire Node.js officiel et son fichier LICENSE-Node.txt.
+
+## Défis 3D du lagon et du port
+
+Huit modèles originaux créés pour À la dérive avec Blender 4.3.2. Hors-bord, étoile, mine, îlot, pince et trois caisses. Aucun modèle externe. [Atelier](art/arcade.blend) et [générateur](art/arcade.py). La commande `blender -b -t 4 -P art/arcade.py` produit le fichier Blender, les maillages à couleurs par sommet dans `public/art/arcade.glb` et les vues précalculées dans `public/art/arcade.webp`. Le moteur Three.js anime les modèles sur une scène transparente superposée au décor Canvas.
