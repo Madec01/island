@@ -14,6 +14,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect)
   CanvasRenderingContext2D.prototype.roundRect = CanvasRenderingContext2D.prototype.rect
 if (!Object.hasOwn)
   Object.hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key)
+const phoneHost = import.meta.env.MODE === 'phone'
 const practice = import.meta.env.MODE === 'pages' && !import.meta.env.VITE_WS_URL
 const games = { ...solo, ...group },
   $ = (q) => document.querySelector(q),
@@ -126,11 +127,17 @@ ${step === 'tv' ? '<img id="createQr" alt="Association temporaire"><p>Scanne pou
 <form>${step === 'new' ? '' : '<input id="code" placeholder="Code à 6 caractères" maxlength=6 minlength=6 required autocomplete=off autocapitalize=characters>'}
 ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur le téléphone de l’hôte.</p>' : `<input id="name" placeholder="Ton pseudo" maxlength=11 required autocomplete=nickname><div id="pick"></div>`}
 <button class="go">${step === 'new' ? 'Créer' : step === 'tv' ? 'Associer' : 'Embarquer'}　→</button></form>`
-        : practice
-          ? `<div class="eyebrow">SUR CET APPAREIL · CONTRE DES ROBOTS</div>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
-          : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
+        : phoneHost
+          ? `<div class="eyebrow">ENTRE AMIS · MÊME WI-FI</div>${btn('new', 'Héberger sur mon téléphone', 'go')}${btn('join', 'Rejoindre', 'light')}<p>Garde cette page ouverte. WebRTC via PeerJS · Internet requis. Si l’hôte ferme la page, la partie se termine.</p><a class="link" href="./tv.html">Ajouter un écran</a>`
+          : practice
+            ? `<div class="eyebrow">À LA DÉRIVE</div><a class="link go" href="./amis/">Jouer entre amis sans PC</a>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
+            : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
   }</section>`
-  if (step === 'tv') connect({ type: 'screen' })
+  if (phoneHost && step === 'tv') {
+    document.querySelector('#createQr + p').textContent =
+      'Sur le téléphone hôte, touche Ajouter un écran puis saisis le code ici.'
+    document.querySelector('#createQr').remove()
+  } else if (step === 'tv') connect({ type: 'screen' })
   if (pairing && !step) channel?.postMessage({ ask: true })
   if ($('#code')) $('#code').value = (params.get('code') || '').slice(0, 6)
   if ($('#name')) {
@@ -189,7 +196,12 @@ async function connect(info, callback) {
   let first = true
   let sock
   try {
-    sock = ws = practice ? new (await import('./practice.js')).Practice() : new WebSocket(endpoint)
+    if (phoneHost) toast('Connexion au salon…')
+    sock = ws = phoneHost
+      ? new (await import('./phone.js')).Phone(info, toast)
+      : practice
+        ? new (await import('./practice.js')).Practice()
+        : new WebSocket(endpoint)
   } catch {
     return toast('Adresse du serveur invalide. Vérifie VITE_WS_URL.')
   }
@@ -230,7 +242,7 @@ async function connect(info, callback) {
       if (s && s.code !== m.code) stamp = ''
       lab = m.lab
       auth = { type: 'resume', code: m.code, token: m.auth }
-      sessionStorage.setItem(store, JSON.stringify(auth))
+      if (!phoneHost || info.type !== 'new') sessionStorage.setItem(store, JSON.stringify(auth))
       return
     }
     if (m.ticket) return cast.associate(m, status)
@@ -408,7 +420,8 @@ function select() {
 }
 function briefing() {
   let { phase, final, game, players, me, event, results } = s
-  if (phase === 'lobby') return ''
+  if (phase === 'lobby')
+    return phoneHost && host() ? 'Garde cet onglet ouvert pendant la partie.' : ''
   if (phase === 'podium') return 'Avant finale + coffre + sauvetage • mission +8'
   if (game) {
     let teams =

@@ -13,7 +13,7 @@ ENV NODE_ENV=production PORT=3000
 COPY --chown=node:node package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build --chown=node:node /app/dist ./dist
-COPY --chown=node:node server.js rules.js engine.js ./
+COPY --chown=node:node server.js session.js rules.js engine.js ./
 COPY --chown=node:node games games
 USER node
 EXPOSE 3000

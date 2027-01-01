@@ -100,3 +100,11 @@ Ajouter à l’adresse `?seed=78&game=B02` pour imposer un défi compatible, `?e
 - `client.js`, `board.js`, `audio.js` et `cast.js` sont communs aux trois entrées HTML. L’écran Cast utilise le même plateau public que la page TV. Le bundle Three.js est importé à la demande. Les fichiers de création restent hors du build.
 
 Pour vérifier une archive Salon décompressée, démarrer son serveur puis lancer depuis les sources `node scripts/portable.js http://ADRESSE:3000/` en remplaçant ADRESSE par l’IP affichée. La commande ouvre la page TV, décode les deux QR et joue la première manche avec deux navigateurs. Elle ne modifie aucun salon existant.
+
+## Téléphone hôte
+
+Ouvrir [Entre amis](https://madec01.github.io/island/amis/) et choisir Héberger sur mon téléphone. Les joueurs scannent le QR ou utilisent le code sur la même page. Garder l’onglet hôte au premier plan et le téléphone éveillé, idéalement branché. Il exécute la simulation et détient les états privés, réserver ce mode à un groupe de confiance. Fermer ou recharger cet onglet met fin à la partie. Les invités peuvent reprendre en rechargeant leur propre onglet.
+
+Connexion Internet requise, de préférence sur le même Wi-Fi privé. PeerJS Cloud assure la signalisation et fournit ses relais par défaut, avec STUN Google. Les services de connexion voient les métadonnées réseau. Les données de jeu transitent sur les canaux WebRTC chiffrés. Les réseaux isolés et les restrictions UDP peuvent empêcher la connexion. La version Node reste disponible pour ces cas.
+
+Compiler via `npm run build -- --mode phone` et servir le contenu de dist dans le sous-répertoire amis. La commande `SIM=1 node scripts/phones.js` remplace le transport par un canal inter-onglets pour les tests. La commande sans SIM utilise PeerJS.
