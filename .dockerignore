@@ -1,0 +1,9 @@
+.git
+.env*
+node_modules
+dist
+proofs
+art/source
+art/frames
+art/*.blend*
+audio-source

@@ -1,0 +1,26 @@
+À LA DÉRIVE  •  1.1  •  2 À 8 JOUEURS
+
+Une seule fois
+Décompresse tout le ZIP Salon. Installe Node.js 24 LTS sur l’ordinateur
+si nécessaire (https://nodejs.org/). Aucun téléchargement sur les téléphones.
+
+À chaque soirée
+1. Même Wi-Fi privé pour tous. Double-clique sur LANCER_LE_JEU.bat
+   sous Windows ou lance sh Jouer.command sur Mac. Garde le terminal ouvert.
+   Si besoin, exécute npm start dans le dossier décompressé.
+2. Avec une télé, branche le PC en HDMI. Scanne le QR de la page PC
+   avec ton téléphone. Crée une partie et confirme l’association.
+   Tes amis scannent ensuite le nouveau QR. Voir ECRAN.md.
+3. Sans télé, ferme la page PC et ouvre sur ton téléphone le lien
+   Téléphones du terminal. Crée une partie puis touche Inviter.
+   Voir MOBILE.md. Le serveur local doit rester allumé.
+4. Choisis Classique et touche Lancer la partie. Pour tester seul,
+   touche + Robot avant le départ.
+
+Si le QR échoue, utilise les liens du terminal et les codes à six caractères.
+Le code TV s’entre sur le PC. Le code du salon s’entre sur les téléphones.
+Évite le réseau invité isolé. Ne désactive pas le pare-feu.
+
+Le jeu local fonctionne sans Internet une fois Node installé.
+Jouer sans PC chez soi nécessite une mise en ligne, encore en attente.
+Le récepteur Google Cast reste à enregistrer et à tester sur matériel.

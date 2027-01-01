@@ -1,0 +1,24 @@
+# Crédits et manifeste
+
+**À la dérive** est un jeu original produit pour Martin. Les personnages, les décors 3D et les poses ont été conçus pour ce projet dans Blender. Voir [le manifeste détaillé](art/README.md) et les fichiers éditables du dossier art. Les scènes des mini-jeux sont dessinées par le code Canvas des modules games, avec les personnages du projet et certains pictogrammes rendus par la police système de l’appareil. Aucun fichier de police emoji n’est inclus.
+
+## Son
+
+Création instrumentale originale via Sound pour ce projet. Aucun enregistrement provenant d’un morceau existant n’a été importé. Les droits d’utilisation des sorties relèvent des conditions du compte ayant généré les fichiers. Aucune licence CC0 ou exclusivité n’est revendiquée. Il n’y avait pas de bibliothèque musicale fournie avec le cahier des charges. Les indications de génération sont dans public/music/prompts.txt. Les masters WAV sont dans audio-source et les copies de diffusion dans public/music. Pour réexporter, utiliser `sh audio-source/export.sh` avec FFmpeg.
+
+| Fichier | Titre de travail | Usage |
+| --- | --- | --- |
+| 0.mp3 | Barque en vue | Arrivées, salon |
+| 1.mp3 | Les sentiers du lagon | Plateau |
+| 2.mp3 | Course aux cocos | Défis rapides |
+| 3.mp3 | À voix basse | Coopération et bluff |
+| 4.mp3 | La dernière corde | Coffres et hélicoptère |
+| 5.mp3 | Or à bord | Fanfare de résultats |
+
+Les effets de confirmation, décompte, chutes, pièces et séquences de statues sont synthétisés par Web Audio. Les morceaux utilisent une compression dynamique commune à la lecture. Les préférences sont locales. Le serveur désigne un seul diffuseur, avec priorité au premier écran TV dont l’audio a pu démarrer.
+
+## Dépendances
+
+- Fredoka et Lilita One distribuées par Fontsource sous SIL Open Font License 1.1. Textes dans public/Fredoka.txt et public/Lilita.txt.
+- Three.js, QRCode, Express et ws sont sous licence MIT. Les notices fournies par les paquets figurent dans public/notices et les versions dans package-lock.json.
+- Vite, Playwright, Prettier, jsQR et pngjs servent à la construction, au formatage ou aux tests. Les SDK Google Cast restent chargés depuis les domaines officiels et soumis aux conditions de Google. Aucun compte, numéro de série ou secret de déploiement n’est fourni.

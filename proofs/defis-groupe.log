@@ -1,0 +1,35 @@
+Passage depuis le salon, quatre téléphones et une TV par défi
+Laboratoire local · http://127.0.0.1:3389/lab.html
+C01 4 messages de commande transmis, résultat affiché sur cinq écrans
+C02 4 messages de commande transmis, résultat affiché sur cinq écrans
+C03 4 messages de commande transmis, résultat affiché sur cinq écrans
+F01 4 messages de commande transmis, résultat affiché sur cinq écrans
+F02 4 messages de commande transmis, résultat affiché sur cinq écrans
+B01 8 messages de commande transmis, résultat affiché sur cinq écrans
+B02 4 messages de commande transmis, résultat affiché sur cinq écrans
+B03 21 messages de commande transmis, résultat affiché sur cinq écrans
+B04 10 messages de commande transmis, résultat affiché sur cinq écrans
+E01 4 messages de commande transmis, résultat affiché sur cinq écrans
+E02 4 messages de commande transmis, résultat affiché sur cinq écrans
+E03 4 messages de commande transmis, résultat affiché sur cinq écrans
+E04 4 messages de commande transmis, résultat affiché sur cinq écrans
+E05 16 messages de commande transmis, résultat affiché sur cinq écrans
+
+Deuxième passage ciblé après les dernières retouches de commandes et de présentation
+Laboratoire local · http://127.0.0.1:3389/lab.html
+B01 8 messages de commande transmis, résultat affiché sur cinq écrans
+B03 13 messages de commande transmis, résultat affiché sur cinq écrans
+B04 9 messages de commande transmis, résultat affiché sur cinq écrans
+F01 4 messages de commande transmis, résultat affiché sur cinq écrans
+F02 4 messages de commande transmis, résultat affiché sur cinq écrans
+C03 4 messages de commande transmis, résultat affiché sur cinq écrans
+
+14 défis, 42 rendus et 28 gestes dans Chromium
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1438.345118

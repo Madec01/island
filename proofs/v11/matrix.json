@@ -1,0 +1,527 @@
+[
+  {
+    "code": "B01",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      2,
+      2,
+      6,
+      2
+    ]
+  },
+  {
+    "code": "B02",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "code": "B03",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      2,
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "code": "B04",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      5,
+      5,
+      5,
+      2
+    ]
+  },
+  {
+    "code": "C01",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "code": "C02",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "C03",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "code": "E01",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "code": "E02",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      5,
+      5,
+      2,
+      2
+    ]
+  },
+  {
+    "code": "E03",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      5,
+      2,
+      2,
+      5
+    ]
+  },
+  {
+    "code": "E04",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      2,
+      2,
+      5,
+      5
+    ]
+  },
+  {
+    "code": "E05",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      5,
+      5,
+      2,
+      2
+    ]
+  },
+  {
+    "code": "F01",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "code": "F02",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      5,
+      5,
+      2,
+      5
+    ]
+  },
+  {
+    "code": "HELI",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 760,
+    "actions": 304,
+    "identical": true,
+    "gains": [
+      5,
+      4,
+      4,
+      5
+    ]
+  },
+  {
+    "code": "I01",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      4,
+      3,
+      6,
+      2
+    ]
+  },
+  {
+    "code": "I02",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "code": "I03",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "code": "I04",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      3,
+      4,
+      3
+    ]
+  },
+  {
+    "code": "I05",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      4,
+      4,
+      4,
+      6
+    ]
+  },
+  {
+    "code": "I06",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "code": "I07",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "code": "I08",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      6,
+      3,
+      4,
+      2
+    ]
+  },
+  {
+    "code": "I09",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      2,
+      4,
+      6,
+      3
+    ]
+  },
+  {
+    "code": "I10",
+    "seed": 841,
+    "mobile": true,
+    "screen": true,
+    "roles": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "steps": 900,
+    "actions": 360,
+    "identical": true,
+    "gains": [
+      4,
+      4,
+      6,
+      4
+    ]
+  }
+]

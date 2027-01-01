@@ -1,0 +1,98 @@
+.island-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+}
+.island-pins > .island-pin {
+  box-sizing: border-box;
+  position: absolute;
+  margin: 0;
+  min-height: 48px;
+  min-width: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff3c7;
+  border-radius: 14px;
+  background: linear-gradient(#15425b, #0b2847);
+  color: white;
+  font:
+    400 16px/1 'Lilita One',
+    sans-serif;
+  padding: 1px;
+  text-align: center;
+  box-shadow:
+    0 3px 0 #05243d9c,
+    inset 0 -3px 0 #08243733;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  letter-spacing: 0;
+  touch-action: manipulation;
+  user-select: none;
+}
+.island-pins > .island-pin[disabled],
+.island-pins > div.island-pin {
+  pointer-events: none;
+  opacity: 1;
+}
+.island-pins .island-pin.is-cracked {
+  background: linear-gradient(#d03530, #922031);
+  border-color: #ffcc83;
+}
+.island-pin.is-cracked::before {
+  content: '';
+  position: absolute;
+  height: 20px;
+  width: 12px;
+  background: #ffdc45;
+  clip-path: polygon(48% 0, 100% 0, 56% 42%, 100% 42%, 15% 100%, 35% 61%, 0 61%);
+  left: 5%;
+  bottom: 8%;
+}
+.island-pins > .island-pin[aria-pressed='true'] {
+  border-color: white;
+  box-shadow:
+    0 0 0 3px #ffce15,
+    0 5px 0 #713e0d;
+}
+.island-pins > .island-pin[aria-pressed='true']::after {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ffe043;
+  color: #193843;
+  width: 19px;
+  height: 19px;
+  font: 900 14px sans-serif;
+  border-radius: 50%;
+}
+.island-pins > .island-pin:active {
+  filter: brightness(1.4);
+}
+.island-pin > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 1.1em;
+  color: #ffdf55;
+  gap: 4px;
+}
+.island-pin > .island-gold::after {
+  content: '';
+  width: 9px;
+  height: 10px;
+  border: 2px solid #ffdf48;
+  border-radius: 50%;
+  background: #ffa20f;
+  box-shadow:
+    inset 2px 0 #e77400,
+    0 1px #ce6d1d;
+}

@@ -1,0 +1,13 @@
+QR TV 1080p décodé avec le bon lien
+Mobile { loadMs: 231, renduParSec: 30.2, rafParSec: 60.1, p95ms: 17 }
+TV { loadMs: 224, renduParSec: 30, rafParSec: 59.4, p95ms: 17 }
+I01 + HELI · résultat et revanche 1 · tas JS après GC (Kio) 3122
+I02 + HELI · résultat et revanche 2 · tas JS après GC (Kio) 3116
+I03 + HELI · résultat et revanche 3 · tas JS après GC (Kio) 3237
+I04 + HELI · résultat et revanche 4 · tas JS après GC (Kio) 3272
+I05 + HELI · résultat et revanche 5 · tas JS après GC (Kio) 3350
+I06 + HELI · résultat et revanche 6 · tas JS après GC (Kio) 3284
+I07 + HELI · résultat et revanche 7 · tas JS après GC (Kio) 3389
+I08 + HELI · résultat et revanche 8 · tas JS après GC (Kio) 3354
+I09 + HELI · résultat et revanche 9 · tas JS après GC (Kio) 3451
+I10 + HELI · résultat et revanche 10 · tas JS après GC (Kio) 3481
