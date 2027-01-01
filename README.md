@@ -1,5 +1,9 @@
 # À la dérive · V1.1
 
+**[Jouer en solo sur GitHub Pages](https://madec01.github.io/island/)** · **[Télécharger le ZIP Salon](https://madec01.github.io/island/Salon.zip)**
+
+Sur le site, affronte des robots sur un seul appareil. Pour jouer entre amis sur le même Wi-Fi, installe Node.js 24 LTS sur le PC, extrais le ZIP Salon puis lance `LANCER_LE_JEU.bat`. Laisse le terminal ouvert. Scanne le QR du PC, crée la partie et confirme l’association. Les invités scannent ensuite le nouveau QR.
+
 Jeu de salon en français pour 2 à 8 joueurs. Chacun a son navigateur privé. L’écran commun est facultatif. La machine qui lance Node conserve la partie en mémoire. Aucun compte de joueur.
 
 **[Jouer uniquement sur téléphone](MOBILE.md) · [Ajouter un écran à la partie](ECRAN.md)**
@@ -46,7 +50,9 @@ docker run --rm -p 3000:3000 -e ORIGINS=https://jeu.example.org aladerive
 
 ### Site séparé sur GitHub Pages
 
-Le dépôt prévu est [Madec01/island](https://github.com/Madec01/island). Les URL suivantes sont **prévisionnelles** si ce dépôt est publié avec Pages sans domaine personnalisé. Aucune disponibilité publique n’est présumée.
+GitHub Pages publie la racine de la branche `gh-pages` de [Madec01/island](https://github.com/Madec01/island). Pour reproduire la version solo, lancer `npm ci`, puis `npm run build -- --mode pages` sans VITE_WS_URL. Vérifier avec `node scripts/pages.js`. Copier le contenu de dist dans la branche de publication en conservant .nojekyll et Salon.zip. Ce dernier contient la version réseau local compilée en mode standard, avec le serveur et ses dépendances.
+
+GitHub Pages ne peut pas exécuter le serveur Node. Tant que le serveur WSS reste à héberger, les entrées TV et récepteur du site renvoient à l’accueil solo. Les URL suivantes s’appliquent après configuration du multijoueur distant.
 
 | Entrée | URL de configuration |
 | --- | --- |

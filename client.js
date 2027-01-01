@@ -14,6 +14,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect)
   CanvasRenderingContext2D.prototype.roundRect = CanvasRenderingContext2D.prototype.rect
 if (!Object.hasOwn)
   Object.hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key)
+const practice = import.meta.env.MODE === 'pages' && !import.meta.env.VITE_WS_URL
 const games = { ...solo, ...group },
   $ = (q) => document.querySelector(q),
   main = $('main'),
@@ -125,7 +126,9 @@ ${step === 'tv' ? '<img id="createQr" alt="Association temporaire"><p>Scanne pou
 <form>${step === 'new' ? '' : '<input id="code" placeholder="Code à 6 caractères" maxlength=6 minlength=6 required autocomplete=off autocapitalize=characters>'}
 ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur le téléphone de l’hôte.</p>' : `<input id="name" placeholder="Ton pseudo" maxlength=11 required autocomplete=nickname><div id="pick"></div>`}
 <button class="go">${step === 'new' ? 'Créer' : step === 'tv' ? 'Associer' : 'Embarquer'}　→</button></form>`
-        : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
+        : practice
+          ? `<div class="eyebrow">SUR CET APPAREIL · CONTRE DES ROBOTS</div>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
+          : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
   }</section>`
   if (step === 'tv') connect({ type: 'screen' })
   if (pairing && !step) channel?.postMessage({ ask: true })
@@ -177,7 +180,7 @@ function send(type, data = {}) {
     }, delay)
   else sock.send(m)
 }
-function connect(info, callback) {
+async function connect(info, callback) {
   ws?.close()
   failed = false
   ready = callback
@@ -186,7 +189,7 @@ function connect(info, callback) {
   let first = true
   let sock
   try {
-    sock = ws = new WebSocket(endpoint)
+    sock = ws = practice ? new (await import('./practice.js')).Practice() : new WebSocket(endpoint)
   } catch {
     return toast('Adresse du serveur invalide. Vérifie VITE_WS_URL.')
   }
@@ -328,13 +331,13 @@ function host() {
   return !!s?.me && s.me.id === s.host
 }
 function lobby() {
-  if (s.code !== qrc) {
+  if (!practice && s.code !== qrc) {
     qrc = s.code
     displayQR($('#qr'), link(base, s.code))
   }
   let tools = host()
     ? `<div class="row">${[10, 12, 14].map((n, i) => btn('rounds' + n, ['Courte', 'Classique', 'Grande'][i] + '<small>' + n + ' manches</small>', s.rounds === n ? 'on' : '')).join('')}</div>
-<div class="row">${s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', s.pair ? 'TV · ' + s.pair : 'Ajouter un écran')}${import.meta.env.VITE_CAST_APP_ID ? btn('cast', '<span id="cast">' + castText + '</span>') : ''}</div>
+<div class="row">${practice ? 'Partie solo · adversaires robots' : s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', s.pair ? 'TV · ' + s.pair : 'Ajouter un écran')}${import.meta.env.VITE_CAST_APP_ID ? btn('cast', '<span id="cast">' + castText + '</span>') : ''}</div>
 <div class="row">${s.players.length < 8 ? btn('bot', '+ Robot') : ''}${btn('intro', s.intro ? '✓ Règles' : 'Sans intro')}${btn('mute', s.muted ? 'Son coupé' : '♫ Son')}</div>
 <button class="go" data-a="begin" ${s.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>`
     : '<h3>En attente du départ…</h3>'
@@ -486,7 +489,7 @@ function display() {
     main.innerHTML = `<header><h2 id="title"></h2><b id="money"></b><b id="time"></b>${receiver ? '' : settings}</header>
 <section class="scene"><canvas width="${game ? 960 : tv ? 1280 : 768}" height="${game ? 540 : tv ? 720 : 432}"></canvas><div id="count"></div></section>
 <div id="brief"></div><div id="viewSwitch"></div><div id="details"></div>
-${phase === 'lobby' ? '<section class="join"><img id="qr"><div>Code du salon<strong id="codeText"></strong></div>' + (tv ? '' : btn('invite', 'Inviter', 'light invite')) + '</section>' : ''}
+${phase === 'lobby' && !practice ? '<section class="join"><img id="qr"><div>Code du salon<strong id="codeText"></strong></div>' + (tv ? '' : btn('invite', 'Inviter', 'light invite')) + '</section>' : ''}
 <div id="people"></div><div id="mission"></div><section id="actions"></section>`
     if (!tv && me) {
       const c = $('main canvas')
@@ -634,7 +637,7 @@ function settingsPanel() {
 <label>Effets <input id="fx" type=range min=0 max=1 step=.05 value="${localStorage.fx ?? 0.65}"></label>
 <label><input id="motion" type=checkbox ${localStorage.motion === 'off' ? 'checked' : ''}> Mouvement réduit</label>
 <label><input id="buzz" type=checkbox ${localStorage.buzz === 'yes' ? 'checked' : ''}> Vibrations</label>
-${btn('audio', 'Activer le son')}${btn('rules', 'Revoir les règles')}${host() ? (s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', 'Ajouter un écran' + (s.pair ? ' · ' + s.pair : ''))) + (import.meta.env.VITE_CAST_APP_ID ? btn('cast', castText) : '') + btn('mute', s.muted ? 'Rétablir le son' : 'Couper le son') : ''}${host() && mounted ? btn('disconnect', 'Arrêter Cast') : ''}
+${btn('audio', 'Activer le son')}${btn('rules', 'Revoir les règles')}${host() ? (practice ? '' : s.tv ? btn('detach', 'Retirer l’écran') : btn('pair', 'Ajouter un écran' + (s.pair ? ' · ' + s.pair : ''))) + (import.meta.env.VITE_CAST_APP_ID ? btn('cast', castText) : '') + btn('mute', s.muted ? 'Rétablir le son' : 'Couper le son') : ''}${host() && mounted ? btn('disconnect', 'Arrêter Cast') : ''}
 <details><summary>Règles et crédits</summary>${rules.join('<br>')}<p>Départage par trésors en solo puis victoires individuelles.</p>À la dérive · Créations Blender originales · Musique instrumentale originale Sound · Fredoka et Lilita One (OFL).</details>
 ${s ? btn('leave', 'Quitter le salon') : ''}${btn('close', 'Fermer', 'go')}`
   dlg.showModal()
@@ -771,7 +774,10 @@ document.addEventListener(
   { once: true },
 )
 let cached = JSON.parse(sessionStorage.getItem(store) || 'null')
-if (receiver) {
+if (practice) {
+  if (tv) location.replace('./')
+  else home()
+} else if (receiver) {
   home('cast')
   cast.receiver(connect, (t) => update('#msg', t))
   if (cached) connect(cached, () => {})
