@@ -133,8 +133,10 @@ export const E01 = challenge('E01', 'À vos rames !', 'Ramez ensemble pour aller
         '#effbfc88',
       )
       oval(g, 0, 6, 104, 42, ink)
-      oval(g, 0, 0, 106, 42, colors[i])
-      oval(g, 0, 0, 94, 34, '#804334')
+      if (!g.canvas?.drawModel?.(g, 'teamCanoe', 0, 0, 260)) {
+        oval(g, 0, 0, 106, 42, colors[i])
+        oval(g, 0, 0, 94, 34, '#804334')
+      }
       r.team.forEach((id, j) => {
         const side = j ? 1 : -1,
           x = (j - 0.5) * 68
@@ -336,22 +338,28 @@ function table(bomb) {
           colors[i],
         )
         if (bomb) {
-          oval(g, x, y, 93, 91, '#101422')
-          path(
-            g,
-            [
-              [x + 45, y - 61],
-              [x + 101, y - 93],
-              [x + 127, y - 70],
-            ],
-            '#bf8b66',
-            9,
-          )
+          if (!g.canvas?.drawModel?.(g, 'teamBomb', x, y - 9, 264)) {
+            oval(g, x, y, 93, 91, '#101422')
+            path(
+              g,
+              [
+                [x + 45, y - 61],
+                [x + 101, y - 93],
+                [x + 127, y - 70],
+              ],
+              '#bf8b66',
+              9,
+            )
+          }
           icon(g, r.step === r.length ? '✅' : '💥', x + 125, y - 64, 45 + 12 * Math.sin(t * 7))
           label(g, Math.max(0, Math.ceil(r.limit - v.t)) + ' s', x, y, 45, hot)
         } else {
           oval(g, x, y + 34, 137, 61, '#b9d1c9')
-          oval(g, x, y + 22, 135, 60, cream)
+          g.save()
+          g.translate(x, y + 22)
+          g.scale(1, 0.44)
+          if (!g.canvas?.drawModel?.(g, 'teamDish', 0, 0, 341)) oval(g, 0, 0, 135, 136, cream)
+          g.restore()
           for (let j = 0; j < r.step; j++) icon(g, '🥟', x - 70 + 35 * j, y + 18, 57)
           icon(g, '👨‍🍳', x, y - 50 + Math.sin(t * 4) * 6, 91)
         }

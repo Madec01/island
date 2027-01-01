@@ -32,3 +32,7 @@ Le client WebRTC s’appuie sur PeerJS et ses dépendances. Les notices fournies
 ## Défis 3D du lagon et du port
 
 Huit modèles originaux créés pour À la dérive avec Blender 4.3.2. Hors-bord, étoile, mine, îlot, pince et trois caisses. Aucun modèle externe. [Atelier](art/arcade.blend) et [générateur](art/arcade.py). La commande `blender -b -t 4 -P art/arcade.py` produit le fichier Blender, les maillages à couleurs par sommet dans `public/art/arcade.glb` et les vues précalculées dans `public/art/arcade.webp`. Le moteur Three.js anime les modèles sur une scène transparente superposée au décor Canvas.
+
+## Archipel et accessoires · 2.2
+
+Créations Blender originales du projet. Les quatre scènes [Archipel](art/archipel.blend), [Sports](art/sports.blend), [Équipes](art/team.blend) et [Salon](art/salon.blend) sont fournies avec les scripts de construction et les exports optimisés. Les animaux du premier jeu sont animés par un squelette assemblé dans Three.js à partir des pièces nommées du modèle Blender. Les modèles supplémentaires ne nécessitent aucune attribution de banque d’objets externe. [Manifeste, technique et reproduction](art/README.md).

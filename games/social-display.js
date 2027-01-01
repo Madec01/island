@@ -120,7 +120,7 @@ export function render(canvas, v, ps, id, t) {
   camp(g, w, h, t, v.code)
   const elapsed = Math.max(0, v.until - t)
   box(g, 12, 12, w - 24, 63, ink, 24)
-  label(g, v.heading, w / 2 - 35, 44, m ? 32 : 35, w - 132)
+  label(g, v.heading, w / 2 - 9, 44, m ? 32 : 35, w - 202)
   label(g, Math.ceil(elapsed) + ' s', w - 62, 44, 31, 88, gold)
   box(
     g,

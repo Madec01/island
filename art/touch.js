@@ -33,7 +33,7 @@ export function touchLayout(canvas, s) {
     canvas.width = width
     canvas.height = height
   }
-  canvas.dataset.board = 'lite'
+  if (!canvas.dataset.board) canvas.dataset.board = 'lite'
   const side = Math.min(w * 1.04, h * 1.45),
     y = 0.46 * h
   const bw = clamp(w * 0.26, 52, 109),
@@ -134,7 +134,7 @@ export function updatePins(canvas, s, { w, h, bw, bh, pins }) {
   }
 }
 
-export function sea(c, s, layout, clock, stage, { oval, line }) {
+export function sea(c, s, layout, clock, stage, { oval, line, relief }) {
   const { w, h, y, side } = layout,
     x = w / 2,
     scale = side / 512
@@ -164,7 +164,8 @@ export function sea(c, s, layout, clock, stage, { oval, line }) {
     c.fillStyle = ['#007c9a', '#befff1', '#6ff7df80'][k]
     c.fill()
   }
-  if (camera.naturalWidth) c.drawImage(camera, 0, 0, 512, 512)
+  const live = s.version === 2 && relief?.(c, clock, c.canvas, stage, true)
+  if (!live && camera.naturalWidth) c.drawImage(camera, 0, 0, 512, 512)
   for (let i = 0; i < 8; i++) {
     const f = (clock * 0.51 + i / 8) % 1
     c.globalAlpha = 0.54 * (1 - f)

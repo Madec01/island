@@ -153,8 +153,13 @@ function river(g, v, ps, me, t) {
     '#edffffaa',
   )
   oval(g, 0, 6, 30, 64, ink)
-  oval(g, 0, 0, 29, 64, '#ffc766')
-  oval(g, 0, 0, 23, 55, '#884029')
+  g.rotate(-Math.PI / 2)
+  const canoe = g.canvas?.drawModel?.(g, 'teamCanoe', 0, 0, 160)
+  g.rotate(Math.PI / 2)
+  if (!canoe) {
+    oval(g, 0, 0, 29, 64, '#ffc766')
+    oval(g, 0, 0, 23, 55, '#884029')
+  }
   r.team.forEach((id, i) => {
     const side = i ? 1 : -1,
       y = (i - 0.5) * 44,
@@ -232,24 +237,33 @@ function station(g, v, ps, me, t, bomb) {
     box(g, 21, 96, 288, 157, '#51627b', 18)
     for (const x of [32, 298]) for (const y of [107, 240]) oval(g, x, y, 4, 4, '#97acbf')
     if (!active) {
-      oval(g, 165, 154, 47, 47, '#0e1a2c')
-      path(
-        g,
-        [
-          [175, 121],
-          [194, 102],
-          [220, 118],
-        ],
-        gold,
-        5,
-      )
+      if (!g.canvas?.drawModel?.(g, 'teamBomb', 165, 151, 140)) {
+        oval(g, 165, 154, 47, 47, '#0e1a2c')
+        path(
+          g,
+          [
+            [175, 121],
+            [194, 102],
+            [220, 118],
+          ],
+          gold,
+          5,
+        )
+      }
       icon(g, r.step === r.length ? '✅' : '💥', 219, 118, 27 + 5 * Math.sin(t * 6))
       txt(g, remain + ' s', 165, 157, 23, '#ff9390')
     }
   } else {
     oval(g, 165, active ? 121 : 156, 123, active ? 32 : 55, '#873934')
-    oval(g, 165, active ? 116 : 151, 123, active ? 32 : 55, '#fff4de')
-    oval(g, 165, active ? 116 : 151, 102, active ? 24 : 43, '#ffe7b8')
+    g.save()
+    g.translate(165, active ? 116 : 151)
+    g.scale(1, active ? 0.25 : 0.44)
+    const plate = g.canvas?.drawModel?.(g, 'teamDish', 0, 0, 309)
+    g.restore()
+    if (!plate) {
+      oval(g, 165, active ? 116 : 151, 123, active ? 32 : 55, '#fff4de')
+      oval(g, 165, active ? 116 : 151, 102, active ? 24 : 43, '#ffe7b8')
+    }
     if (!v.plate.length) txt(g, 'Plat ' + (r.round + 1), 165, active ? 116 : 151, 17, '#824932')
     v.plate.forEach((s, i) =>
       icon(g, s, 165 + (i - (v.plate.length - 1) / 2) * 37, active ? 116 : 151, 32),
@@ -552,20 +566,22 @@ function field(code, g, v, ps, me, t) {
 function kraken(g, v, ps, me, t) {
   backdrop(g, t, '#382b6c', '#10869a')
   const remain = Math.max(0, v.impact - v.t)
-  oval(g, 165, 75, 70, 46, '#af59ec')
-  for (const side of [-1, 1]) {
-    const x = 165 + side * 22
-    oval(g, x, 59, 15, 13, gold)
-    oval(g, x, 59, 5, 9, ink)
-    path(
-      g,
-      [
-        [x - side * 13, 56],
-        [x + side * 12, 48],
-      ],
-      ink,
-      4,
-    )
+  if (!g.canvas?.drawModel?.(g, 'teamKraken', 165, 65 + 3 * Math.sin(t * 3), 146)) {
+    oval(g, 165, 75, 70, 46, '#af59ec')
+    for (const side of [-1, 1]) {
+      const x = 165 + side * 22
+      oval(g, x, 59, 15, 13, gold)
+      oval(g, x, 59, 5, 9, ink)
+      path(
+        g,
+        [
+          [x - side * 13, 56],
+          [x + side * 12, 48],
+        ],
+        ink,
+        4,
+      )
+    }
   }
   for (let i = 0; i < 6; i++) {
     const x = 59 + (i % 3) * 106,
@@ -620,9 +636,11 @@ function hull(g, v, ps, me, t) {
     const x = 59 + 106 * (i % 3),
       y = 94 + 86 * Math.floor(i / 3),
       leak = v.leaks.includes(i)
-    oval(g, x, y, 39, 38, '#522936')
-    oval(g, x, y - 2, 35, 34, '#e2a454')
-    oval(g, x, y, 29, 28, leak ? '#088ac0' : '#74412c')
+    if (!g.canvas?.drawModel?.(g, leak ? 'teamLeak' : 'teamSeal', x, y, 101)) {
+      oval(g, x, y, 39, 38, '#522936')
+      oval(g, x, y - 2, 35, 34, '#e2a454')
+      oval(g, x, y, 29, 28, leak ? '#088ac0' : '#74412c')
+    }
     if (leak)
       for (let j = 0; j < 10; j++) {
         const f = (t * 1.5 + j / 10) % 1
@@ -658,7 +676,9 @@ function bridge(g, v, ps, me, t) {
       6,
     )
   box(g, -156, 4, 312, 22, ink, 6)
-  for (let i = 0; i < 15; i++) box(g, -155 + i * 21, -1, 18, 21, '#d28a42', 3)
+  for (let i = 0; i < 15; i++)
+    if (!g.canvas?.drawModel?.(g, 'teamPlank', -146 + i * 21, 11, 31))
+      box(g, -155 + i * 21, -1, 18, 21, '#d28a42', 3)
   for (let j = -1; j <= 1; j++) {
     const list = ps.filter((p) => v.pos[p.id] === j)
     box(g, j * 100 - 46, 0, 92, 5, v.pos[me] === j ? gold : mint, 2)

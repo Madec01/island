@@ -10,6 +10,14 @@ Pour 2 à 8 joueurs. Un téléphone par personne, sans compte. L’hôte touche 
 
 Le site public utilise WebRTC avec moteur sur le téléphone hôte. Chacun doit faire confiance à l’hôte. Dans la variante serveur, le service Node arbitre les parties indépendamment de l’hôte et permet le transfert de ce rôle. Le déploiement permanent de cette variante et le test matériel Chromecast restent en attente. L’écran Web fonctionne dans les deux configurations.
 
+## Archipel Blender · version 2.2
+
+Le téléphone et la TV affichent l’île sous deux angles. Les voiles bougent avec le vent et les animaux courent, nagent et réagissent au résultat. Les mini-jeux intègrent 59 accessoires supplémentaires. Leur rendu combine maillages 3D, effets et commandes 2D. Le mode [léger](https://madec01.github.io/island/exploration/?lite=1) conserve les règles sur les appareils sans WebGL.
+
+![Exploration de la cascade](proofs/blender/cascade.png)
+
+[Voir les contrôles visuels](proofs/blender/) · [Ouvrir les sources Blender](art/README.md)
+
 ## Défis 3D · version 2.1
 
 - [Slalom du lagon](https://madec01.github.io/island/exploration/?arcade=lagon) · Choisis la voie de ton hors-bord. Une étoile rapporte deux points, une mine en retire un.

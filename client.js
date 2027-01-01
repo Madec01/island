@@ -27,7 +27,7 @@ import { link, displayQR, sharePanel, screenChannel } from './invitation.js'
 import { games as solo } from './games/solo.js'
 import { games as group } from './games/group.js'
 import { items, effects, events, notes } from './rules.js'
-import { drawBoard } from './board.js'
+import { drawBoard, animateTitle } from './board.js'
 import { unlock, sound, score } from './audio.js'
 import * as cast from './cast.js'
 // Compatibilité des anciens moteurs de navigateur de télévision.
@@ -156,6 +156,7 @@ ${step === 'tv' ? '<p>Ou saisis le code obtenu avec « Ajouter un écran » sur 
             ? `<div class="eyebrow">À LA DÉRIVE</div><a class="link go" href="./exploration/">Exploration · téléphone hôte</a><a class="link" href="./amis/">Entre amis · version classique</a>${btn('new', 'Jouer en solo', 'go')}<a class="link" href="./Salon.zip" download>↓ Télécharger le jeu entre amis</a><a class="link" href="https://github.com/Madec01/island#readme">Guide multijoueur Wi-Fi</a>`
             : `<div class="eyebrow">2 À 8 JOUEURS　 •　 15 À 30 MIN</div>${pairing ? '<h2>Ajouter cet écran</h2><div id="hostRooms"></div>' : ''}${btn('new', 'Créer une partie', 'go')}${btn('join', 'Rejoindre', 'light')}${btn('quick', 'Jeux de salon')}<a class="link" href="./tv.html">▣　Ajouter un écran</a>`
   }</section>`
+  if (!step && !practice && !tv) animateTitle(main.querySelector('.hero'))
   if (phoneHost && step === 'tv') {
     const qr = $('#createQr')
     stopBeacon?.()

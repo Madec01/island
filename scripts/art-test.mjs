@@ -16,7 +16,12 @@ const app = await createServer({
       'three/addons/utils/BufferGeometryUtils.js',
     ],
   },
-  server: { host: '127.0.0.1', port: 6112, strictPort: true, hmr: false },
+  server: {
+    host: '127.0.0.1',
+    port: Number(process.env.ART_PORT || 6112),
+    strictPort: true,
+    hmr: false,
+  },
   plugins: [
     {
       name: 'art',
@@ -47,7 +52,7 @@ try {
   p.on('response', (r) => {
     if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
   })
-  await p.goto('http://127.0.0.1:6112/proof?lite=' + Number(lite))
+  await p.goto(app.resolvedUrls.local[0] + 'proof?lite=' + Number(lite))
   await p.evaluate(async () => {
     await import('/node_modules/@fontsource/lilita-one/index.css')
     const { draw3D, paintModel } = await import('/art/activities.js')

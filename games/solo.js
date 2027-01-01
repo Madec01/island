@@ -24,6 +24,7 @@ import {
   glyphs,
   dyes,
   bamboo,
+  prop,
 } from './solo-draw.js'
 import { avatar } from './common.js'
 
@@ -636,6 +637,7 @@ register(
             oval(g, X, Y, 11, 11, '#fe6a39')
           }
           if (pl.id === id) oval(g, x, y, 35, 35, '#ffc635')
+          prop(g, 'Ice', x, y, 81)
           avatar(g, pl, x, y, 52)
         }
       })
@@ -696,9 +698,13 @@ register(
         const x = 150 + i * 220,
           y = 201 + 6 * sin(t + i) - (i === v.lit ? 24 : 0)
         rect(g, x - 85, y, 170, 391 - y, '#0d2f3c')
-        rect(g, x - 93, y - 23, 186, 198, i === v.lit ? dyes[i] : '#5b8385', 23)
-        rect(g, x - 82, y - 43, 164, 45, '#82a099', 12)
-        for (let j of [-1, 1]) oval(g, x + 34 * j, y + 23, 11, 8, v.lit === i ? '#fff' : '#173345')
+        if (!prop(g, 'Tiki', x, y + 61, 311, 300)) {
+          rect(g, x - 93, y - 23, 186, 198, i === v.lit ? dyes[i] : '#5b8385', 23)
+          rect(g, x - 82, y - 43, 164, 45, '#82a099', 12)
+          for (let j of [-1, 1])
+            oval(g, x + 34 * j, y + 23, 11, 8, v.lit === i ? '#fff' : '#173345')
+        }
+        if (i === v.lit) oval(g, x, y + 98, 63, 63, dyes[i])
         text(g, glyphs[i], x, y + 98, v.lit === i ? 94 : 69, v.lit === i ? 'white' : dyes[i])
       }
       tag(
@@ -781,7 +787,7 @@ register(
           y = 369 + 52 * Math.floor(i / 4) - 192 * sin(Math.PI * clamp((v.t - p.jump) / 0.74))
         if (v.t - p.splash < 0.56) icon(g, '💦', x, y, 64)
         else {
-          oval(g, x, y + 21, 35, 7, pl.color)
+          if (!prop(g, 'Board', x, y + 21, 86)) oval(g, x, y + 21, 35, 7, pl.color)
           avatar(g, pl, x, y, 45)
         }
       })
@@ -838,6 +844,7 @@ register(
           X = (f) => x + w / 2 + width * (f - 0.5)
         const block = (cx, y, size, moving) => {
           const W = width * size
+          if (prop(g, moving ? 'GoldBamboo' : 'Bamboo', X(cx), y + 12, W * 1.231, 107)) return
           rect(g, X(cx) - W / 2, y, W, 24, moving ? '#f59631' : '#1d5532', 4)
           rect(g, X(cx) - W / 2, y, W, 18, moving ? '#ffe075' : '#91c844', 4)
           for (let l of [-1, 1])
@@ -1019,10 +1026,12 @@ register(
       const X = fieldX(v.beacon[0]),
         Y = fieldY(v.beacon[1])
       oval(g, X, Y, 64 + 4 * sin(5 * t), 60 + 4 * sin(5 * t), '#ffe966')
-      line(g, X, Y, X, Y - 72, 29, 'white')
-      line(g, X, Y - 18, X, Y - 34, 30, '#ff6452')
-      rect(g, X - 23, Y - 80, 46, 21, '#943b29')
-      oval(g, X, Y - 74, 10, 9, '#feffac')
+      if (!prop(g, 'Beacon', X, Y - 33, 117)) {
+        line(g, X, Y, X, Y - 72, 29, 'white')
+        line(g, X, Y - 18, X, Y - 34, 30, '#ff6452')
+        rect(g, X - 23, Y - 80, 46, 21, '#943b29')
+        oval(g, X, Y - 74, 10, 9, '#feffac')
+      }
       for (let i = 0; i < 57; i++) {
         const pl = ps[i % ps.length]
         const x = 480 + 420 * sin(i * 27 + 0.39 * t),
@@ -1127,6 +1136,7 @@ register(
       g.strokeStyle = 'white'
       g.lineWidth = 7
       g.strokeRect(x - 187, y - 120, 374, 240)
+      prop(g, 'Camera', x + 187, y - 120, 86)
       for (const i of [-1, 1]) {
         line(g, x + i * 62, y - 119, x + i * 62, y + 119, 2, '#fffa')
         line(g, x - 186, y + i * 40, x + 186, y + i * 40, 2, '#fffa')

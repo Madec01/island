@@ -23,9 +23,9 @@ Avec Blender 4.3.2, Cycles CPU et ImageMagick 6 prenant en charge WebP, lancer `
 
 ## Arbitrages et contrôle
 
-La version WebGL anime le tissu et la végétation sur la géométrie 3D. Le shader projette l’image Cycles selon la caméra d’origine pour conserver ses ombres. Cette technique suppose une vue fixe. La légère avancée pendant les chutes s’applique à tout le plateau. Le rendu de secours compose directement le fond précalculé, la mer et les effets animés. Dans la V1, les personnages utilisent les mêmes poses Blender en planches 2D dans les deux modes. La section Exploration précise les changements de la V2. Les fichiers Blender sont exclus du build.
+La V2.2 emploie les volumes colorés directement dans Blender, deux caméras orthographiques, un éclairage hémisphérique et un soleil avec ombres précalculées à l’ouverture. Les maillages des voiles et des palmiers suivent le vent. Le fichier relief.glb sert aux anciennes versions. La légère avancée pendant les chutes s’applique à tout le plateau. Le rendu de secours compose directement le fond précalculé, la mer et les effets animés. Dans la V1, les personnages utilisent les mêmes poses Blender en planches 2D dans les deux modes. La section Exploration précise les changements de la V2. Les fichiers Blender sont exclus du build.
 
-Le paramètre `?lite=1` force le rendu léger. En l’absence de WebGL 2 ou avec l’économie de données active, aucun chargement du GLB. Si la cadence ralentit durablement, le moteur réduit la résolution 3D puis bascule sur le rendu léger. L’attribut data-board du canvas indique le mode affiché, 3d ou lite. Un test Chromium avec SwiftShader vérifie aussi la perte du contexte. Il ne préjuge pas des performances sur une télévision physique.
+Le paramètre `?lite=1` force le rendu léger. En l’absence de WebGL 2 ou avec l’économie de données active, aucun chargement du GLB. Si la cadence ralentit durablement, le moteur espace les rendus 3D puis bascule sur le rendu léger. L’attribut data-board du canvas indique le mode affiché, 3d ou lite. Un test Chromium avec SwiftShader vérifie aussi la perte du contexte. Il ne préjuge pas des performances sur une télévision physique.
 
 ## Vue mobile V1.1
 
@@ -47,9 +47,9 @@ L’île, les huit animaux et les 56 accessoires de ce répertoire sont des cré
 | `art/actors.js`, `art/activities.js` | Projection, animation et éclairage WebGL des volumes, feu de camp, coquillages et canot |
 | `games/common.js`, `games/crew-art.js`, `games/solo-draw.js` | Insertion des joueurs et accessoires 3D aux coordonnées de jeu, avec dessins de secours |
 
-Les noms `A01–A09` désignent les compagnons, `C01–C08` les constructions, `L01–L10` les lieux, `M01–M05` les marchands et `B01–B04` les boss. Les 20 autres accessoires vont du feu de camp à l’hélicoptère. Les volumes sont animés en JavaScript. Le GLB contient les maillages au repos. Pour les personnages, la V2 charge aussi `art/source/equipage.glb` à la demande via Vite. Les huit modèles sont regroupés par personnage en mémoire. Les poses complexes de chute, de nage et d’émotion utilisent encore la planche Blender.
+Les noms `A01–A09` désignent les compagnons, `C01–C08` les constructions, `L01–L10` les lieux, `M01–M05` les marchands et `B01–B04` les boss. Les 20 autres accessoires vont du feu de camp à l’hélicoptère. Les volumes sont animés en JavaScript. Le GLB contient les maillages au repos. Pour les personnages, la V2 charge aussi `art/source/equipage.glb` à la demande via Vite. Les huit modèles sont regroupés par personnage en mémoire. La V2.2 anime les personnages avec un squelette de douze articulations. La planche Blender reste disponible dans le mode léger.
 
-Avec WebGL 2, les objets nécessaires aux deux vues du jeu et aux épreuves sont rendus dans une grille hors écran réutilisée entre les images. L’animation 3D a une cadence propre plafonnée près de 20 images/s. Elle est indépendante des entrées et de la simulation. Les sprites 3D, le fond, les gestes et les indications sont composés sur le même canevas. Les décors des épreuves, les commandes et les zones de collision restent en 2D. Le mode léger et le repli après perte de contexte gardent les mêmes règles. Le paramètre `?lite=1` force les deux replis. Lire les attributs `data-board` pour le relief du plateau TV et `data-actors` pour les volumes dans les deux vues.
+Avec WebGL 2, les objets nécessaires aux deux vues du jeu et aux épreuves sont rendus dans une grille hors écran réutilisée entre les images. L’animation 3D a une cadence propre plafonnée près de 20 images/s. Elle est indépendante des entrées et de la simulation. Les sprites 3D, le fond, les gestes et les indications sont composés sur le même canevas. Les décors des épreuves, les commandes et les zones de collision restent en 2D. Le mode léger et le repli après perte de contexte gardent les mêmes règles. Le paramètre `?lite=1` force les deux replis. Lire les attributs `data-board` pour le relief des deux plateaux et `data-actors` pour les volumes dans les deux vues.
 
 ### Reconstruction et vérification
 
@@ -60,3 +60,21 @@ Avec WebGL 2, les objets nécessaires aux deux vues du jeu et aux épreuves sont
 - Les commandes de capture acceptent `DEST` pour isoler un dossier de sortie. Les scripts de rendu utilisent le même port et se lancent l’un après l’autre.
 
 Ces contrôles sont des tests de développement sous Chromium. Ils n’attestent pas d’un essai sur téléviseur, appareil Cast, téléphone physique ou entre amis.
+
+## Archipel et mini-jeux · V2.2
+
+L’accueil attend 950 ms avant d’amorcer la scène et ne bloque aucune commande. L’île et les personnages réutilisent les mêmes moteurs de rendu pendant la partie. Sur le plateau, la caméra mobile couvre 23,6 unités au carré. Le cadre TV mesure 26 unités de large. Les images WebP des versions précédentes restent le repli sans WebGL. Elles ne contiennent pas le nouveau phare. Les noms dans le tableau désignent le script Python, le fichier source Blender et le fichier de diffusion.
+
+| Script | Scène Blender | Modèles distribués | Usage |
+|---|---|---|---|
+| archipelago.py | archipel.blend | archipel.glb | Île, palmiers, tissu, rapides, voilier, goéland et aile articulée. Le phare est inclus dans la côte. |
+| sports.py | sports.blend | sports.glb | 15 objets pour les défis individuels et la finale |
+| team.py | team.blend | team.glb | 28 objets pour les équipes, boss, défis coopératifs et bluff |
+| salon.py | salon.blend | salon.glb et salon.webp | 16 accessoires publics liés aux jeux de salon |
+| arcade.py | arcade.blend | arcade.glb et arcade.webp | 8 modèles des deux défis de la V2.1 |
+
+Chaque commande `blender -b -t 4 --python-exit-code 1 -P art/nom.py` peut être lancée depuis la racine après avoir remplacé nom par le script voulu. L’archipel dépend du fichier lagon.blend. Les fichiers GLB des trois nouvelles familles de défis sont demandés au premier usage. L’animation des huit animaux vient de `puppets.js`. Les maillages du fichier equipage.glb sont répartis sur les articulations en fonction de leurs noms de pièces. Une animation différente pilote la course, la parole, la chute, la nage, le repos, la victoire et la défaite.
+
+Le jeu compose des volumes WebGL avec des décors, effets et commandes en 2D. La caméra ne se déplace pas librement et les collisions conservent leurs coordonnées d’origine. En cas de perte du contexte, les dessins de secours remplacent les objets. La reprise du rendu WebGL nécessite de rouvrir le jeu après la partie.
+
+Pour contrôler chaque vue dans Chromium, exécuter `node scripts/visual-coverage.mjs`, puis `LITE=1 DEST=/tmp/ile-lite node scripts/visual-coverage.mjs`. Le script passe par le moteur de partie pour construire des états publics et privés de test. Il vérifie la taille des vues et le mode de rendu puis enregistre des captures. Les poses et maillages sont couverts par `npm test`. La commande `node scripts/board-phone.mjs` ouvre un salon temporaire sur Pages et vérifie le premier tour avec un robot.

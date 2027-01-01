@@ -25,31 +25,33 @@ async function startGPU() {
     return
   const gl = gpuCanvas.getContext('webgl2', {
     alpha: true,
+    antialias: true,
     failIfMajorPerformanceCaveat: true,
   })
   if (!gl) return
   try {
-    gpu = await (await import('./art/relief.js')).makeRelief(gpuCanvas, gl, bake)
+    gpu = await (await import('./art/relief.js')).makeRelief(gpuCanvas, gl)
   } catch {
     gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 }
-function relief(c, t, canvas) {
-  if (!bake.naturalWidth) return
+function relief(c, t, canvas, stage, mobile = false) {
   if (!attempted) startGPU()
   if (gpu) {
     try {
-      if (gpu.draw(t)) {
-        c.drawImage(gpuCanvas, 0, 0, 1280, 720)
+      const frame = gpu.draw(t, mobile, stage)
+      if (frame) {
+        c.drawImage(frame, 0, 0, mobile ? 512 : 1280, mobile ? 512 : 720)
         canvas.dataset.board = '3d'
-        return
+        return true
       }
     } catch {}
     gpu.dispose()
     gpu = null
   }
   canvas.dataset.board = 'lite'
-  c.drawImage(bake, 0, 0, 1280, 720)
+  if (!mobile && bake.naturalWidth) c.drawImage(bake, 0, 0, 1280, 720)
+  return false
 }
 function oval(c, x, y, w, h, color, angle = 0) {
   c.fillStyle = color
@@ -281,8 +283,21 @@ function visitor(c, p, x, y, size, rot, lift, wet, pose, flip) {
   c.rotate(rot)
   const im = cast[p.animal]
   if (flip) c.scale(-1, 1)
-  const in3D = !pose && c.canvas.drawPawn?.(c, p, size)
-  if (poses.naturalWidth && pose) {
+  const mode = [
+    'idle',
+    'talk',
+    'run',
+    'talk',
+    'fall',
+    'fall',
+    'swim',
+    'swim',
+    'win',
+    'lose',
+    'idle',
+  ][pose]
+  const in3D = c.canvas.drawPawn?.(c, p, size, mode)
+  if (!in3D && poses.naturalWidth && pose) {
     c.drawImage(
       poses,
       144 * p.animal,
@@ -603,7 +618,7 @@ function handheld(canvas, s, t, clock, stage, reduce) {
   const c = canvas.getContext('2d')
   c.save()
   c.scale(canvas.width / w, canvas.height / h)
-  sea(c, s, layout, clock, stage, { oval, line })
+  sea(c, s, layout, clock, stage, { oval, line, relief })
   updatePins(canvas, s, layout)
   const { phase, players } = s,
     n = players.length
@@ -845,7 +860,7 @@ export function drawBoard(canvas, s, t) {
     c.translate(-focusX, -focusY)
   }
   ocean(c, clock, stage)
-  relief(c, clock, canvas)
+  relief(c, clock, canvas, stage)
   nature(c, clock, stage)
   if (stage) {
     const g = c.createLinearGradient(0, 0, 0, 680)
@@ -869,4 +884,58 @@ export function drawBoard(canvas, s, t) {
   if (s.phase === 'intro') tutorial(c, s, t, clock, reduce)
   else party(c, s, t, clock, reduce)
   c.restore()
+}
+
+// A living title screen, sharing both GPU contexts with the upcoming lobby.
+export function animateTitle(hero) {
+  if (
+    media.matches ||
+    localStorage.motion === 'off' ||
+    navigator.connection?.saveData ||
+    new URLSearchParams(location.search).get('lite') === '1'
+  )
+    return
+  const island = hero.querySelector('.isle'),
+    crew = hero.querySelector('.crew')
+  const surface = document.createElement('canvas'),
+    cast = document.createElement('canvas')
+  surface.width = 1280
+  surface.height = 720
+  cast.width = 880
+  cast.height = 253
+  const c = surface.getContext('2d'),
+    g = cast.getContext('2d')
+  const players = [1, 3, 0].map((animal) => ({ id: animal, animal }))
+  const scene = { players, version: 2, phase: 'lobby' }
+  let next = 0,
+    frames = 0
+  function frame(now) {
+    if (!hero.isConnected) return
+    if (!document.hidden && now > next) {
+      next = now + 80
+      const t = now / 1000
+      c.clearRect(0, 0, 1280, 720)
+      const active = relief(c, t, surface, 0)
+      if (active && !surface.isConnected) {
+        island.append(surface)
+        island.style.background = 'none'
+      }
+      actorFrame(cast, scene, t)
+      g.clearRect(0, 0, 880, 253)
+      let drawn = 0
+      for (const [i, p] of players.entries()) {
+        g.save()
+        g.translate([246, 634, 440][i], i === 2 ? 128 : 151)
+        g.rotate([-0.14, 0.14, 0][i])
+        if (cast.drawPawn?.(g, p, i === 2 ? 268 : 214, i === 2 ? 'talk' : i === 1 ? 'win' : 'idle'))
+          drawn++
+        g.restore()
+      }
+      if (drawn === 3 && !cast.isConnected) crew.append(cast)
+      if (drawn !== 3 && cast.isConnected) cast.remove()
+      if (!active && !drawn && ++frames > 110) return
+    }
+    requestAnimationFrame(frame)
+  }
+  setTimeout(() => requestAnimationFrame(frame), 950)
 }

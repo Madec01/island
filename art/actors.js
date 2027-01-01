@@ -2,25 +2,8 @@
 // animal occurs in this frame, e.g. in an arena, its ranking and a portrait.
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { puppet } from './puppets.js'
 import crewURL from './source/equipage.glb?url'
-function combine(root) {
-  root.position.set(0, -1.57, 0)
-  root.updateMatrixWorld(true)
-  const parts = []
-  root.traverse((node) => {
-    if (!node.isMesh) return
-    const g = node.geometry.clone()
-    g.applyMatrix4(node.matrixWorld)
-    const colors = new Float32Array(g.attributes.position.count * 3)
-    for (let i = 0; i < colors.length; i += 3) node.material.color.toArray(colors, i)
-    g.setAttribute('color', new T.BufferAttribute(colors, 3))
-    parts.push(g)
-  })
-  const joined = mergeGeometries(parts)
-  for (const g of parts) g.dispose()
-  return joined
-}
 export async function studio(surface, gl) {
   const loader = new GLTFLoader()
   const [crew, extras] = await Promise.all([
@@ -29,9 +12,32 @@ export async function studio(surface, gl) {
   ])
   const meshes = new Map()
   const material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
-  crew.scene.children.forEach((item, i) => meshes.set('p' + i, new T.Mesh(combine(item), material)))
+  crew.scene.children.forEach((item, i) => meshes.set('p' + i, puppet(item, material)))
   for (const item of extras.scene.children)
     meshes.set(item.name.replace('model_', ''), new T.Mesh(item.geometry, material))
+  const packs = new Set(),
+    poses = new Map()
+  let disposed = false
+  function request(key) {
+    const name = key.startsWith('sport')
+      ? 'sports'
+      : key.startsWith('team')
+        ? 'team'
+        : key.startsWith('salon')
+          ? 'salon'
+          : null
+    if (!name || packs.has(name)) return
+    packs.add(name)
+    loader
+      .loadAsync(import.meta.env.BASE_URL + 'art/' + name + '.glb')
+      .then(({ scene }) => {
+        for (const node of scene.children) {
+          if (disposed) node.geometry.dispose()
+          else meshes.set(node.name.replace('model_', ''), new T.Mesh(node.geometry, material))
+        }
+      })
+      .catch(() => {})
+  }
   const render = new T.WebGLRenderer({ canvas: surface, context: gl, alpha: true, antialias: true })
   const side = 5,
     cell = 136,
@@ -58,6 +64,7 @@ export async function studio(surface, gl) {
     slow = 0
   return {
     dispose() {
+      disposed = true
       for (const model of meshes.values()) model.geometry.dispose()
       material.dispose()
       render.dispose()
@@ -83,9 +90,11 @@ export async function studio(surface, gl) {
           pawn = /^p[0-7]$/.test(key)
         const yaw = ['coin', 'coco', 'bomb'].includes(key) ? t * 2.9 : beat * 0.42
         node.rotation.set(0.16 + 0.06 * Math.cos(t * 2.2 + i), yaw, beat * 0.073, 'XYZ')
-        if (key === 'heli') node.rotation.set(0.09, 0, 0)
+        const fixed = /^(heli|teamPlank|sport(Bamboo|GoldBamboo|Ice|Tiki|Volcano))$/.test(key)
+        if (fixed) node.rotation.set(0.09, 0, 0)
+        if (pawn) node.userData.pose(t, poses.get(key) || 'idle')
         const scale = pawn ? 1.09 : key === 'gem' ? 3.8 : 1
-        node.scale.set(scale, scale + 0.03 * beat, scale)
+        node.scale.set(scale, fixed ? scale : scale + 0.03 * beat, scale)
         node.position.set(((i % side) + 0.5) * unit, (side - 0.5 - Math.floor(i / side)) * unit, 0)
         index.set(key, i)
         scene.add(node)
@@ -99,8 +108,12 @@ export async function studio(surface, gl) {
       last = now
       return true
     },
-    paint(c, key, x, y, size) {
-      if (!meshes.has(key)) return false
+    paint(c, key, x, y, size, mode) {
+      if (!meshes.has(key)) {
+        request(key)
+        return false
+      }
+      if (mode) poses.set(key, mode)
       ask.add(key)
       const i = index.get(key)
       if (i === undefined) return false

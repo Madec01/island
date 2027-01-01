@@ -32,7 +32,16 @@ function text(g, s, x, y, n = 24, fill = 'white', border = true, lim = 900) {
   g.fillStyle = fill
   g.fillText(s, x, y, lim)
 }
+const props = {
+  '🦀': 'Crab',
+  '🐟': 'Fish',
+  '🐠': 'Tropical',
+  '🪵': 'Log',
+  '🪨': 'Rock',
+  '🔥': 'Fire',
+}
 function icon(g, s, x, y, n = 36) {
+  if (props[s] && g.canvas?.drawModel?.(g, 'sport' + props[s], x, y, n * 1.45)) return
   text(g, s, x, y, n, cream, false)
 }
 function line(g, x, y, X, Y, w, color) {
@@ -97,34 +106,36 @@ function volcano(g, x, y, scale, t, pressure) {
   lava.addColorStop(1, '#ed3952')
   oval(g, 0, 3, 259, 35, '#ffd476')
   oval(g, 0, -6, 234, 30, '#41975a')
-  poly(g, '#32283f', [-222, 0], [-132, -68], [-64, -202], [64, -202], [128, -77], [230, 0])
-  poly(g, '#5d4352', [-222, 0], [-132, -68], [-64, -202], [-31, -181], [-46, -124], [-77, -55])
-  poly(g, '#492d48', [-108, 0], [-57, -75], [1, -171], [21, -112], [0, 0])
-  poly(g, '#432338', [173, 0], [56, -192], [128, -77], [230, 0])
-  poly(
-    g,
-    lava,
-    [-74, -180],
-    [-64, -202],
-    [64, -202],
-    [75, -173],
-    [55, -175],
-    [111, -74],
-    [97, -80],
-    [179, -12],
-    [80, -75],
-    [30, -170],
-    [12, -151],
-    [4, -169],
-    [-39, -129],
-    [-42, -105],
-    [-116, -49],
-    [-63, -107],
-    [-68, -129],
-    [-36, -181],
-  )
-  oval(g, 0, -202, 64, 15, '#fe6c27')
-  oval(g, 0, -203, 57, 9 + flare, '#ffcf51')
+  if (!prop(g, 'Volcano', 0, -94, 600, 522)) {
+    poly(g, '#32283f', [-222, 0], [-132, -68], [-64, -202], [64, -202], [128, -77], [230, 0])
+    poly(g, '#5d4352', [-222, 0], [-132, -68], [-64, -202], [-31, -181], [-46, -124], [-77, -55])
+    poly(g, '#492d48', [-108, 0], [-57, -75], [1, -171], [21, -112], [0, 0])
+    poly(g, '#432338', [173, 0], [56, -192], [128, -77], [230, 0])
+    poly(
+      g,
+      lava,
+      [-74, -180],
+      [-64, -202],
+      [64, -202],
+      [75, -173],
+      [55, -175],
+      [111, -74],
+      [97, -80],
+      [179, -12],
+      [80, -75],
+      [30, -170],
+      [12, -151],
+      [4, -169],
+      [-39, -129],
+      [-42, -105],
+      [-116, -49],
+      [-63, -107],
+      [-68, -129],
+      [-36, -181],
+    )
+    oval(g, 0, -202, 64, 15, '#fe6c27')
+    oval(g, 0, -203, 57, 9 + flare, '#ffcf51')
+  }
   for (let i = 0; i < 20; i++) {
     const u = (i * 0.333 + t * (0.4 + (i % 7) * 0.07)) % 1
     const h = u * (1 - u) * 760 * (pressure + 0.12)
@@ -218,7 +229,18 @@ function coconut(g, x, y, size, type, t) {
   }
   g.restore()
 }
+// Stretch a model along the two axes of its original gameplay rectangle.
+export function prop(g, key, x, y, w, h = w) {
+  if (!g.canvas?.drawModel || !(w > 0 && h > 0)) return false
+  g.save()
+  g.translate(x, y)
+  g.scale(1, h / w)
+  const ok = g.canvas.drawModel(g, 'sport' + key, 0, 0, w)
+  g.restore()
+  return ok
+}
 function basket(g, x, y, n) {
+  if (prop(g, 'Basket', x, y, n * 1.29, n * 1.42)) return
   g.save()
   g.translate(x, y)
   g.scale(n / 64, n / 64)

@@ -24,6 +24,7 @@ import {
   glyphs,
   dyes,
   bamboo,
+  prop,
 } from './solo-draw.js'
 
 export function directInput(code, el, send, v) {
@@ -243,6 +244,7 @@ function I04(g, v, ps, me, t) {
     if (p.out) icon(g, '💦', x, y, 59)
     else {
       if (pl === me) oval(g, x, y, 41, 41, '#fbb632')
+      prop(g, 'Ice', x, y, 94)
       avatar(g, pl, x, y, 62)
     }
   }
@@ -281,9 +283,12 @@ function I05(g, v, ps, me, t, p) {
       lit = v.lit === i || (!v.show && p.key === i && v.t - p.last < 0.32)
     const y = 238 + 8 * sin(t + i) - (lit ? 37 : 0)
     rect(g, x - 67, y, 134, 495 - y, '#193c48', 16)
-    rect(g, x - 74, y - 42, 148, 249, lit ? dyes[i] : '#50797f', 24)
-    rect(g, x - 69, y - 75, 138, 51, '#86a29c', 12)
-    for (const d of [-1, 1]) oval(g, x + 31 * d, y + 16, 12, 13, lit ? 'white' : ink)
+    if (!prop(g, 'Tiki', x, y + 61, 251, 365)) {
+      rect(g, x - 74, y - 42, 148, 249, lit ? dyes[i] : '#50797f', 24)
+      rect(g, x - 69, y - 75, 138, 51, '#86a29c', 12)
+      for (const d of [-1, 1]) oval(g, x + 31 * d, y + 16, 12, 13, lit ? 'white' : ink)
+    }
+    if (lit) oval(g, x, y + 115, 61, 61, dyes[i])
     text(g, glyphs[i], x, y + 115, lit ? 94 : 83, lit ? 'white' : dyes[i])
     if (!v.show) line(g, x - 50, 483, x + 50, 483, 9, dyes[i])
   }
@@ -319,7 +324,7 @@ function I06(g, v, ps, me, t, p) {
   const y = 422 - 227 * sin(Math.PI * clamp((now - p.jump) / 0.74))
   if (now - p.splash < 0.52) icon(g, '💦', 130, y, 109)
   else {
-    oval(g, 130, y + 48, 77, 16, '#f5973c')
+    if (!prop(g, 'Board', 130, y + 48, 190)) oval(g, 130, y + 48, 77, 16, '#f5973c')
     avatar(g, me, 130, y, 91)
   }
   if (danger < 0.65) text(g, 'SAUTE !', 293, 129, 54, '#ffef8a')
@@ -336,6 +341,7 @@ function I07(g, v, ps, me, t, p) {
   function block(center, y, size, moving) {
     const w = size * width,
       x = X(center)
+    if (prop(g, moving ? 'GoldBamboo' : 'Bamboo', x, y + 16.5, w * 1.231, 147)) return
     rect(g, x - w / 2, y, w, 33, moving ? '#b3591e' : '#245e3b', 4)
     rect(g, x - w / 2, y, w, 24, moving ? '#ffe17d' : '#a1d942', 5)
     for (const d of [-1, 1])
@@ -420,10 +426,12 @@ function I09(g, v, ps, me, t) {
   const X = 32 + 596 * v.beacon[0],
     Y = 110 + 455 * v.beacon[1]
   oval(g, X, Y, 50 + 5 * sin(t * 4), 57 + 5 * sin(t * 4), '#ffed52')
-  line(g, X, Y, X, Y - 75, 34, 'white')
-  line(g, X, Y - 21, X, Y - 39, 35, '#ff6351')
-  rect(g, X - 27, Y - 87, 54, 31, '#a84825')
-  oval(g, X, Y - 74, 14, 9, '#fffacd')
+  if (!prop(g, 'Beacon', X, Y - 39, 132)) {
+    line(g, X, Y, X, Y - 75, 34, 'white')
+    line(g, X, Y - 21, X, Y - 39, 35, '#ff6351')
+    rect(g, X - 27, Y - 87, 54, 31, '#a84825')
+    oval(g, X, Y - 74, 14, 9, '#fffacd')
+  }
   for (let i = 0; i < 57; i++) {
     const pl = ps[i % ps.length],
       u = sin(i * 27 + 0.39 * t),
@@ -459,6 +467,7 @@ function I10(g, v, ps, me, t) {
   g.strokeStyle = 'white'
   g.lineWidth = 6
   g.strokeRect(x - w / 2, y - h / 2, w, h)
+  prop(g, 'Camera', x + w / 2, y - h / 2, 74)
   for (const i of [-1, 1]) {
     line(g, x + (i * w) / 6, y - h / 2, x + (i * w) / 6, y + h / 2, 2, '#fff9')
     line(g, x - w / 2, y + (i * h) / 6, x + w / 2, y + (i * h) / 6, 2, '#fff9')

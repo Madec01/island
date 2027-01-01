@@ -10,7 +10,7 @@ export function fin(g, x, y, direction, t) {
     const f = (t * 2 + i / 8) % 1
     oval(g, -36 - 54 * f, 14 + Math.sin(i * 7) * 22, 11 * (1 - f), 6 * (1 - f), '#eaffff99')
   }
-  if (g.canvas?.drawModel?.(g, 'B01', 0, 0, 130)) {
+  if (g.canvas?.drawModel?.(g, 'teamShark', 0, 0, 157)) {
     g.restore()
     return
   }
@@ -88,7 +88,7 @@ export function flyingSaucer(g, x, y, t) {
   g.translate(x, y)
   oval(g, 0, 42, 62, 18, '#001c3d6c')
   g.rotate(0.09 * Math.sin(t * 5))
-  if (g.canvas?.drawModel?.(g, 'B04', 0, 0, 158)) {
+  if (g.canvas?.drawModel?.(g, 'teamSaucer', 0, 0, 158)) {
     g.restore()
     return
   }
@@ -111,13 +111,15 @@ export function ring(g, x, y, color, size, t) {
   g.translate(x, y + 3 * Math.sin(t * 4))
   g.scale(size, size * 0.8)
   oval(g, 0, 9, 28, 27, '#01274b70')
-  for (let i = 0; i < 8; i++) {
-    g.beginPath()
-    g.arc(0, 0, 21, (i * Math.PI) / 4, ((i + 1) * Math.PI) / 4 + 0.03)
-    g.lineCap = 'butt'
-    g.lineWidth = 12
-    g.strokeStyle = i % 2 ? cream : '#ff512f'
-    g.stroke()
+  if (!g.canvas?.drawModel?.(g, 'teamBuoy', 0, 0, 72)) {
+    for (let i = 0; i < 8; i++) {
+      g.beginPath()
+      g.arc(0, 0, 21, (i * Math.PI) / 4, ((i + 1) * Math.PI) / 4 + 0.03)
+      g.lineCap = 'butt'
+      g.lineWidth = 12
+      g.strokeStyle = i % 2 ? cream : '#ff512f'
+      g.stroke()
+    }
   }
   oval(g, 0, 0, 13, 13, color)
   g.restore()
@@ -126,7 +128,7 @@ export function crystal(g, x, y, t) {
   g.save()
   g.translate(x, y + 5 * Math.sin(t * 3))
   oval(g, 0, 35, 34, 9, '#48dcff3b')
-  if (g.canvas?.drawModel?.(g, 'gem', 0, 0, 80)) {
+  if (g.canvas?.drawModel?.(g, 'teamGem', 0, 0, 80)) {
     g.restore()
     return
   }
@@ -204,6 +206,10 @@ export function temple(g, x, y) {
   g.save()
   g.translate(x, y)
   oval(g, 0, 35, 61, 19, '#190d29aa')
+  if (g.canvas?.drawModel?.(g, 'teamTemple', 0, 0, 145)) {
+    g.restore()
+    return
+  }
   box(g, -42, -23, 84, 66, '#251935', 4)
   box(g, -54, 28, 108, 14, '#dc8844', 4)
   box(g, -48, 20, 96, 12, gold, 4)
@@ -225,6 +231,7 @@ export function temple(g, x, y) {
 }
 export function clearing(g, x, y, t) {
   oval(g, x, y + 18, 57, 23, '#0e423b')
+  if (g.canvas?.drawModel?.(g, 'teamBush', x, y + 2 * Math.sin(t * 3), 145)) return
   for (let i = 0; i < 7; i++) {
     const a = (i / 6) * Math.PI
     oval(
@@ -254,7 +261,7 @@ export function craft(g, x, y, t) {
       f > 0.48 ? '#fdf1df88' : i % 2 ? gold : '#f78036',
     )
   }
-  if (g.canvas?.drawModel?.(g, 'rocket', 0, 0, 267)) {
+  if (g.canvas?.drawModel?.(g, 'teamRocket', 0, 0, 282)) {
     g.restore()
     return
   }
@@ -303,7 +310,7 @@ export function craft(g, x, y, t) {
 export function crate(g, x, y, size) {
   g.save()
   g.translate(x, y)
-  if (g.canvas?.drawModel?.(g, 'crate', 0, 0, size * 1.56)) {
+  if (g.canvas?.drawModel?.(g, 'teamCargo', 0, 0, size * 1.64)) {
     g.restore()
     return
   }

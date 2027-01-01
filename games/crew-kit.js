@@ -289,7 +289,27 @@ export function label(g, text, x, y, size = 32, fill = 'white', border = true, m
   g.fillStyle = fill
   g.fillText(text, x, y, max)
 }
+// Les signaux restent lisibles sur les appareils sans WebGL. Les modèles ne
+// sont demandés qu’au moment de dessiner un symbole déjà présent dans la vue.
+const toys = {
+  '🪨': 'teamRock',
+  '🥕': 'teamCarrot',
+  '🍄': 'teamMushroom',
+  '🌽': 'teamCorn',
+  '🍅': 'teamTomato',
+  '🥑': 'teamAvocado',
+  '🧀': 'teamCheese',
+  '🍌': 'teamBanana',
+  '🎯': 'teamTarget',
+  '🔒': 'teamLock',
+  '🏴‍☠️': 'teamFlag',
+  '🎙️': 'teamMic',
+  '💰': 'teamLoot',
+  '💎': 'teamGem',
+}
 export function icon(g, text, x, y, size = 48) {
+  const model = toys[text]
+  if (model && g.canvas?.drawModel?.(g, model, x, y, size * 1.34)) return
   g.fillStyle = cream
   g.font = size + 'px "Apple Color Emoji","Noto Color Emoji",sans-serif'
   g.fillText(text, x, y)

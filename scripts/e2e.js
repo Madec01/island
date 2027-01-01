@@ -1,3 +1,4 @@
+import { once } from 'node:events'
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
@@ -7,8 +8,10 @@ const port = +(process.env.PORT || 3311),
   base = 'http://127.0.0.1:' + port + '/'
 const server = spawn(process.execPath, ['server.js'], {
   env: { ...process.env, PORT: port, LAB: 1 },
-  stdio: 'inherit',
+  stdio: ['ignore', 'pipe', 'inherit'],
 })
+await once(server.stdout, 'data')
+server.stdout.pipe(process.stdout)
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
   args: [
@@ -71,7 +74,13 @@ async function enter(p, name) {
 }
 async function shoot(p, title) {
   await p.waitForTimeout(300)
-  await p.screenshot({ path: 'proofs/v2/' + (standalone ? 'mobile-' : 'tv-') + title + '.png' })
+  await p.screenshot({
+    path:
+      (process.env.DEST ? process.env.DEST + '/' : 'proofs/v2/') +
+      (standalone ? 'mobile-' : 'tv-') +
+      title +
+      '.png',
+  })
 }
 async function run(n, withScreen = false) {
   standalone = !withScreen

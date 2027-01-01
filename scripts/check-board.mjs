@@ -21,7 +21,12 @@ const vite = await createServer({
       },
     },
   ],
-  server: { hmr: false, port: 6112, host: '127.0.0.1', strictPort: true },
+  server: {
+    hmr: false,
+    port: Number(process.env.ART_PORT || 6112),
+    host: '127.0.0.1',
+    strictPort: true,
+  },
 })
 await vite.listen()
 const browser = await chromium.launch({

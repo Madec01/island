@@ -1035,3 +1035,14 @@ dialog[open] > * {
     scroll-snap-align: start;
   }
 }
+.hero canvas {
+  pointer-events: none;
+}
+.crew canvas {
+  inset: auto 0 -7%;
+  height: auto;
+  z-index: 3;
+}
+.crew:has(canvas) img {
+  visibility: hidden;
+}

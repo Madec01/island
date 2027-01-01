@@ -118,21 +118,23 @@ export const B02 = challenge(
       const y = 122 + 8 * Math.sin(t * 3)
       tentacle(g, 104, 161, t, -1)
       tentacle(g, 856, 159, t + 2, 1)
-      oval(g, 480, y, 144, 107, '#572a80')
-      oval(g, 480, y, 130, 100, '#9b4ecd')
-      for (const side of [-1, 1]) {
-        const x = 480 + side * 56
-        oval(g, x, y - 10, 32, 28, gold)
-        oval(g, x, y - 11, 13, 22, ink)
-        path(
-          g,
-          [
-            [x - side * 32, y - 17],
-            [x + side * 35, y - 45],
-          ],
-          '#471753',
-          14,
-        )
+      if (!g.canvas?.drawModel?.(g, 'teamKraken', 480, y - 8, 330)) {
+        oval(g, 480, y, 144, 107, '#572a80')
+        oval(g, 480, y, 130, 100, '#9b4ecd')
+        for (const side of [-1, 1]) {
+          const x = 480 + side * 56
+          oval(g, x, y - 10, 32, 28, gold)
+          oval(g, x, y - 11, 13, 22, ink)
+          path(
+            g,
+            [
+              [x - side * 32, y - 17],
+              [x + side * 35, y - 45],
+            ],
+            '#471753',
+            14,
+          )
+        }
       }
       box(g, 118, 149, 724, 377, '#3f2430', 29)
       for (let i = 0; i < 6; i++) {

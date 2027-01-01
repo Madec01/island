@@ -2,6 +2,14 @@
 
 **[Ouvrir le salon sur téléphone](https://madec01.github.io/island/exploration/)** · [Télévision](https://madec01.github.io/island/exploration/tv.html) · [Guide de partie](MOBILE.md) · [Guide écran](ECRAN.md)
 
+## Mise à jour 2.2 · archipel, équipage et accessoires Blender
+
+[Captures et contrôles](proofs/blender/README.md) · [Sources et animation](art/README.md) · [Extraits des tests](proofs/blender/tests.txt)
+
+Les deux vues de l’île utilisent maintenant les maillages colorés de Blender. Les huit animaux ont chacun douze articulations. Les 59 accessoires ajoutés aux épreuves sont répartis en trois fichiers chargés à la demande. Les 43 activités ont été affichées à quatre joueurs dans Chromium en vue mobile et en vue TV, avec WebGL logiciel puis en mode léger. Le mode léger conserve la carte précalculée sans les nouveaux éléments du large. La caméra, le rendu des objets et les effets ont changé, les règles de score restent celles de la version 2.1.
+
+La suite de 170 tests est passée. Les 256 parcours du validateur et la comparaison de 43 relectures sont conformes. Les deux parties complètes de contrôle utilisent un serveur local, quatre profils mobiles, le mode léger et un temps accéléré. Elles couvrent l’arrivée au podium et la revanche. L’une des parties inclut le retrait et le retour de la TV. Les parties complètes en WebGL sur téléphones physiques et le Cast réel restent à contrôler.
+
 ## Mise à jour 2.1 · deux défis 3D supplémentaires
 
 Le catalogue atteint 42 jeux et une finale. Les [256 parcours](proofs/v2/inventaire.json) et [43 relectures](proofs/v2/matrix.json) sont actualisés. La suite Node contient 163 tests. Le reste de ce rapport décrit la campagne 2.0 et ses mesures historiques, consultables au [tag 2.0](https://github.com/Madec01/island/tree/v2.0.0).

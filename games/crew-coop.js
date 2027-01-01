@@ -223,9 +223,11 @@ export const C01 = challenge(
       for (let i = 0; i < 6; i++) {
         const x = 180 + 300 * (i % 3),
           y = 153 + 148 * Math.floor(i / 3)
-        oval(g, x, y, 76, 66, '#52272b')
-        oval(g, x, y, 66, 59, '#dca55b')
-        oval(g, x, y, 54, 49, v.leaks.includes(i) ? '#0985ba' : '#734536')
+        if (!g.canvas?.drawModel?.(g, v.leaks.includes(i) ? 'teamLeak' : 'teamSeal', x, y, 182)) {
+          oval(g, x, y, 76, 66, '#52272b')
+          oval(g, x, y, 66, 59, '#dca55b')
+          oval(g, x, y, 54, 49, v.leaks.includes(i) ? '#0985ba' : '#734536')
+        }
         if (v.leaks.includes(i))
           for (let j = 0; j < 20; j++) {
             const f = (t * 1.6 + j / 20) % 1
@@ -354,7 +356,8 @@ export const C02 = challenge(
         )
       box(g, -436, 8, 872, 38, '#4e3025')
       for (let i = 0; i < 18; i++)
-        box(g, -430 + i * 48, 0, 44, 35, '#d59251', 5)
+        if (!g.canvas?.drawModel?.(g, 'teamPlank', -408 + i * 48, 18, 66))
+          box(g, -430 + i * 48, 0, 44, 35, '#d59251', 5)
       for (let j = -1; j <= 1; j++) {
         const list = ps.filter((p) => v.pos[p.id] === j)
         list.forEach((p, i) =>

@@ -11,3 +11,6 @@ mv public/art/{lagon.png,lagon.glb,equipage.glb} art/source/
 convert art/source/lagon.png -quality 91 public/art/lagon.webp
 blender -b --python-exit-code 1 -P art/portrait.py
 bash scripts/art-prep.sh
+for scene in arcade archipelago sports team salon; do
+  blender -b --python-exit-code 1 -P "art/$scene.py"
+done

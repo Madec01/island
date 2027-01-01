@@ -1,0 +1,108 @@
+✔ I05 • dévoilement du glyphe en cours sans séquence future (0.107195ms)
+ℹ tests 170
+ℹ suites 0
+ℹ pass 170
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11927.273976
+E01 · rames reçues après délais simulés de 80 et 240 ms
+Mobiles 4 joueurs I01 E01 S01 B02 S05 I04 C03 S07 B03 E04 S11 I06 HELI podium et revanche OK
+E01 · rames reçues après délais simulés de 80 et 240 ms
+Kraken · retrait physique simulé, rattachement, deux bascules indépendantes et contrôles conservés
+I04 · visée conservée et envoi unique après retrait manuel { x: 0.8000000090826126, y: 0.6950000885565017 }
+Avec TV 4 joueurs I01 E01 S01 B02 S05 I04 C03 S07 B03 E04 S11 I06 HELI podium et revanche OK
+Aucun SDK Cast chargé · aucune page publique dans le parcours mobile
+Accueil animé OK
+Hôte + robot, choix, déplacement et affichage [ '3d', '3d' ]
+choix 3d
+Repli WebGL confirmé
+WebGL · mobile et TV
+B01 OK
+B02 OK
+B03 OK
+B04 OK
+C01 OK
+C02 OK
+C03 OK
+E01 OK
+E02 OK
+E03 OK
+E04 OK
+E05 OK
+F01 OK
+F02 OK
+HELI OK
+I01 OK
+I02 OK
+I03 OK
+I04 OK
+I05 OK
+I06 OK
+I07 OK
+I08 OK
+I09 OK
+I10 OK
+I11 OK
+I12 OK
+S01 OK
+S02 OK
+S03 OK
+S04 OK
+S05 OK
+S06 OK
+S07 OK
+S08 OK
+S09 OK
+S10 OK
+S11 OK
+S12 OK
+S13 OK
+S14 OK
+S15 OK
+S16 OK
+Mode léger · mobile et TV
+B01 OK
+B02 OK
+B03 OK
+B04 OK
+C01 OK
+C02 OK
+C03 OK
+E01 OK
+E02 OK
+E03 OK
+E04 OK
+E05 OK
+F01 OK
+F02 OK
+HELI OK
+I01 OK
+I02 OK
+I03 OK
+I04 OK
+I05 OK
+I06 OK
+I07 OK
+I08 OK
+I09 OK
+I10 OK
+I11 OK
+I12 OK
+S01 OK
+S02 OK
+S03 OK
+S04 OK
+S05 OK
+S06 OK
+S07 OK
+S08 OK
+S09 OK
+S10 OK
+S11 OK
+S12 OK
+S13 OK
+S14 OK
+S15 OK
+S16 OK

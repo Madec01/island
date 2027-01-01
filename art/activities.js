@@ -3,7 +3,8 @@ import { buddies } from '../games/catalog.js'
 
 const { sin, cos, min, max, abs } = Math
 const path = import.meta.env.BASE_URL + 'art/'
-let sheet,
+let salon,
+  sheet,
   actors,
   attempt = false
 const reduced = () =>
@@ -27,11 +28,38 @@ async function start() {
     gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 }
-function pawn(c, p, size) {
-  return actors?.paint(c, 'p' + p.animal, 0, 0, size)
+function pawn(c, p, size, mode) {
+  return actors?.paint(
+    c,
+    'p' + p.animal,
+    0,
+    0,
+    size,
+    mode || c.canvas.poseModes?.get(p.id) || 'idle',
+  )
 }
 export function paintModel(c, key, x, y, size) {
   if (actors?.paint(c, key, x, y, size)) return true
+  if (key.startsWith('salonS')) {
+    if (!salon) {
+      salon = new Image()
+      salon.src = path + 'salon.webp'
+    }
+    if (!salon.naturalWidth) return false
+    const index = Number(key.slice(-2)) - 1
+    c.drawImage(
+      salon,
+      128 * (index % 4),
+      128 * Math.floor(index / 4),
+      128,
+      128,
+      x - size / 2,
+      y - size / 2,
+      size,
+      size,
+    )
+    return true
+  }
   const i = props.indexOf(key)
   if (!sheet?.naturalWidth || i < 0) return false
   c.drawImage(
@@ -64,6 +92,24 @@ export function actorFrame(canvas, s, time) {
       actors.dispose()
       actors = null
     }
+  }
+  if (actors) {
+    canvas.poseModes = new Map(
+      s.players.map((p) => [
+        p.id,
+        s.phase === 'result'
+          ? p.award?.gain
+            ? 'win'
+            : 'lose'
+          : p.id === s.view?.speaker
+            ? 'talk'
+            : s.game === 'HELI'
+              ? 'swim'
+              : s.phase === 'play' && /^[BIEC]/.test(s.game)
+                ? 'run'
+                : 'idle',
+      ]),
+    )
   }
   canvas.drawPawn = actors ? pawn : undefined
   canvas.drawModel = actors?.paint
@@ -141,26 +187,8 @@ function campfire(c, s, t, rect) {
       '#ffd734',
     )
   }
-  const action =
-    code === 'S03' && s.view?.stage === 'verdict'
-      ? 'chest'
-      : {
-          S03: 'M02',
-          S04: 'chest',
-          S05: 'drum',
-          S06: 'A02',
-          S07: 'shell',
-          S08: 'pearl',
-          S09: 'gem',
-          S10: 'torch',
-          S11: 'market',
-          S12: 'drum',
-          S13: 'A02',
-          S14: 'bomb',
-          S15: 'chest',
-          S16: 'print',
-        }[code] || 'fire'
-  paintModel(c, action, w / 2, h * 0.5, h * 0.5 + sin(t * 8) * 4)
+  const action = code === 'S03' && s.view?.stage === 'verdict' ? 'chest' : 'salon' + code
+  paintModel(c, action, w / 2, h * 0.49, h * 0.46 + sin(t * 6) * 4)
   c.restore()
 }
 export function draw3D(canvas, s, t) {
@@ -171,7 +199,10 @@ export function draw3D(canvas, s, t) {
     v = s.view
   c.save()
   c.setTransform(1, 0, 0, 1, 0, 0)
-  if (canvas.camp && s.game?.startsWith('S')) campfire(c, s, time, canvas.camp)
+  if (s.game?.startsWith('S')) {
+    if (canvas.camp) campfire(c, s, time, canvas.camp)
+    else paintModel(c, 'salon' + s.game, 48, 44, 69)
+  }
   // Illuminate the telegraphed zones without covering the play surface or HUD.
   if (s.game === 'B02' && v?.zones) {
     if (canvas.width === 660) {
